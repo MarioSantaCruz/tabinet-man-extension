@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Tabinet Man",
+  "version": "0.1",
+  "description": "Abre el video en reproducción de la pestaña activa en Picture-in-Picture.",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "presentacion/accion.js"
+  },
+  "icons": {
+    "16": "recursos/iconos/icono16.png",
+    "32": "recursos/iconos/icono32.png",
+    "48": "recursos/iconos/icono48.png",
+    "128": "recursos/iconos/icono128.png"
+  },
+  "action": {
+    "default_title": "Abrir video en Picture-in-Picture",
+    "default_icon": {
+      "16": "recursos/iconos/icono16.png",
+      "32": "recursos/iconos/icono32.png"
+    }
+  }
+}

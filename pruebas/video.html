@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prueba de Tabinet Man</title>
+  </head>
+  <body>
+    <h1>Prueba de Tabinet Man</h1>
+    <p><label>Elegir otro video local <input type="file" accept="video/*"></label></p>
+    <p>Reproduce el video y pulsa el icono de Tabinet Man en Brave.</p>
+    <video src="videoPrueba.mp4" controls loop style="max-width: 100%; max-height: 65vh"></video>
+    <script>
+      const selectorVideo = document.querySelector('input[type="file"]');
+      const reproductor = document.querySelector("video");
+      let urlVideo;
+
+      selectorVideo.addEventListener("change", () => {
+        const [archivo] = selectorVideo.files;
+        if (!archivo) {
+          return;
+        }
+
+        if (urlVideo) {
+          URL.revokeObjectURL(urlVideo);
+        }
+        urlVideo = URL.createObjectURL(archivo);
+        reproductor.src = urlVideo;
+      });
+    </script>
+  </body>
+</html>
