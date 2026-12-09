@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabinet Man",
-  "version": "0.3",
+  "version": "0.4",
   "description": "Abre y cierra Picture-in-Picture para el video de la pestaña activa.",
   "permissions": ["activeTab", "scripting"],
   "background": {
