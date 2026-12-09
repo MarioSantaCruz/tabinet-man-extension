@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabinet Man",
-  "version": "0.1",
+  "version": "0.2",
   "description": "Abre el video en reproducción de la pestaña activa en Picture-in-Picture.",
   "permissions": ["activeTab", "scripting"],
   "background": {
