@@ -2,9 +2,10 @@ const tituloPredeterminado = chrome.runtime.getManifest().action.default_title;
 const mensajes = {
   correcto: "",
   sinVideo: "No hay videos en esta pestaña",
-  sinReproduccion: "Reproduce un video y vuelve a pulsar el icono",
+  sinReproduccion: "Reproduce un video y vuelve a intentar",
   variosVideos: "Deja un solo video en reproducción y vuelve a intentar",
   errorPiP: "No se pudo abrir Picture-in-Picture",
+  errorCierrePiP: "No se pudo cerrar Picture-in-Picture",
   errorAcceso: "Tabinet Man no pudo acceder a esta pestaña.",
 };
 const solicitudesActivas = new Set();
@@ -13,7 +14,7 @@ async function solicitarPiP(idPestana) {
   try {
     const [ejecucion] = await chrome.scripting.executeScript({
       target: { tabId: idPestana },
-      files: ["datos/videoPagina.js", "negocio/activarPiP.js"],
+      files: ["datos/videoPagina.js", "negocio/alternarPiP.js"],
     });
     return ejecucion?.result ?? { estado: "errorPiP" };
   } catch (error) {

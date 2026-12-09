@@ -2,8 +2,14 @@ function obtenerVideos() {
   return Array.from(document.querySelectorAll("video"));
 }
 
-async function abrirVentanaFlotante(video) {
-  if (document.pictureInPictureElement !== video) {
-    await video.requestPictureInPicture();
-  }
+function hayVentanaFlotante() {
+  return Boolean(document.pictureInPictureElement);
+}
+
+function abrirVentanaFlotante(video) {
+  return video.requestPictureInPicture();
+}
+
+function cerrarVentanaFlotante() {
+  return document.exitPictureInPicture();
 }

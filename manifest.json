@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Tabinet Man",
-  "version": "0.2",
-  "description": "Abre el video en reproducción de la pestaña activa en Picture-in-Picture.",
+  "version": "0.3",
+  "description": "Abre y cierra Picture-in-Picture para el video de la pestaña activa.",
   "permissions": ["activeTab", "scripting"],
   "background": {
     "service_worker": "presentacion/accion.js"
@@ -14,10 +14,17 @@
     "128": "recursos/iconos/icono128.png"
   },
   "action": {
-    "default_title": "Abrir video en Picture-in-Picture",
+    "default_title": "Abrir o cerrar Picture-in-Picture",
     "default_icon": {
       "16": "recursos/iconos/icono16.png",
       "32": "recursos/iconos/icono32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      }
     }
   }
 }
