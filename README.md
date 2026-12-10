@@ -1,33 +1,56 @@
 # Tabinet Man
 
-Estoy desarrollando Tabinet Man, una extensión para Brave en Windows. La hice para abrir el video de la pestaña activa en una ventana flotante de Picture-in-Picture (PiP) y seguir viéndolo mientras trabajo en Visual Studio Code.
+Tabinet Man es una extensión para Brave en Windows que abre el video de la pestaña activa en una ventana flotante de Picture-in-Picture (PiP). Puedes seguir viéndolo mientras trabajas en Visual Studio Code o en otra aplicación.
 
 Empecé este proyecto en la primera semana de One Week, One Project.
 
-## PiP con el icono o el atajo
+## Instalar en Brave
 
-Agregué un atajo y la opción de cerrar la ventana flotante con el mismo icono que la abre. Para abrirla, debe haber un solo video en reproducción en la pestaña. Probé este flujo con un video local y con YouTube. Si quieres minimizar Brave, abre PiP primero para que el flotante siga visible.
+1. Clona este repositorio o, en GitHub, pulsa **Code → Download ZIP** y descomprime el archivo.
+2. En Brave, abre `brave://extensions` y activa el **Modo de desarrollador**.
+3. Pulsa **Cargar descomprimida** y selecciona la carpeta que contiene `manifest.json`.
 
-1. En `brave://extensions`, activa el **Modo de desarrollador**, elige **Cargar descomprimida** y selecciona la carpeta del repositorio. Fija Tabinet Man en la barra desde el menú de extensiones.
-2. Si vas a abrir la prueba como archivo local, entra en **Detalles** de Tabinet Man y habilita el acceso a URL de archivo. Después, presiona **Ctrl + O** y abre `pruebas\video.html` desde la carpeta del repositorio. Reproduce el [video de muestra](pruebas/videoPrueba.mp4). El clip dura unos siete segundos, no tiene audio y se repite en bucle. También puedes elegir otro archivo de video local.
-3. Pulsa el icono de Tabinet Man o **Ctrl + Mayús + Y** con Brave en primer plano. Cambia a Visual Studio Code y comprueba que el video sigue visible y en reproducción.
-4. Vuelve a la pestaña del video y usa otra vez el icono o el atajo para cerrar la ventana flotante.
+Si ya tienes Tabinet Man cargado desde esa carpeta, pulsa **Volver a cargar** en su ficha de `brave://extensions` después de actualizar los archivos.
 
-Repite el flujo con un video de YouTube. Si hay un problema, el icono muestra `!` en esa pestaña. Pasa el cursor por el icono para leer el motivo. Una acción exitosa quita el aviso.
+## Usar el flotante
 
-Puedes cambiar el atajo en `brave://extensions/shortcuts`. Si después de actualizar la extensión aparece **Sin configurar**, asígnale allí la combinación.
+1. Abre un video en YouTube y espera a que cargue.
+2. Abre el menú de **Extensiones** de Brave y pulsa **Tabinet Man**. Puedes fijar su icono en la barra para acceder con un clic.
+3. Cambia a Visual Studio Code u otra aplicación. El video sigue visible en el flotante. Para cerrarlo, vuelve a la pestaña y pulsa Tabinet Man otra vez.
+
+También puedes usar **Ctrl + Mayús + Y** para abrir o cerrar el flotante.
+
+El modo manual busca videos HTML5 (`<video>`) en el documento principal de la pestaña. Los reproductores dentro de un `iframe` quedan fuera de ese alcance.
+
+## Qué cambia en la v0.5
+
+- **Videos en pausa.** Puedes abrir PiP con un video cargado aunque esté pausado.
+- **Varios videos en una pestaña.** Tabinet Man prioriza los videos en reproducción. Si hay varios candidatos, elige el de mayor área visible cuando ocupa al menos el doble que el siguiente. Si aparece el aviso de varios videos, deja en reproducción solo el que quieres abrir o deja un solo reproductor visible.
+- **Minimizar con PiP.** **Ctrl + Mayús + U** abre o conserva el flotante y minimiza Brave si la pestaña del video sigue activa en esa ventana.
+- **Avisos y guía.** El icono muestra `i` si hace falta un video listo o si hay que elegir uno, y `!` si falla una operación. Pasa el cursor por el icono para leer el mensaje. La primera vez que abres el flotante con el icono o con **Ctrl + Mayús + Y**, el aviso **Ver cómo activarlo** ofrece acceso a la guía de PiP automático.
+
+Puedes cambiar los atajos en `brave://extensions/shortcuts`. Si alguno aparece como **Sin configurar**, asigna allí la combinación.
+
+## PiP automático al cambiar de ventana (opcional)
+
+Este modo usa una función experimental de Brave. Puedes usar el modo manual desde la instalación y configurar el automático cuando quieras. Probé el flujo automático con YouTube en Brave 1.101.63 para Windows al cambiar a una ventana maximizada del Explorador de archivos.
+
+1. En `brave://flags`, busca `browser-initiated-automatic-picture-in-picture` y `auto-picture-in-picture-on-window-occluded`. Selecciona **Enabled** en ambos menús y pulsa **Reiniciar** para aplicar los cambios.
+
+   ![Menú del segundo ajuste de PiP automático con Enabled resaltado](recursos/habilitar.png)
+
+2. Después de reiniciar, reproduce un video de YouTube con sonido y cambia de pestaña. Si aparece el aviso de **Imagen en imagen automática**, elige **Permitir esta vez** para probarlo o **Permitir en todas las visitas**.
+3. Vuelve a la pestaña del video y cambia a una ventana que cubra Brave por completo, como Visual Studio Code maximizado. El video pasa al flotante y vuelve a la pestaña cuando regresas a Brave.
+
+Si minimizas Brave con el botón de Windows mientras el flotante está cerrado, el video permanece en su pestaña.
+
+[Referencia de Chrome sobre PiP automático al cambiar de pestaña](https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser)
+
+## Desarrollo y pruebas locales
+
+Para probar con un archivo local, habilita **Permitir el acceso a URL de archivo** en los detalles de la extensión. Desde la carpeta del repositorio, abre `pruebas/video.html` en Brave y usa el [video de muestra](pruebas/videoPrueba.mp4) o elige otro archivo. Comprueba que PiP se abre con el video en reproducción y en pausa, que sigue visible al cambiar de ventana y que puedes cerrarlo desde la pestaña del video.
 
 Para probar por HTTP, ejecuta `python -m http.server 8000 --bind 127.0.0.1 --directory pruebas` desde la raíz del repositorio y abre [la página de prueba en el servidor local](http://127.0.0.1:8000/video.html).
-
-## PiP automático en Brave (opcional)
-
-Para la v0.4 documenté cómo configurar el PiP automático que probé con YouTube en Brave 1.100.62 para Windows.
-
-1. Abre `brave://flags`, habilita `browser-initiated-automatic-picture-in-picture` y `auto-picture-in-picture-on-window-occluded`, y reinicia Brave.
-2. Reproduce un video de YouTube con sonido y cambia de pestaña. Cuando Brave pida permiso de **Imagen en imagen automática**, elige si quieres permitirlo esta vez o en todas las visitas.
-3. Vuelve al video y cambia a Visual Studio Code con su ventana maximizada, de modo que cubra Brave por completo. El flotante se abre y vuelve a la pestaña al regresar a Brave.
-
-Al probar los dos ajustes por separado, comprobé que el primero bastaba al cambiar de pestaña y que el segundo también hacía falta para abrir PiP al cubrir Brave. [Documentación de PiP automático](https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser)
 
 ## Capas de la extensión
 
@@ -35,14 +58,16 @@ Organicé el código en tres capas.
 
 | Capa | Responsabilidad |
 | --- | --- |
-| Presentación | Recibe la acción del icono o del atajo, ejecuta los scripts en la pestaña activa y muestra los avisos. |
-| Negocio | Cierra el PiP de la pestaña si está abierto. Para abrirlo, requiere exactamente un video en reproducción. |
-| Datos | Lee los reproductores HTML5 y usa la API de PiP para consultar, abrir y cerrar la ventana. |
+| [`presentacion/`](presentacion) | Atiende el icono y los atajos, muestra los avisos y la guía, y minimiza Brave cuando corresponde. |
+| [`negocio/`](negocio) | Elige el video y decide si abre, conserva o cierra el flotante. |
+| [`datos/`](datos) | Obtiene los reproductores HTML5, calcula su área visible y llama a la API de PiP. |
+
+La extensión usa `activeTab` y `scripting` para ejecutar el control de PiP en la pestaña que el usuario eligió. Usa `storage` para recordar si ya mostró el aviso inicial.
 
 ## Pruebas automatizadas
 
-Agregué diez pruebas que simulan el navegador y comprueban la apertura, el cierre, los avisos y los clics simultáneos. Para ejecutarlas, usa `node --test pruebas/flujosPiP.test.js` desde la raíz del repositorio con Node.js 18 o posterior.
+Las pruebas simulan el navegador y cubren la selección de video, la apertura con el video pausado, el cierre, los avisos, los clics simultáneos y el atajo para minimizar. Desde la raíz del repositorio, ejecútalas con Node.js 18 o posterior.
 
-## Qué me falta
-
-Me falta comprobar el PiP automático en otros sitios de video y evaluar cómo abrirlo al minimizar Brave. El disparador actual cubre el cambio de pestaña y el caso en que otra ventana cubre por completo el navegador.
+```sh
+node --test pruebas/flujosPiP.test.js
+```

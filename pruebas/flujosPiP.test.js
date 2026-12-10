@@ -14,20 +14,41 @@ const codigoPresentacion = readFileSync(
 
 function simularNavegador({
   reproducciones = [],
+  rectangulos = [],
+  indicesOcultos = [],
   indiceFlotante,
   errorAlAbrir,
   errorAlCerrar,
   errorAlInyectar,
+  errorAlMinimizar,
+  errorAlMostrarAviso,
+  antesDeAbrir,
   antesDeInyectar,
+  navegarDespuesDeCargar = false,
+  pestanaAntesDeMinimizar,
+  almacenamiento = {},
 } = {}) {
   const operaciones = [];
+  const avisosIniciales = [];
+  const pestana = { id: 1, windowId: 3, active: true };
   const avisos = { titulo: tituloPredeterminado, insignia: "" };
+  let idDocumentoActual = "documento-prueba";
   const videos = reproducciones.map((estado, indice) => ({
-    paused: estado === "pausado",
+    paused: estado !== "activo",
     ended: estado === "terminado",
+    readyState: estado === "sinCargar" ? 0 : estado === "pausado" ? 1 : 4,
+    checkVisibility(opciones) {
+      assert.equal(opciones.opacityProperty, true);
+      assert.equal(opciones.visibilityProperty, true);
+      return !indicesOcultos.includes(indice);
+    },
+    getBoundingClientRect() {
+      return rectangulos[indice] ?? { left: 0, top: 0, right: 320, bottom: 180 };
+    },
     async requestPictureInPicture() {
       operaciones.push(["abrir", indice]);
       if (errorAlAbrir) throw errorAlAbrir;
+      await antesDeAbrir?.();
       documento.pictureInPictureElement = this;
     },
   }));
@@ -43,10 +64,28 @@ function simularNavegador({
       documento.pictureInPictureElement = null;
     },
   };
-  const contextoPagina = vm.createContext({ document: documento });
+  const contextoPagina = vm.createContext({
+    document: documento,
+    window: { innerWidth: 800, innerHeight: 600 },
+    HTMLMediaElement: { HAVE_METADATA: 1 },
+  });
   let alPulsar;
+  let alEjecutarComando;
   const chrome = {
-    runtime: { getManifest: () => manifiesto },
+    runtime: {
+      getManifest: () => manifiesto,
+      onMessage: { addListener() {} },
+    },
+    storage: {
+      local: {
+        async get(clave) {
+          return { [clave]: almacenamiento[clave] };
+        },
+        async set(valores) {
+          Object.assign(almacenamiento, valores);
+        },
+      },
+    },
     action: {
       onClicked: {
         addListener(funcion) {
@@ -62,17 +101,54 @@ function simularNavegador({
         avisos.insignia = text;
       },
     },
+    commands: {
+      onCommand: {
+        addListener(funcion) {
+          alEjecutarComando = funcion;
+        },
+      },
+    },
+    tabs: {
+      async get(idPestana) {
+        assert.equal(idPestana, pestana.id);
+        return pestanaAntesDeMinimizar ?? pestana;
+      },
+    },
+    windows: {
+      async update(idVentana, opciones) {
+        assert.equal(opciones.state, "minimized");
+        operaciones.push(["minimizar", idVentana]);
+        if (errorAlMinimizar) throw errorAlMinimizar;
+      },
+    },
     scripting: {
-      async executeScript({ target, files }) {
+      async executeScript({ target, files, func, args }) {
         assert.equal(target.tabId, 1);
         if (errorAlInyectar) throw errorAlInyectar;
-        await antesDeInyectar?.();
-
-        let resultado;
-        for (const ruta of files) {
-          const codigo = readFileSync(join(raiz, ruta), "utf8");
-          resultado = vm.runInContext(codigo, contextoPagina, { filename: ruta });
+        if (target.documentIds && !target.documentIds.includes(idDocumentoActual)) {
+          throw new Error("El documento cambió después de cargar los scripts");
         }
+        if (files?.includes("presentacion/avisoPiP.js")) {
+          if (errorAlMostrarAviso) throw errorAlMostrarAviso;
+          assert.ok(documento.pictureInPictureElement);
+          avisosIniciales.push(idDocumentoActual);
+          return [{ result: true }];
+        }
+        if (files) {
+          await antesDeInyectar?.();
+          for (const ruta of Array.from(files).reverse()) {
+            const codigo = readFileSync(join(raiz, ruta), "utf8");
+            vm.runInContext(codigo, contextoPagina, { filename: ruta });
+          }
+          const documentId = idDocumentoActual;
+          if (navegarDespuesDeCargar) {
+            idDocumentoActual = "documento-nuevo";
+          }
+          return [{ documentId }];
+        }
+
+        const llamada = `(${func.toString()})(...${JSON.stringify(args)})`;
+        const resultado = vm.runInContext(llamada, contextoPagina);
         return [{ result: await resultado }];
       },
     },
@@ -85,10 +161,12 @@ function simularNavegador({
 
   return {
     avisos,
+    avisosIniciales,
     documento,
     operaciones,
     videos,
-    pulsar: () => alPulsar({ id: 1 }),
+    pulsar: () => alPulsar(pestana),
+    minimizar: () => alEjecutarComando("minimizar-con-pip", pestana),
   };
 }
 
@@ -105,6 +183,17 @@ test("abre el único video activo y permite cerrar y volver a abrir PiP", async 
   assert.deepEqual(escenario.avisos, { titulo: tituloPredeterminado, insignia: "" });
 });
 
+test("abre un video pausado con metadatos y conserva la pausa", async () => {
+  const escenario = simularNavegador({ reproducciones: ["pausado"] });
+
+  await escenario.pulsar();
+
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
+  assert.equal(escenario.videos[0].paused, true);
+  assert.deepEqual(escenario.avisos, { titulo: tituloPredeterminado, insignia: "" });
+  assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
+});
+
 test("cierra el PiP de la pestaña incluso si el video flotante está en pausa", async () => {
   const escenario = simularNavegador({
     reproducciones: ["pausado", "activo", "activo"],
@@ -117,22 +206,84 @@ test("cierra el PiP de la pestaña incluso si el video flotante está en pausa",
   assert.equal(escenario.documento.pictureInPictureElement, null);
 });
 
+test("elige el video con el doble de área visible y permite cerrar su PiP", async () => {
+  const escenario = simularNavegador({
+    reproducciones: ["activo", "activo"],
+    rectangulos: [
+      { left: 0, top: 0, right: 320, bottom: 180 },
+      { left: 0, top: 200, right: 640, bottom: 380 },
+    ],
+  });
+
+  await escenario.pulsar();
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[1]);
+  await escenario.pulsar();
+
+  assert.deepEqual(escenario.operaciones, [["abrir", 1], ["cerrar"]]);
+});
+
+test("compara la parte de cada reproductor que queda dentro de la ventana", async () => {
+  const escenario = simularNavegador({
+    reproducciones: ["activo", "activo"],
+    rectangulos: [
+      { left: 700, top: 400, right: 1500, bottom: 950 },
+      { left: 0, top: 0, right: 320, bottom: 180 },
+    ],
+  });
+
+  await escenario.pulsar();
+
+  assert.deepEqual(escenario.operaciones, [["abrir", 1]]);
+});
+
+test("descarta un reproductor oculto al comparar videos activos", async () => {
+  const escenario = simularNavegador({
+    reproducciones: ["activo", "activo"],
+    indicesOcultos: [1],
+    rectangulos: [undefined, { left: 0, top: 0, right: 720, bottom: 405 }],
+  });
+
+  await escenario.pulsar();
+
+  assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
+});
+
 const casosConAviso = [
   ["sin video", {}, "No hay videos en esta pestaña"],
   [
-    "con videos en pausa o terminados",
-    { reproducciones: ["pausado", "terminado"] },
-    "Reproduce un video y vuelve a intentar",
+    "con videos sin cargar o terminados",
+    { reproducciones: ["sinCargar", "terminado"] },
+    "Reproduce el video y vuelve a pulsar Tabinet Man.",
   ],
   [
     "con varios videos activos",
     { reproducciones: ["activo", "activo"] },
-    "Deja un solo video en reproducción y vuelve a intentar",
+    "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
+  ],
+  [
+    "si el video más grande no alcanza el doble del otro",
+    {
+      reproducciones: ["activo", "activo"],
+      rectangulos: [undefined, { left: 0, top: 200, right: 500, bottom: 380 }],
+    },
+    "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
+  ],
+  [
+    "si todos los videos activos están fuera de la ventana",
+    {
+      reproducciones: ["activo", "activo"],
+      rectangulos: [
+        { left: 0, top: 650, right: 320, bottom: 830 },
+        { left: 0, top: 850, right: 640, bottom: 1210 },
+      ],
+    },
+    "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
   ],
   [
     "cuando Brave rechaza la apertura",
     { reproducciones: ["activo"], errorAlAbrir: new Error("Apertura rechazada") },
     "No se pudo abrir Picture-in-Picture",
+    "!",
   ],
   [
     "cuando Brave rechaza el cierre",
@@ -142,33 +293,68 @@ const casosConAviso = [
       errorAlCerrar: new Error("Cierre rechazado"),
     },
     "No se pudo cerrar Picture-in-Picture",
+    "!",
   ],
   [
     "cuando la pestaña está restringida",
     { errorAlInyectar: new Error("Página restringida") },
     "Tabinet Man no pudo acceder a esta pestaña.",
+    "!",
   ],
 ];
 
-for (const [caso, opciones, mensaje] of casosConAviso) {
+for (const [caso, opciones, mensaje, insignia = "i"] of casosConAviso) {
   test(`muestra un aviso ${caso}`, async () => {
     const escenario = simularNavegador(opciones);
 
     await escenario.pulsar();
 
-    assert.deepEqual(escenario.avisos, { titulo: mensaje, insignia: "!" });
+    assert.deepEqual(escenario.avisos, { titulo: mensaje, insignia });
   });
 }
 
 test("un intento exitoso quita el aviso previo", async () => {
-  const escenario = simularNavegador({ reproducciones: ["pausado"] });
+  const escenario = simularNavegador({ reproducciones: ["sinCargar"] });
   await escenario.pulsar();
-  assert.equal(escenario.avisos.insignia, "!");
+  assert.equal(escenario.avisos.insignia, "i");
 
-  escenario.videos[0].paused = false;
+  escenario.videos[0].readyState = 1;
   await escenario.pulsar();
 
   assert.deepEqual(escenario.avisos, { titulo: tituloPredeterminado, insignia: "" });
+});
+
+test("muestra el consejo inicial una vez y conserva el cierre con el segundo clic", async () => {
+  const almacenamiento = {};
+  const escenario = simularNavegador({ reproducciones: ["activo"], almacenamiento });
+
+  await escenario.pulsar();
+  assert.deepEqual(escenario.avisosIniciales, ["documento-prueba"]);
+  assert.equal(almacenamiento.avisoPiPAutomaticoMostrado, true);
+
+  await escenario.pulsar();
+  assert.equal(escenario.documento.pictureInPictureElement, null);
+  await escenario.pulsar();
+  assert.deepEqual(escenario.avisosIniciales, ["documento-prueba"]);
+
+  const navegadorReiniciado = simularNavegador({ reproducciones: ["pausado"], almacenamiento });
+  await navegadorReiniciado.pulsar();
+  assert.deepEqual(navegadorReiniciado.avisosIniciales, []);
+});
+
+test("un fallo del consejo inicial no altera PiP ni consume el aviso", async () => {
+  const almacenamiento = {};
+  const escenario = simularNavegador({
+    reproducciones: ["pausado"],
+    almacenamiento,
+    errorAlMostrarAviso: new Error("No se pudo mostrar el aviso"),
+  });
+
+  await escenario.pulsar();
+
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
+  assert.deepEqual(escenario.avisos, { titulo: tituloPredeterminado, insignia: "" });
+  assert.deepEqual(almacenamiento, {});
 });
 
 test("un segundo clic mientras hay una solicitud activa no revierte la acción", async () => {
@@ -187,3 +373,102 @@ test("un segundo clic mientras hay una solicitud activa no revierte la acción",
   assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
   assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
 });
+
+test("el atajo espera a que el flotante se abra antes de minimizar", async () => {
+  let confirmarApertura;
+  const apertura = new Promise((resolver) => { confirmarApertura = resolver; });
+  const escenario = simularNavegador({
+    reproducciones: ["activo"],
+    antesDeAbrir: () => apertura,
+  });
+
+  const solicitud = escenario.minimizar();
+  await new Promise(setImmediate);
+  try {
+    assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
+    assert.equal(escenario.documento.pictureInPictureElement, null);
+  } finally {
+    confirmarApertura();
+  }
+  await solicitud;
+
+  assert.deepEqual(escenario.operaciones, [["abrir", 0], ["minimizar", 3]]);
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
+  assert.deepEqual(escenario.avisosIniciales, []);
+});
+
+test("el atajo conserva el flotante que ya estaba abierto, incluso en pausa", async () => {
+  const escenario = simularNavegador({ reproducciones: ["pausado"], indiceFlotante: 0 });
+
+  await escenario.minimizar();
+
+  assert.deepEqual(escenario.operaciones, [["minimizar", 3]]);
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
+});
+
+test("el atajo conserva el aviso y la ventana si la pestaña no tiene video", async () => {
+  const escenario = simularNavegador();
+
+  await escenario.minimizar();
+
+  assert.deepEqual(escenario.operaciones, []);
+  assert.deepEqual(escenario.avisos, { titulo: "No hay videos en esta pestaña", insignia: "i" });
+});
+
+test("el atajo no minimiza si Brave rechaza la apertura de PiP", async () => {
+  const escenario = simularNavegador({
+    reproducciones: ["activo"],
+    errorAlAbrir: new Error("Apertura rechazada"),
+  });
+
+  await escenario.minimizar();
+
+  assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
+  assert.equal(escenario.avisos.titulo, "No se pudo abrir Picture-in-Picture");
+});
+
+test("el atajo no abre PiP ni minimiza si la página cambia después de cargar los scripts", async () => {
+  const escenario = simularNavegador({
+    reproducciones: ["activo"],
+    navegarDespuesDeCargar: true,
+  });
+
+  await escenario.minimizar();
+
+  assert.deepEqual(escenario.operaciones, []);
+  assert.deepEqual(escenario.avisos, {
+    titulo: "Tabinet Man no pudo acceder a esta pestaña.",
+    insignia: "!",
+  });
+});
+
+test("el atajo conserva PiP y muestra un aviso si falla la minimización", async () => {
+  const escenario = simularNavegador({
+    reproducciones: ["activo"],
+    errorAlMinimizar: new Error("Minimización rechazada"),
+  });
+
+  await escenario.minimizar();
+
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
+  assert.deepEqual(escenario.avisos, {
+    titulo: "PiP está abierto. No se pudo minimizar Brave.",
+    insignia: "!",
+  });
+});
+
+for (const [caso, pestana] of [
+  ["deja de estar activa", { active: false, windowId: 3 }],
+  ["se mueve a otra ventana", { active: true, windowId: 4 }],
+]) {
+  test(`el atajo no minimiza la ventana original si la pestaña ${caso}`, async () => {
+    const escenario = simularNavegador({
+      reproducciones: ["activo"],
+      pestanaAntesDeMinimizar: pestana,
+    });
+
+    await escenario.minimizar();
+
+    assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
+  });
+}

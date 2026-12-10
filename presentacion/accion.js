@@ -1,36 +1,93 @@
 const tituloPredeterminado = chrome.runtime.getManifest().action.default_title;
-const mensajes = {
-  correcto: "",
+const avisos = {
   sinVideo: "No hay videos en esta pestaña",
-  sinReproduccion: "Reproduce un video y vuelve a intentar",
-  variosVideos: "Deja un solo video en reproducción y vuelve a intentar",
+  videoNoDisponible: "Reproduce el video y vuelve a pulsar Tabinet Man.",
+  variosVideos: "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
+};
+const errores = {
   errorPiP: "No se pudo abrir Picture-in-Picture",
   errorCierrePiP: "No se pudo cerrar Picture-in-Picture",
   errorAcceso: "Tabinet Man no pudo acceder a esta pestaña.",
+  errorMinimizar: "PiP está abierto. No se pudo minimizar Brave.",
 };
 const solicitudesActivas = new Set();
+let mostrandoAvisoInicial = false;
 
-async function solicitarPiP(idPestana) {
+async function solicitarPiP(idPestana, conservarAbierto) {
   try {
-    const [ejecucion] = await chrome.scripting.executeScript({
+    const [carga] = await chrome.scripting.executeScript({
       target: { tabId: idPestana },
-      files: ["datos/videoPagina.js", "negocio/alternarPiP.js"],
+      files: ["datos/videoPagina.js", "negocio/gestionarPiP.js"],
     });
-    return ejecucion?.result ?? { estado: "errorPiP" };
+    if (!carga?.documentId) {
+      return { estado: "errorAcceso" };
+    }
+
+    const destino = { tabId: idPestana, documentIds: [carga.documentId] };
+    const [ejecucion] = await chrome.scripting.executeScript({
+      target: destino,
+      func: (conservar) => gestionarPiP({ conservarAbierto: conservar }),
+      args: [conservarAbierto],
+    });
+    return ejecucion?.result ? { ...ejecucion.result, destino } : { estado: "errorPiP" };
   } catch (error) {
     return { estado: "errorAcceso", detalle: error.message };
   }
 }
 
-chrome.action.onClicked.addListener(async ({ id: idPestana }) => {
+async function mostrarAvisoInicial(destino) {
+  if (mostrandoAvisoInicial) {
+    return;
+  }
+
+  mostrandoAvisoInicial = true;
+  try {
+    const { avisoPiPAutomaticoMostrado } = await chrome.storage.local.get("avisoPiPAutomaticoMostrado");
+    if (avisoPiPAutomaticoMostrado) {
+      return;
+    }
+
+    const [ejecucion] = await chrome.scripting.executeScript({
+      target: destino,
+      files: ["presentacion/avisoPiP.js"],
+    });
+    if (ejecucion?.result) {
+      await chrome.storage.local.set({ avisoPiPAutomaticoMostrado: true });
+    }
+  } catch (error) {
+    console.warn("Tabinet Man no pudo mostrar el aviso inicial.", error);
+  } finally {
+    mostrandoAvisoInicial = false;
+  }
+}
+
+async function minimizarVentana(idPestana, idVentana) {
+  try {
+    const pestanaActual = await chrome.tabs.get(idPestana);
+    if (pestanaActual.active && pestanaActual.windowId === idVentana) {
+      await chrome.windows.update(idVentana, { state: "minimized" });
+    }
+    return { estado: "correcto" };
+  } catch (error) {
+    return { estado: "errorMinimizar", detalle: error.message };
+  }
+}
+
+async function ejecutarAccion({ id: idPestana, windowId: idVentana }, minimizar = false) {
   if (idPestana === undefined || solicitudesActivas.has(idPestana)) {
     return;
   }
 
   solicitudesActivas.add(idPestana);
   try {
-    const { estado, detalle } = await solicitarPiP(idPestana);
-    const mensaje = mensajes[estado];
+    let resultado = await solicitarPiP(idPestana, minimizar);
+    if (minimizar && resultado.estado === "correcto") {
+      resultado = await minimizarVentana(idPestana, idVentana);
+    }
+
+    const { estado, detalle, abrioVentana, destino } = resultado;
+    const mensaje = avisos[estado] ?? errores[estado] ?? tituloPredeterminado;
+    const insignia = avisos[estado] ? "i" : errores[estado] ? "!" : "";
     if (detalle) {
       console.warn(mensaje, detalle);
     }
@@ -38,16 +95,36 @@ chrome.action.onClicked.addListener(async ({ id: idPestana }) => {
     await Promise.all([
       chrome.action.setTitle({
         tabId: idPestana,
-        title: mensaje || tituloPredeterminado,
+        title: mensaje,
       }),
       chrome.action.setBadgeText({
         tabId: idPestana,
-        text: mensaje ? "!" : "",
+        text: insignia,
       }),
     ]);
+
+    if (!minimizar && abrioVentana) {
+      await mostrarAvisoInicial(destino);
+    }
   } catch (error) {
     console.warn("Tabinet Man no pudo actualizar el icono.", error);
   } finally {
     solicitudesActivas.delete(idPestana);
+  }
+}
+
+chrome.action.onClicked.addListener(ejecutarAccion);
+
+chrome.runtime.onMessage.addListener((mensaje, remitente, responder) => {
+  if (mensaje?.tipo === "abrirGuiaPiP" && remitente.id === chrome.runtime.id && remitente.tab) {
+    chrome.tabs.create({ url: chrome.runtime.getURL("presentacion/guiaPiP.html") })
+      .then(() => responder(true), () => responder(false));
+    return true;
+  }
+});
+
+chrome.commands.onCommand.addListener((comando, pestana) => {
+  if (comando === "minimizar-con-pip" && pestana?.windowId >= 0) {
+    return ejecutarAccion(pestana, true);
   }
 });

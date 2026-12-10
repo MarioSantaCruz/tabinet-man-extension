@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Tabinet Man",
-  "version": "0.4",
-  "description": "Abre y cierra Picture-in-Picture para el video de la pestaña activa.",
-  "permissions": ["activeTab", "scripting"],
+  "version": "0.5",
+  "description": "Abre el video de la pestaña activa en una ventana flotante con un clic.",
+  "permissions": ["activeTab", "scripting", "storage"],
   "background": {
     "service_worker": "presentacion/accion.js"
   },
@@ -25,6 +25,12 @@
       "suggested_key": {
         "default": "Ctrl+Shift+Y"
       }
+    },
+    "minimizar-con-pip": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U"
+      },
+      "description": "Minimizar con PiP"
     }
   }
 }
