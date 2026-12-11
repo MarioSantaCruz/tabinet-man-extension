@@ -22,6 +22,11 @@ También puedes usar **Ctrl + Mayús + Y** para abrir o cerrar el flotante.
 
 El modo manual busca videos HTML5 (`<video>`) en el documento principal de la pestaña. Los reproductores dentro de un `iframe` quedan fuera de ese alcance.
 
+## Qué cambia en la v0.6
+
+- **Minimizar con el ratón.** Haz clic derecho en el icono de Tabinet Man y elige **Minimizar con PiP**. El flotante se abre antes de minimizar Brave.
+- **Guía disponible desde el icono.** Haz clic derecho en Tabinet Man y elige **Opciones** para volver a consultar los dos ajustes del modo automático y sus capturas.
+
 ## Qué cambia en la v0.5
 
 - **Videos en pausa.** Puedes abrir PiP con un video cargado aunque esté pausado.
@@ -33,16 +38,24 @@ Puedes cambiar los atajos en `brave://extensions/shortcuts`. Si alguno aparece c
 
 ## PiP automático al cambiar de ventana (opcional)
 
-Este modo usa una función experimental de Brave. Puedes usar el modo manual desde la instalación y configurar el automático cuando quieras. Probé el flujo automático con YouTube en Brave 1.101.63 para Windows al cambiar a una ventana maximizada del Explorador de archivos.
+Este modo usa una función experimental de Brave. Puedes usar el modo manual desde la instalación y configurar el automático cuando quieras. Probé el flujo con YouTube en Brave 1.101.63 para Windows al cambiar de pestaña y al pasar a otra aplicación que cubría Brave por completo.
 
-1. En `brave://flags`, busca `browser-initiated-automatic-picture-in-picture` y `auto-picture-in-picture-on-window-occluded`. Selecciona **Enabled** en ambos menús y pulsa **Reiniciar** para aplicar los cambios.
+1. En `brave://flags`, busca estos dos ajustes y selecciona **Enabled** en ambos menús.
 
-   ![Menú del segundo ajuste de PiP automático con Enabled resaltado](recursos/habilitar.png)
+   - **Browser initiated automatic picture in picture** (`browser-initiated-automatic-picture-in-picture`) permite abrir PiP automáticamente al cambiar de pestaña. Si el menú dice **Default (Disabled)**, cámbialo a **Enabled**.
+
+     ![Primer ajuste de PiP automático con la opción Enabled resaltada](recursos/habilitar-pip-automatico.webp)
+
+   - **Auto picture in picture on window occluded** (`auto-picture-in-picture-on-window-occluded`) permite que el modo automático se active también cuando otra ventana cubre Brave por completo.
+
+     ![Ajuste para activar PiP cuando otra ventana cubre Brave, con Enabled resaltado](recursos/habilitar.png)
+
+   Pulsa **Reiniciar** después de activar ambos ajustes.
 
 2. Después de reiniciar, reproduce un video de YouTube con sonido y cambia de pestaña. Si aparece el aviso de **Imagen en imagen automática**, elige **Permitir esta vez** para probarlo o **Permitir en todas las visitas**.
 3. Vuelve a la pestaña del video y cambia a una ventana que cubra Brave por completo, como Visual Studio Code maximizado. El video pasa al flotante y vuelve a la pestaña cuando regresas a Brave.
 
-Si minimizas Brave con el botón de Windows mientras el flotante está cerrado, el video permanece en su pestaña.
+Si minimizas Brave con el botón de Windows mientras el flotante está cerrado, el video permanece en su pestaña. Para que el flotante aparezca antes de minimizar, usa **Minimizar con PiP** en el menú del icono o pulsa **Ctrl + Mayús + U**.
 
 [Referencia de Chrome sobre PiP automático al cambiar de pestaña](https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser)
 
@@ -62,11 +75,11 @@ Organicé el código en tres capas.
 | [`negocio/`](negocio) | Elige el video y decide si abre, conserva o cierra el flotante. |
 | [`datos/`](datos) | Obtiene los reproductores HTML5, calcula su área visible y llama a la API de PiP. |
 
-La extensión usa `activeTab` y `scripting` para ejecutar el control de PiP en la pestaña que el usuario eligió. Usa `storage` para recordar si ya mostró el aviso inicial.
+La extensión usa `activeTab` y `scripting` para ejecutar el control de PiP en la pestaña que el usuario eligió. Usa `storage` para recordar si ya mostró el aviso inicial y `contextMenus` para añadir **Minimizar con PiP** al menú del icono.
 
 ## Pruebas automatizadas
 
-Las pruebas simulan el navegador y cubren la selección de video, la apertura con el video pausado, el cierre, los avisos, los clics simultáneos y el atajo para minimizar. Desde la raíz del repositorio, ejecútalas con Node.js 18 o posterior.
+Las pruebas simulan el navegador y cubren la selección de video, la apertura con el video pausado, el cierre, los avisos, los clics simultáneos y las acciones para minimizar. Desde la raíz del repositorio, ejecútalas con Node.js 18 o posterior.
 
 ```sh
 node --test pruebas/flujosPiP.test.js

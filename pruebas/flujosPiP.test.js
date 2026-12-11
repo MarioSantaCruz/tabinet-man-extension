@@ -70,10 +70,18 @@ function simularNavegador({
     HTMLMediaElement: { HAVE_METADATA: 1 },
   });
   let alPulsar;
+  let alInstalar;
   let alEjecutarComando;
+  let alPulsarMenu;
+  const opcionesMenu = [];
   const chrome = {
     runtime: {
       getManifest: () => manifiesto,
+      onInstalled: {
+        addListener(funcion) {
+          alInstalar = funcion;
+        },
+      },
       onMessage: { addListener() {} },
     },
     storage: {
@@ -105,6 +113,19 @@ function simularNavegador({
       onCommand: {
         addListener(funcion) {
           alEjecutarComando = funcion;
+        },
+      },
+    },
+    contextMenus: {
+      async removeAll() {
+        opcionesMenu.length = 0;
+      },
+      create(opcion) {
+        opcionesMenu.push(opcion);
+      },
+      onClicked: {
+        addListener(funcion) {
+          alPulsarMenu = funcion;
         },
       },
     },
@@ -164,8 +185,11 @@ function simularNavegador({
     avisosIniciales,
     documento,
     operaciones,
+    opcionesMenu,
     videos,
+    instalar: () => alInstalar(),
     pulsar: () => alPulsar(pestana),
+    pulsarMenu: (menuItemId) => alPulsarMenu({ menuItemId }, pestana),
     minimizar: () => alEjecutarComando("minimizar-con-pip", pestana),
   };
 }
@@ -371,6 +395,21 @@ test("un segundo clic mientras hay una solicitud activa no revierte la acción",
   await Promise.all([primerClic, segundoClic]);
 
   assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
+});
+
+test("el menú del icono permite abrir el flotante y minimizar Brave", async () => {
+  const escenario = simularNavegador({ reproducciones: ["activo"] });
+  await escenario.instalar();
+  await escenario.instalar();
+
+  assert.equal(escenario.opcionesMenu.length, 1);
+  const [opcion] = escenario.opcionesMenu;
+  assert.equal(opcion.title, "Minimizar con PiP");
+  assert.deepEqual(Array.from(opcion.contexts), ["action"]);
+  await escenario.pulsarMenu(opcion.id);
+
+  assert.deepEqual(escenario.operaciones, [["abrir", 0], ["minimizar", 3]]);
   assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
 });
 

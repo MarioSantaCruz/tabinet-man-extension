@@ -1,4 +1,5 @@
 const tituloPredeterminado = chrome.runtime.getManifest().action.default_title;
+const idMinimizarConPiP = "minimizar-con-pip";
 const avisos = {
   sinVideo: "No hay videos en esta pestaña",
   videoNoDisponible: "Reproduce el video y vuelve a pulsar Tabinet Man.",
@@ -115,16 +116,30 @@ async function ejecutarAccion({ id: idPestana, windowId: idVentana }, minimizar 
 
 chrome.action.onClicked.addListener(ejecutarAccion);
 
+chrome.runtime.onInstalled.addListener(async () => {
+  await chrome.contextMenus.removeAll();
+  chrome.contextMenus.create({
+    id: idMinimizarConPiP,
+    title: "Minimizar con PiP",
+    contexts: ["action"],
+  });
+});
+
 chrome.runtime.onMessage.addListener((mensaje, remitente, responder) => {
   if (mensaje?.tipo === "abrirGuiaPiP" && remitente.id === chrome.runtime.id && remitente.tab) {
-    chrome.tabs.create({ url: chrome.runtime.getURL("presentacion/guiaPiP.html") })
+    chrome.runtime.openOptionsPage()
       .then(() => responder(true), () => responder(false));
     return true;
   }
 });
 
-chrome.commands.onCommand.addListener((comando, pestana) => {
-  if (comando === "minimizar-con-pip" && pestana?.windowId >= 0) {
+function atenderComandoMinimizar(idComando, pestana) {
+  if (idComando === idMinimizarConPiP && pestana?.windowId >= 0) {
     return ejecutarAccion(pestana, true);
   }
-});
+}
+
+chrome.commands.onCommand.addListener(atenderComandoMinimizar);
+chrome.contextMenus.onClicked.addListener(({ menuItemId }, pestana) =>
+  atenderComandoMinimizar(menuItemId, pestana),
+);
