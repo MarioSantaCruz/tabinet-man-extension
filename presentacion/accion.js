@@ -1,6 +1,3 @@
-/* SPDX-FileCopyrightText: 2026 Mario Santacruz
- * SPDX-License-Identifier: GPL-3.0-only
- */
 const tituloPredeterminado = chrome.runtime.getManifest().action.default_title;
 const idMinimizarConPiP = "minimizar-con-pip";
 const avisos = {

@@ -1,6 +1,3 @@
-/* SPDX-FileCopyrightText: 2026 Mario Santacruz
- * SPDX-License-Identifier: GPL-3.0-only
- */
 (() => {
   const videoFlotante = document.pictureInPictureElement;
   if (!videoFlotante || document.hidden) {

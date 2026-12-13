@@ -1,6 +1,3 @@
-/* SPDX-FileCopyrightText: 2026 Mario Santacruz
- * SPDX-License-Identifier: GPL-3.0-only
- */
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");

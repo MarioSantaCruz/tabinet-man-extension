@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abre el video de la pestaña activa en una ventana flotante y sigue viéndolo mientras trabajas en otra aplicación.">
+  <title>Tabinet Man</title>
+  <link rel="icon" href="recursos/iconos/icono128.png">
+  <link rel="stylesheet" href="presentacion/tabinet.css">
+  <link rel="stylesheet" href="index.css">
+  <script src="vistaLocal.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior marco">
+      <div>
+        <p class="marca">One Week, One Project</p>
+        <h1>Tabinet Man</h1>
+      </div>
+      <img class="cabecera__icono" src="recursos/iconos/icono128.png" alt="" width="128" height="128">
+    </div>
+  </header>
+
+  <nav class="navegacion" aria-label="Contenido de la página">
+    <div class="marco navegacion__interior">
+      <a href="#instalacion">Instalación</a>
+      <a href="#uso">Uso</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="https://github.com/MarioSantaCruz/tabinet-man">GitHub</a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <div class="portada marco">
+      <div>
+        <p>Abre el video de la pestaña activa en una ventana flotante (PiP) y sigue viéndolo mientras trabajas en otra aplicación.</p>
+        <a class="boton portada__accion" href="#instalacion">Instalar Tabinet Man</a>
+      </div>
+      <img class="portada__ilustracion" src="recursos/iconos/TabTab.png" alt="Ilustración de una ventana de video sobre otra aplicación" width="338" height="201">
+    </div>
+
+    <section class="seccion seccion--alternada" id="instalacion" aria-labelledby="t-instalacion">
+      <div class="marco seccion__interior">
+        <div>
+          <h2 id="t-instalacion">Instalación</h2>
+          <p>En Windows, puedes instalar Tabinet Man en Chrome, Brave y Microsoft Edge.</p>
+          <ul class="navegadores" aria-label="Sitios oficiales de los navegadores">
+            <li>
+              <a href="https://www.google.com/chrome/" aria-label="Sitio oficial de Google Chrome">
+                <span class="navegadores__icono navegadores__icono--chrome" aria-hidden="true">C</span>
+                <span>Chrome</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://brave.com/download/" aria-label="Sitio oficial de Brave">
+                <span class="navegadores__icono navegadores__icono--brave" aria-hidden="true">B</span>
+                <span>Brave</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://explore.microsoft.com/en-us/edge/download" aria-label="Sitio oficial de Microsoft Edge">
+                <span class="navegadores__icono navegadores__icono--edge" aria-hidden="true">E</span>
+                <span>Edge</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.firefox.com/" aria-label="Sitio oficial de Firefox">
+                <span class="navegadores__icono navegadores__icono--firefox" aria-hidden="true">F</span>
+                <span>Firefox</span>
+              </a>
+            </li>
+          </ul>
+          <p><a href="https://github.com/MarioSantaCruz/tabinet-man#instalar-en-windows">Ver los pasos de instalación</a></p>
+        </div>
+        <img class="seccion__adorno" src="recursos/iconos/icono48_2.png" alt="" width="96" height="96">
+      </div>
+    </section>
+
+    <section class="seccion marco" id="uso" aria-labelledby="t-uso">
+      <h2 id="t-uso">Uso</h2>
+      <ol class="pasos">
+        <li>Abre un video.</li>
+        <li>Pulsa el icono de Tabinet Man en el menú de extensiones para abrir el flotante.</li>
+        <li>Para cerrarlo, vuelve a la pestaña del video y pulsa el icono otra vez.</li>
+      </ol>
+      <div class="panel marco-pixel">
+        <h3>Atajos en Windows</h3>
+        <dl class="atajos">
+          <div><dt>Abrir o cerrar el flotante</dt><dd><kbd>Ctrl + Mayús + Y</kbd></dd></div>
+          <div><dt>Minimizar con PiP</dt><dd><kbd>Ctrl + Mayús + 7</kbd></dd></div>
+        </dl>
+        <p class="nota">Puedes cambiar los atajos desde la página de extensiones del navegador.</p>
+      </div>
+      <p class="nota limite">PiP requiere un reproductor compatible en el documento principal de la pestaña.</p>
+    </section>
+
+    <section class="seccion seccion--alternada" id="proyecto" aria-labelledby="t-proyecto">
+      <div class="marco seccion__interior">
+        <div>
+          <h2 id="t-proyecto">Sobre el proyecto</h2>
+          <p>Hice Tabinet Man para seguir viendo videos mientras trabajo en Visual Studio Code.</p>
+          <p>El nombre y la paleta se inspiran en <cite>Cabinet Man</cite>, del álbum <cite>Spirit Phone</cite> de Lemon Demon.</p>
+          <p><a href="https://github.com/MarioSantaCruz/tabinet-man/blob/main/CHANGELOG.md">Historial de cambios</a></p>
+        </div>
+        <img class="seccion__adorno" src="recursos/iconos/icono48_3.png" alt="" width="96" height="96">
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior marco">
+      <p class="pie__meta pie__firma">
+        <img src="recursos/iconos/icono32_3.png" alt="" width="32" height="32">
+        Tabinet Man - Mario Santa Cruz, 2026
+      </p>
+      <p class="pie__meta"><a href="privacidad.html">Política de privacidad</a> - <a href="https://github.com/MarioSantaCruz/tabinet-man/issues">Reportar un problema</a></p>
+      <p class="pie__meta pie__creditos">
+        Iconos de Chrome y Firefox por <a href="https://www.flaticon.com/authors/magnific">Magnific - Flaticon</a> -
+        Iconos de <a href="https://icons8.com/icons/set/brave-browser-icons">Brave</a> y
+        <a href="https://icons8.com/icon/PBZ80YK1Fgoi/microsoft-edge">Edge</a> por <a href="https://icons8.com/">Icons8</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

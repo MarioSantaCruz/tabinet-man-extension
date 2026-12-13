@@ -5,7 +5,8 @@
 - Actualicé la guía y el aviso inicial para usar Tabinet Man en Brave, Chrome y Microsoft Edge.
 - Cambié a **Ctrl + Mayús + 7** el atajo sugerido para abrir el flotante y minimizar el navegador.
 - Añadí un aviso cuando Picture-in-Picture no está disponible en la pestaña.
-- Documenté la compatibilidad en Windows y añadí la política de privacidad de la extensión.
+- Documenté la compatibilidad en Windows y añadí la web con la política de privacidad.
+- Incorporé los avisos de licencia y documenté la autoría del video de prueba y del GIF de la guía.
 
 ## v0.7
 

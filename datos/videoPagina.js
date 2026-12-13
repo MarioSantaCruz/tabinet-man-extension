@@ -1,6 +1,3 @@
-/* SPDX-FileCopyrightText: 2026 Mario Santacruz
- * SPDX-License-Identifier: GPL-3.0-only
- */
 function obtenerVideos() {
   return Array.from(document.querySelectorAll("video"));
 }

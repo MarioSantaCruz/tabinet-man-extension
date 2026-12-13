@@ -16,7 +16,7 @@ Empecé este proyecto en la primera semana de One Week, One Project.
 | Chrome | `chrome://extensions` | `chrome://extensions/shortcuts` |
 | Microsoft Edge | `edge://extensions` | `edge://extensions/shortcuts` |
 
-Probé el PiP manual en los tres navegadores con YouTube en Windows. La sección de PiP automático documenta el flujo experimental que probé en Brave. Firefox queda pendiente de adaptación y pruebas.
+En la v0.8 comprobé el PiP manual en Windows con la mesa de pruebas. En Chrome abrí y cerré el flotante con el atajo y comprobé que sigue abierto al minimizar. En Edge lo abrí y cerré desde el icono con el video en pausa. La guía de PiP automático recoge las pruebas anteriores en Brave. Quedan pendientes una nueva prueba manual de esta versión en Brave y la adaptación a Firefox.
 
 Si ya tienes Tabinet Man cargado desde esa carpeta, pulsa **Volver a cargar** en su ficha después de actualizar los archivos.
 
@@ -32,9 +32,12 @@ El modo manual busca videos HTML5 (`<video>`) en el documento principal de la pe
 
 ## Cambios de la v0.8
 
-Actualicé el aviso inicial y los enlaces de la guía para Brave, Chrome y Edge. Cambié el atajo sugerido para minimizar porque Edge reserva **Ctrl + Mayús + U** para Leer en voz alta. Añadí un aviso específico para las pestañas en las que la API de PiP no está disponible.
+- Actualicé el aviso inicial y los enlaces a los atajos de Brave, Chrome y Edge. El atajo sugerido para minimizar con el flotante es **Ctrl + Mayús + 7**.
+- Añadí un aviso para las pestañas en las que Picture-in-Picture no está disponible.
+- Preparé la [web del proyecto](docs/index.html) y la [política de privacidad](docs/privacidad.html). La guía conserva el GIF con la configuración de Brave y la mesa de pruebas incluye el video que grabé de mi perrito.
+- Documenté las licencias del código y los textos, la autoría de las grabaciones y los créditos de los recursos externos.
 
-Consulta el [historial de cambios](CHANGELOG.md) y la [política de privacidad](PRIVACIDAD.md).
+Consulta el [historial de cambios](CHANGELOG.md) para ver las versiones anteriores.
 
 ## Cambios de la v0.7
 
@@ -69,7 +72,7 @@ Este modo usa una función experimental de Brave. Puedes usar el modo manual des
    - **Auto picture in picture on window occluded** (`auto-picture-in-picture-on-window-occluded`) permite que el modo automático se active también cuando otra ventana cubre Brave por completo.
    - **Browser initiated automatic picture in picture** (`browser-initiated-automatic-picture-in-picture`) permite abrir PiP automáticamente al cambiar de pestaña. Si el menú dice **Default (Disabled)**, cámbialo a **Enabled**.
 
-   Pulsa **Reiniciar** después de activar ambos ajustes.
+   Pulsa **Reiniciar** después de activar ambos ajustes. [Ver el GIF de configuración](recursos/tabinet-man-activar-pip-brave.gif).
 
 2. Después de reiniciar, reproduce un video de YouTube con sonido y cambia de pestaña. Si aparece el aviso de **Imagen en imagen automática**, elige **Permitir esta vez** para probarlo o **Permitir en todas las visitas**.
 3. Vuelve a la pestaña del video y cambia a una ventana que cubra Brave por completo, como Visual Studio Code maximizado. El video pasa al flotante y vuelve a la pestaña cuando regresas a Brave.
@@ -80,7 +83,7 @@ Si minimizas Brave con el botón de Windows mientras el flotante está cerrado, 
 
 ## Desarrollo y pruebas locales
 
-Para probar la extensión en una página abierta como archivo local, habilita **Permitir el acceso a URL de archivo** en los detalles de Tabinet Man. Abre `pruebas/video.html` en Brave y usa el [video de muestra](pruebas/videoPrueba.webm) o elige otro archivo. La muestra se puede regenerar con `python pruebas/generarMuestra.py` si tienes OpenCV instalado.
+Para probar la extensión en una página abierta como archivo local, habilita **Permitir el acceso a URL de archivo** en los detalles de Tabinet Man. Abre `pruebas/video.html` en Brave y usa el [video de muestra que grabé de mi perrito](pruebas/videoPrueba.mp4) o elige otro archivo.
 
 Para probar por HTTP, inicia el servidor desde la raíz del repositorio para que se carguen los estilos y los recursos de ambas páginas.
 
@@ -106,7 +109,7 @@ La extensión usa `activeTab` y `scripting` para ejecutar el control de PiP en l
 
 ## Pruebas automatizadas
 
-Añadí pruebas para comprobar los recursos locales, la estructura compartida de las dos páginas, la lista de atajos y el aviso inicial. Las pruebas del flujo de PiP cubren la selección de video, la apertura y el cierre del flotante, los clics simultáneos y la opción de minimizar. Ejecútalas desde la raíz del repositorio con Node.js 18 o posterior.
+Las 36 pruebas de la v0.8 cubren la selección de video, la apertura y el cierre de PiP, los clics simultáneos, la opción de minimizar y los casos en que el navegador no admite PiP. También comprueban los recursos locales, los atajos y el aviso inicial. Para ejecutarlas, uso Node.js 18 o posterior desde la raíz del repositorio.
 
 ```sh
 node --test
@@ -114,14 +117,15 @@ node --test
 
 ## Licencias
 
-© 2026 Mario Santacruz.
+© 2026 Mario Santa Cruz.
 
 | Componente | Licencia |
 | --- | --- |
-| JavaScript, CSS y estructura funcional de HTML, manifiesto, scripts, pruebas y muestra generada | [GPL-3.0-only](LICENSE) |
+| JavaScript, CSS y estructura funcional de HTML, manifiesto, scripts y pruebas | [GPL-3.0-only](LICENSE) |
 | Textos originales del README, la guía, la documentación y el sitio | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Logotipo, TabTab, iconos e ilustraciones originales de marca | [Derechos reservados](BRANDING.md) |
 | Departure Mono | [SIL OFL 1.1](recursos/fuentes/departure-mono/LICENSE) |
+| Video de prueba y grabación de la guía | [Grabaciones de Mario Santa Cruz](THIRD_PARTY_NOTICES.md#grabaciones-del-proyecto) |
 
 Consulta los [créditos de terceros](THIRD_PARTY_NOTICES.md) y la [guía para contribuir](CONTRIBUTING.md).
 
@@ -129,8 +133,8 @@ La edición oficial es gratuita. Puedo habilitar donaciones voluntarias o acorda
 
 ## Código fuente de cada versión
 
-Cada publicación debe enlazar la etiqueta de Git correspondiente a los archivos que se entreguen. El ZIP incluye el código de la extensión en su forma editable y los avisos de licencia.
+Cada publicación debe enlazar la etiqueta de Git correspondiente a los archivos que se entreguen. El ZIP de distribución debe incluir el código de la extensión en su forma editable y los avisos de licencia.
 
 ## GitHub Pages
 
-La página y su política de privacidad están en `docs/`. Al publicar el repositorio revisado, selecciona **Deploy from a branch**, rama `main` y carpeta `/docs` en **Settings → Pages**.
+La web está en [docs/index.html](docs/index.html) y su política de privacidad en [docs/privacidad.html](docs/privacidad.html). Para publicar, usa la copia con el historial revisado y la carpeta `/docs`.
