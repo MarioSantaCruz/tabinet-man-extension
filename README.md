@@ -22,7 +22,7 @@ También puedes usar **Ctrl + Mayús + Y** para abrir o cerrar el flotante.
 
 El modo manual busca videos HTML5 (`<video>`) en el documento principal de la pestaña. Los reproductores dentro de un `iframe` quedan fuera de ese alcance.
 
-## Guía y mesa de pruebas
+## Cambios de la v0.7
 
 Reorganicé la guía de PiP para explicar el uso manual, las opciones automáticas, los atajos y los problemas frecuentes. Sustituí las capturas de Brave por un GIF que muestra cómo buscar los ajustes, habilitarlos y reiniciar el navegador.
 

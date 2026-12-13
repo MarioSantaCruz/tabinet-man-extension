@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabinet Man",
-  "version": "0.6",
+  "version": "0.7",
   "description": "Abre el video de la pestaña activa en una ventana flotante con un clic.",
   "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
   "background": {
