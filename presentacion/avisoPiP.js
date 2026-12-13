@@ -8,6 +8,7 @@
   const sombra = aviso.attachShadow({ mode: "closed" });
   const estilos = new CSSStyleSheet();
   estilos.replaceSync(`
+    :host { all: initial; }
     aside {
       box-sizing: border-box;
       position: fixed;
@@ -16,18 +17,20 @@
       z-index: 2147483647;
       width: min(320px, calc(100vw - 32px));
       padding: 16px;
-      color: #241e1a;
-      background: #fffdfa;
-      border: 1px solid #d8cfc8;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px #0003;
-      font: 14px/1.45 system-ui, sans-serif;
+      color: #1d0518;
+      background: #fff4cc;
+      border: 1px solid #7d0f1f;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 #1d0518;
+      font: 14px/1.45 ui-monospace, Consolas, monospace;
     }
-    strong { display: block; padding-right: 32px; font-size: 15px; }
-    p { margin: 6px 0 12px; }
+    strong { display: block; padding-right: 32px; color: #7d0f1f; }
+    p { margin: 6px 0 12px; overflow-wrap: anywhere; }
     button { cursor: pointer; font: inherit; }
-    button:focus-visible { outline: 2px solid #1760a5; outline-offset: 3px; }
-    .guia { border: 0; border-radius: 6px; padding: 7px 12px; color: white; background: #9c3422; }
+    button:focus-visible { outline: 2px solid #30675d; outline-offset: 3px; }
+    .guia { border: 1px solid #7d0f1f; border-radius: 6px; padding: 7px 12px; color: #fff9e8; background: #7d0f1f; }
+    .guia:hover:not(:disabled) { color: #1d0518; background: #ffaf00; }
+    .guia:disabled { opacity: .65; cursor: wait; }
     .cerrar {
       position: absolute;
       top: 8px;
@@ -35,12 +38,12 @@
       width: 32px;
       height: 32px;
       border: 0;
-      border-radius: 6px;
+      border-radius: 4px;
       background: transparent;
       color: inherit;
       font-size: 20px;
     }
-    .cerrar:hover { background: #eee7e1; }
+    .cerrar:hover { background: #f5dfad; }
   `);
   sombra.adoptedStyleSheets = [estilos];
 

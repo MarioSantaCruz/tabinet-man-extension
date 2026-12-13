@@ -1,56 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PiP automático en Brave | Tabinet Man</title>
-    <script src="guiaPiP.js" defer></script>
-  </head>
-  <body>
-    <main>
-      <h1>PiP automático en Brave</h1>
-      <button type="button" id="abrirAjustes">Abrir ajustes de Brave</button>
-      <ol>
-        <li>
-          <p>En <code>brave://flags</code>, selecciona <strong>Enabled</strong> en estos dos ajustes.</p>
-          <ul>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabinet Man - Guía de Picture-in-Picture</title>
+  <link rel="stylesheet" href="tabinet.css">
+  <link rel="stylesheet" href="guiaPiP.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior marco">
+      <div>
+        <p class="marca">
+          <img src="../recursos/iconos/icono128.png" alt="" width="40" height="40">
+          Tabinet Man
+        </p>
+        <h1>Guía de Picture-in-Picture</h1>
+      </div>
+      <img class="cabecera__icono" src="../recursos/iconos/icono128.png" alt="" width="128" height="128">
+    </div>
+  </header>
+
+  <div class="guia marco">
+    <div class="guia__lateral">
+      <nav class="indice marco-pixel" aria-label="Contenido de la guía">
+        <ul>
+          <li><a href="#manual">PiP manual</a></li>
+          <li><a href="#automatico">Opciones automáticas</a></li>
+          <li><a href="#atajos">Atajos</a></li>
+          <li><a href="#problemas">Problemas frecuentes</a></li>
+        </ul>
+      </nav>
+      <img class="adorno-lateral guia__adorno-indice" src="../recursos/iconos/icono32_2.png" alt="" width="64" height="64">
+    </div>
+
+    <main id="contenido" class="pagina">
+      <p>
+        Tabinet Man mantiene el vídeo en una ventana flotante de Picture-in-Picture (PiP) para que
+        siga visible mientras trabajas en otra pestaña o aplicación. Esta guía resume el uso manual y qué
+        opciones dependen de la configuración de Brave.
+      </p>
+
+      <section class="seccion seccion--con-apoyo" id="manual" aria-labelledby="t-manual">
+        <div class="seccion__inicio">
+          <h2 id="t-manual">PiP manual</h2>
+          <p>Funciona con videos HTML5 compatibles con PiP en el documento principal de la pestaña. No necesita activar las opciones experimentales de Brave. Los videos dentro de un iframe quedan fuera del alcance de la extensión.</p>
+        </div>
+        <img class="apoyo ilustracion-pip" src="../recursos/iconos/TabTab.png" alt="Una ventana flotante de Tabinet Man sobre otra aplicación" width="338" height="201">
+        <div class="seccion__texto">
+          <ol class="pasos">
+            <li>Abre un video y espera a que cargue. Puede estar en reproducción o en pausa.</li>
+            <li>Pulsa el icono de Tabinet Man en la barra de Brave. También puedes usar el <a href="#atajos">atajo asignado</a>.</li>
             <li>
-              <p><code>browser-initiated-automatic-picture-in-picture</code> permite abrir PiP al cambiar de pestaña. Si el menú dice <strong>Default (Disabled)</strong>, cámbialo a <strong>Enabled</strong>.</p>
-              <p>
-                <img
-                  src="../recursos/habilitar-pip-automatico.webp"
-                  alt="Primer ajuste de PiP automático con la opción Enabled resaltada."
-                  width="887"
-                  height="165"
-                  style="max-width: 100%; height: auto;"
-                >
-              </p>
-              <p><a href="../recursos/habilitar-pip-automatico.webp" target="_blank" rel="noopener">Ver captura del primer ajuste</a></p>
+              Cambia a otra aplicación. Para cerrar el flotante, vuelve a la pestaña y pulsa Tabinet Man otra vez o usa el control de la ventana PiP.
             </li>
+          </ol>
+          <p>Para minimizar Brave conservando el video, haz clic derecho en el icono de Tabinet Man y elige <strong>Minimizar con PiP</strong>, o utiliza su atajo.</p>
+          <p class="nota">Si hay varios videos y no se puede elegir uno inequívocamente, deja en reproducción solo el que quieres abrir o deja un único reproductor visible.</p>
+        </div>
+      </section>
+
+      <section class="seccion seccion--con-apoyo" id="automatico" aria-labelledby="t-automatico">
+        <div class="seccion__inicio">
+          <h2 id="t-automatico">Opciones automáticas según Brave</h2>
+          <p>Este modo es opcional y utiliza funciones experimentales nativas de Brave, no de Tabinet Man. Las opciones pueden variar o desaparecer según la versión del navegador.</p>
+          <p><button class="boton" type="button" data-abrir="brave://flags/#browser-initiated-automatic-picture-in-picture">Abrir ajustes de Brave</button></p>
+          <p class="nota" data-estado-acceso role="status"></p>
+        </div>
+        <details class="apoyo demostracion marco-pixel">
+          <summary>
+            <span class="demostracion__icono"><img src="../recursos/iconos/icono32.png" alt="" width="32" height="32"></span>
+            <span>Ver demostración animada</span>
+          </summary>
+          <img class="demostracion__gif" src="../recursos/tabinet-man-activar-pip-brave.gif" alt="Cómo buscar los dos ajustes de PiP, seleccionar Enabled y reiniciar Brave." width="1280" height="720" loading="lazy">
+          <p><a href="../recursos/tabinet-man-activar-pip-brave.gif" target="_blank" rel="noopener">Abrir el GIF a tamaño completo</a></p>
+        </details>
+        <div class="seccion__texto">
+          <ol class="pasos">
             <li>
-              <p><code>auto-picture-in-picture-on-window-occluded</code> permite que PiP se abra cuando otra ventana cubre Brave por completo.</p>
-              <p>
-                <img
-                  src="../recursos/habilitar.png"
-                  alt="Ajuste para activar PiP cuando otra ventana cubre Brave, con Enabled resaltado."
-                  width="890"
-                  height="172"
-                  style="max-width: 100%; height: auto;"
-                >
-              </p>
-              <p><a href="../recursos/habilitar.png" target="_blank" rel="noopener">Ver captura del segundo ajuste</a></p>
+              En <a href="brave://flags/#browser-initiated-automatic-picture-in-picture" data-abrir><code>brave://flags</code></a>, busca <code>picture in picture</code> y selecciona <strong>Enabled</strong> en los dos ajustes siguientes.
+              <p class="nota" data-estado-acceso role="status"></p>
+              <ul>
+                <li><code>auto-picture-in-picture-on-window-occluded</code>: abre PiP cuando otra ventana cubre Brave por completo.</li>
+                <li><code>browser-initiated-automatic-picture-in-picture</code>: abre PiP al cambiar de pestaña. Si aparece <strong>Default (Disabled)</strong>, cambia a <strong>Enabled</strong>.</li>
+              </ul>
+              Pulsa <strong>Reiniciar</strong> después de activar ambos ajustes.
             </li>
-          </ul>
-          <p>Pulsa <strong>Reiniciar</strong> después de activar ambos ajustes.</p>
-        </li>
-        <li>
-          <p>Reproduce un video de YouTube con sonido y cambia de pestaña. Si Brave pide permiso para PiP automático, elige <strong>Permitir esta vez</strong> o <strong>Permitir en todas las visitas</strong>.</p>
-        </li>
-        <li>
-          <p>Vuelve a YouTube y cambia a una ventana maximizada que cubra Brave por completo. El video se verá en el flotante y volverá a su pestaña al regresar a Brave.</p>
-        </li>
-      </ol>
-      <p>Para minimizar Brave y seguir viendo el video, haz clic derecho en el icono de Tabinet Man y elige <strong>Minimizar con PiP</strong>.</p>
+            <li>Después de reiniciar, reproduce un video de YouTube con sonido y cambia de pestaña. Si Brave solicita permiso para imagen en imagen automática, elige <strong>Permitir esta vez</strong> o <strong>Permitir en todas las visitas</strong>.</li>
+            <li>Vuelve a la pestaña del video y cambia a una ventana maximizada que cubra Brave por completo. El video debería pasar al flotante y regresar a su pestaña cuando vuelvas a Brave.</li>
+          </ol>
+          <p class="nota">Si minimizas Brave con el botón de Windows y PiP está cerrado, el video puede quedarse en la pestaña. Usa <strong>Minimizar con PiP</strong> para abrirlo antes de minimizar.</p>
+          <p class="nota">Si las flags no aparecen, utiliza el modo manual. El permiso de reproducción automática no sustituye estas opciones experimentales.</p>
+        </div>
+      </section>
+
+      <section class="seccion" id="atajos" aria-labelledby="t-atajos">
+        <h2 id="t-atajos">Atajos de teclado</h2>
+        <p data-atajos-estado>Consultando atajos…</p>
+        <ul data-atajos-lista hidden></ul>
+        <button class="boton boton--secundario" type="button" data-abrir="brave://extensions/shortcuts">
+          Configurar atajos
+        </button>
+        <p class="nota" data-estado-acceso role="status"></p>
+        <p class="nota">
+          Los atajos muestran las combinaciones asignadas actualmente. Si abres la guía fuera de la extensión, puedes copiar las direcciones o escribirlas en Brave.
+        </p>
+      </section>
+
+      <section class="seccion seccion--con-apoyo" id="problemas" aria-labelledby="t-problemas">
+        <div class="seccion__inicio">
+          <h2 id="t-problemas">Problemas frecuentes</h2>
+          <dl class="faq">
+            <dt>No aparece "Picture in picture" en el menú</dt>
+            <dd>
+              Algunos reproductores propios y los vídeos protegidos (DRM) no ofrecen el menú nativo.
+              Prueba el botón de la extensión. Si el sitio o el navegador impiden PiP, la extensión no puede garantizar que funcione.
+            </dd>
+            <dt>La ventana flotante se cierra sola</dt>
+            <dd>
+              Si la página detiene o sustituye el vídeo, la ventana PiP termina con él. Vuelve a
+              lanzarla desde el botón de la extensión.
+            </dd>
+            <dt>Quiero volver al tamaño original</dt>
+            <dd>Cierra la ventana flotante: el vídeo regresa a su sitio en la página.</dd>
+          </dl>
+        </div>
+        <img class="apoyo adorno-lateral guia__adorno-faq" src="../recursos/iconos/icono48_3.png" alt="" width="96" height="96">
+      </section>
     </main>
-  </body>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__interior marco">
+      <p class="pie__meta">Para probar la extensión, consulta Desarrollo y pruebas locales en el README del repositorio.</p>
+      <p class="pie__meta">Tabinet Man - One Week, One Project</p>
+    </div>
+  </footer>
+
+  <script src="guiaPiP.js"></script>
+</body>
 </html>

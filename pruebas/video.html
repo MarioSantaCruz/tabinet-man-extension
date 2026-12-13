@@ -1,32 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prueba de Tabinet Man</title>
-  </head>
-  <body>
-    <h1>Prueba de Tabinet Man</h1>
-    <p><label>Elegir otro video local <input type="file" accept="video/*"></label></p>
-    <p>Espera a que cargue el video y pulsa el icono de Tabinet Man. Puedes probarlo en reproducción o en pausa.</p>
-    <video src="videoPrueba.mp4" controls loop style="max-width: 100%; max-height: 65vh"></video>
-    <script>
-      const selectorVideo = document.querySelector('input[type="file"]');
-      const reproductor = document.querySelector("video");
-      let urlVideo;
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabinet Man - Mesa de pruebas</title>
+  <link rel="stylesheet" href="../presentacion/tabinet.css">
+  <link rel="stylesheet" href="video.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
 
-      selectorVideo.addEventListener("change", () => {
-        const [archivo] = selectorVideo.files;
-        if (!archivo) {
-          return;
-        }
+  <header class="cabecera">
+    <div class="cabecera__interior marco">
+      <div>
+        <p class="marca">
+          <img src="../recursos/iconos/icono128.png" alt="" width="40" height="40">
+          Tabinet Man
+        </p>
+        <h1>Mesa de pruebas</h1>
+      </div>
+      <img class="cabecera__icono" src="../recursos/iconos/icono128.png" alt="" width="128" height="128">
+    </div>
+  </header>
 
-        if (urlVideo) {
-          URL.revokeObjectURL(urlVideo);
-        }
-        urlVideo = URL.createObjectURL(archivo);
-        reproductor.src = urlVideo;
-      });
-    </script>
-  </body>
+  <main id="contenido" class="banco marco">
+    <section class="escenario" aria-label="Reproductor">
+      <div class="jugador" data-zona-arrastre>
+        <video data-video src="videoPrueba.mp4" controls loop playsinline preload="metadata"></video>
+        <div class="vacio" data-vacio hidden>
+          <p>No se pudo cargar el video.</p>
+          <p class="nota">Arrastra un archivo sobre este área o elige uno más abajo.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mesa">
+      <section class="panel marco-pixel" aria-labelledby="t-fuente">
+        <h2 id="t-fuente">Fuente</h2>
+        <div class="campo">
+          <input id="archivo" class="entrada-archivo" type="file" accept="video/*" aria-describedby="archivo-estado">
+          <label class="boton boton--secundario" for="archivo">Elegir archivo</label>
+          <p class="nota nombre-archivo" id="archivo-estado" role="status">Ningún archivo seleccionado</p>
+        </div>
+        <form class="campo" data-formulario-url>
+          <label for="url">URL directa del video</label>
+          <div class="fila">
+            <input id="url" name="url" type="url" autocomplete="off">
+            <button class="boton" type="submit">Cargar</button>
+          </div>
+        </form>
+        <p><button class="boton boton--secundario" type="button" data-muestra>Restaurar muestra</button></p>
+        <p class="nota">
+          El video de muestra se carga al abrir la página. Puedes reemplazarlo por un archivo local o una URL directa de video.
+        </p>
+      </section>
+
+      <section class="panel marco-pixel" aria-labelledby="t-acciones">
+        <h2 id="t-acciones">Acciones</h2>
+        <div class="acciones">
+          <button class="boton" type="button" data-pip>Alternar PiP nativo</button>
+          <button class="boton boton--secundario" type="button" data-pip-salir>Salir de PiP</button>
+        </div>
+        <p class="nota">
+          Para probar Tabinet Man y su aviso real, pulsa el icono de la extensión (también con el video en pausa). Los botones de esta página prueban solamente la API nativa del navegador.
+        </p>
+        <p class="nota">Para una prueba del aviso inicial, usa una instalación nueva o borra únicamente el estado del aviso en el almacenamiento de la extensión.</p>
+        <p class="nota" data-mensaje role="status"></p>
+      </section>
+    </div>
+
+    <section class="panel marco-pixel diagnostico" aria-labelledby="t-diagnostico">
+      <h2 id="t-diagnostico">Diagnóstico</h2>
+      <dl class="datos">
+        <div class="fila-dato"><dt>PiP en el navegador</dt><dd data-d-pip-soporte>-</dd></div>
+        <div class="fila-dato"><dt>Estado de carga</dt><dd data-d-estado>-</dd></div>
+        <div class="fila-dato"><dt>Dimensiones</dt><dd data-d-dimensiones>-</dd></div>
+        <div class="fila-dato"><dt>Duración</dt><dd data-d-duracion>-</dd></div>
+        <div class="fila-dato"><dt>Posición</dt><dd data-d-posicion>-</dd></div>
+        <div class="fila-dato"><dt>Reproduciendo</dt><dd data-d-reproduciendo>-</dd></div>
+        <div class="fila-dato"><dt>PiP activo</dt><dd data-d-pip>-</dd></div>
+        <div class="fila-dato"><dt>Último error</dt><dd data-d-error>-</dd></div>
+      </dl>
+    </section>
+    <img class="adorno-lateral banco__adorno banco__adorno--inicio" src="../recursos/iconos/icono32_3.png" alt="" width="64" height="64">
+    <img class="adorno-lateral banco__adorno banco__adorno--fin" src="../recursos/iconos/icono48_2.png" alt="" width="96" height="96">
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior marco">
+      <p class="pie__meta">Para probar la extensión, consulta Desarrollo y pruebas locales en el README del repositorio.</p>
+      <p class="pie__meta">Tabinet Man - One Week, One Project</p>
+    </div>
+  </footer>
+
+  <script src="video.js"></script>
+</body>
 </html>

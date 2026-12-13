@@ -1,0 +1,159 @@
+.banco {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 1fr);
+  grid-template-areas:
+    "reproductor controles"
+    "diagnostico controles";
+  grid-template-rows: auto 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  padding-block: 1.5rem 3rem;
+}
+
+.escenario { grid-area: reproductor; }
+
+.jugador {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--tinta);
+  border: 6px solid var(--tinta);
+  box-shadow: 0 var(--grosor-pixel) 0 var(--guinda);
+}
+.jugador--suelto {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+.jugador video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.vacio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--paso);
+  padding: var(--paso);
+  text-align: center;
+  color: var(--papel);
+  background: var(--tinta);
+}
+.vacio p { margin: 0; color: inherit; }
+
+.mesa {
+  display: grid;
+  grid-area: controles;
+  gap: 1.25rem;
+}
+
+.panel {
+  min-width: 0;
+  background: var(--papel);
+  padding: clamp(0.875rem, 3vw, 1.25rem);
+}
+
+.panel h2 {
+  margin-bottom: calc(var(--paso) * 1.5);
+}
+
+.campo {
+  margin: 0 0 calc(var(--paso) * 2);
+}
+.campo label:not(.boton) {
+  display: block;
+  margin-bottom: calc(var(--paso) * 0.75);
+  font-size: 1rem;
+  color: var(--texto-2);
+}
+input[type="url"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.375rem 0.5rem;
+  background: var(--papel);
+  color: var(--tinta);
+  border: var(--grosor-pixel) solid var(--tinta);
+  border-radius: 0;
+}
+.entrada-archivo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.entrada-archivo:focus-visible + label {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+.nombre-archivo {
+  margin: var(--paso) 0 0;
+  overflow-wrap: anywhere;
+}
+.fila,
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--paso);
+  align-items: center;
+}
+.fila input { flex: 1 1 12rem; }
+.acciones { margin-bottom: 0.875rem; }
+
+.diagnostico { grid-area: diagnostico; }
+.datos {
+  margin: 0;
+  font-size: 1rem;
+}
+.datos .fila-dato {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--paso);
+  padding: 0.375rem 0.625rem;
+}
+.datos .fila-dato:nth-child(odd) { background: var(--fondo); }
+.datos dt { color: var(--texto-2); }
+.datos dd {
+  flex-shrink: 0;
+  max-width: 50%;
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 80rem) {
+  .banco__adorno {
+    position: absolute;
+    display: block;
+  }
+
+  .banco__adorno--inicio {
+    inset-block-start: 7rem;
+    inset-inline-start: -5rem;
+  }
+
+  .banco__adorno--fin {
+    inset-block-start: 19rem;
+    inset-inline-end: -5rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .banco {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "reproductor" "controles" "diagnostico";
+    grid-template-rows: auto;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 52rem) {
+  .mesa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

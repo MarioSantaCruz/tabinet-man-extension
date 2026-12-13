@@ -1,0 +1,254 @@
+@font-face {
+  font-family: "Departure Mono";
+  src: url("../recursos/fuentes/departure-mono/DepartureMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Superficies */
+  --fondo: #fff4cc;
+  --papel: #fff9e8;
+  --papel-tostado: #f5dfad;
+  --borde: #a68465;
+
+  /* Marca */
+  --guinda: #7d0f1f;
+  --mostaza: #ffaf00;
+
+  /* Texto */
+  --tinta: #1d0518;
+  --texto-2: #654735;
+  --foco: #30675d;
+
+  --paso: 8px;
+  --grosor-pixel: 3px;
+  --margen: clamp(1rem, 4vw, 2rem);
+  --ancho-pagina: 68rem;
+  --ancho-texto: 66ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: "Departure Mono", ui-monospace, Consolas, monospace;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1, h2 {
+  margin: 0 0 var(--paso);
+  color: var(--guinda);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+button,
+input,
+kbd,
+code {
+  font-family: inherit;
+}
+
+p {
+  margin: 0 0 var(--paso);
+  max-width: var(--ancho-texto);
+}
+
+a {
+  color: var(--guinda);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--tinta);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.salto {
+  position: absolute;
+  left: -9999px;
+  top: var(--paso);
+  background: var(--guinda);
+  color: var(--papel);
+  padding: var(--paso) calc(var(--paso) * 2);
+}
+
+.salto:focus {
+  left: var(--paso);
+  z-index: 10;
+}
+.salto:hover { color: var(--papel); }
+
+.marco {
+  width: 100%;
+  max-width: var(--ancho-pagina);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.cabecera {
+  background: var(--papel);
+}
+
+.cabecera__interior {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 4vw, 2.5rem);
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.75rem);
+}
+
+.cabecera__icono {
+  display: block;
+  width: clamp(3rem, 12vw, 8rem);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.marca {
+  display: flex;
+  gap: var(--paso);
+  align-items: center;
+  margin-bottom: calc(var(--paso) * 2);
+  color: var(--guinda);
+  font-size: 1rem;
+}
+
+.marca img {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.adorno-lateral {
+  display: none;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.marco-pixel,
+.boton {
+  border: var(--grosor-pixel) solid var(--tinta);
+  border-radius: 0;
+  box-shadow: 0 var(--grosor-pixel) 0 var(--tinta);
+}
+
+.marco-pixel {
+  position: relative;
+  margin-inline: var(--grosor-pixel);
+  border-inline: 0;
+}
+
+/* Los marcos decorativos tienen esquinas escalonadas. */
+.marco-pixel::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--grosor-pixel));
+  border-inline: var(--grosor-pixel) solid var(--tinta);
+  pointer-events: none;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  min-height: 2.5rem;
+  background: var(--guinda);
+  color: var(--papel);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.boton:hover {
+  background: var(--mostaza);
+  color: var(--tinta);
+}
+
+.boton:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--tinta);
+}
+
+.boton--secundario {
+  background: transparent;
+  color: var(--guinda);
+  box-shadow: none;
+}
+
+.boton--secundario:hover {
+  background: var(--papel-tostado);
+}
+
+kbd {
+  font-size: 0.9em;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-bottom-width: 2px;
+  border-radius: 0.25rem;
+  padding: 0.05em 0.5em;
+}
+
+.nota {
+  color: var(--texto-2);
+  font-size: 1rem;
+  max-width: var(--ancho-texto);
+}
+.nota:empty { margin: 0; }
+
+.pie {
+  background: var(--papel-tostado);
+}
+
+.pie__interior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--paso);
+  padding-block: calc(var(--paso) * 3);
+}
+
+.pie__meta {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--texto-2);
+}
+
+@media (max-width: 36rem) {
+  .cabecera h1 { font-size: clamp(1.5rem, 6vw, 1.75rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: none; }
+}
+code { overflow-wrap: anywhere; }
