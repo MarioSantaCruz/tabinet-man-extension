@@ -8,13 +8,6 @@
 
 El nombre y la paleta se inspiran en *Cabinet Man* y *Spirit Phone*, de Lemon Demon. La grabación musical y la portada del álbum no se incluyen en el proyecto.
 
-## Iconos de navegadores de la vista local
-
-- Iconos de Chrome y Firefox por [Magnific - Flaticon](https://www.flaticon.com/authors/magnific). El [icono de Chrome](https://www.flaticon.com/free-icon/chrome_2374412) tiene licencia editorial. [Condiciones de Flaticon](https://www.flaticon.com/legal/).
-- Iconos de [Brave](https://icons8.com/icons/set/brave-browser-icons) y [Microsoft Edge](https://icons8.com/icon/PBZ80YK1Fgoi/microsoft-edge) por [Icons8](https://icons8.com/). [Condiciones de Icons8](https://icons8.com/license).
-
-Los créditos identifican la procedencia de los dibujos. Los nombres y logotipos corresponden a sus respectivos titulares. Tabinet Man es un proyecto independiente. Los PNG descargados se usan en la vista local y se excluyen de Git, del sitio público y del paquete de la extensión.
-
 ## Grabaciones del proyecto
 
 - [Video de muestra](pruebas/videoPrueba.mp4). Grabé a mi perrito para probar el reproductor. © 2026 Mario Santa Cruz. Derechos reservados.

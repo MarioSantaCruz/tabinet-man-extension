@@ -16,7 +16,7 @@ Empecé este proyecto en la primera semana de One Week, One Project.
 | Chrome | `chrome://extensions` | `chrome://extensions/shortcuts` |
 | Microsoft Edge | `edge://extensions` | `edge://extensions/shortcuts` |
 
-En la v0.8 comprobé el PiP manual en Windows con la mesa de pruebas. En Chrome abrí y cerré el flotante con el atajo y comprobé que sigue abierto al minimizar. En Edge lo abrí y cerré desde el icono con el video en pausa. La guía de PiP automático recoge las pruebas anteriores en Brave. Quedan pendientes una nueva prueba manual de esta versión en Brave y la adaptación a Firefox.
+En la v0.8 comprobé el PiP manual en Windows. En Chrome abrí y cerré el flotante con el atajo y comprobé que sigue abierto al minimizar. En Edge lo abrí y cerré desde el icono con el video en pausa. En Brave abrí el flotante desde el icono con un video de YouTube, cambié de pestaña y lo cerré al volver. La guía recoge las pruebas anteriores del PiP automático en Brave. La adaptación a Firefox está pendiente.
 
 Si ya tienes Tabinet Man cargado desde esa carpeta, pulsa **Volver a cargar** en su ficha después de actualizar los archivos.
 

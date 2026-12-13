@@ -74,26 +74,17 @@
 }
 
 .navegadores a:hover { background: var(--papel-tostado); }
-.navegadores a:hover span:last-child,
-.navegadores a:focus-visible span:last-child { text-decoration: underline; }
+.navegadores a:hover span,
+.navegadores a:focus-visible span { text-decoration: underline; }
+
+.filtro-navegadores { position: absolute; }
+
+.navegadores__tinte { flood-color: var(--guinda); }
 
 .navegadores__icono {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 2px solid var(--tinta);
-  box-shadow: 0 2px 0 var(--tinta);
-  background: var(--guinda);
-  color: var(--papel);
-  font-size: 1.125rem;
-  line-height: 1;
-}
-
-.navegadores a:hover .navegadores__icono,
-.navegadores a:focus-visible .navegadores__icono {
-  background-color: var(--mostaza);
-  color: var(--tinta);
+  display: block;
+  image-rendering: pixelated;
+  filter: url("#tinte-navegadores");
 }
 
 .panel {
@@ -132,8 +123,6 @@
 .atajos > div:nth-child(odd) { background: var(--papel); }
 .atajos dd { margin: 0; }
 .limite { margin-top: calc(var(--paso) * 2); }
-
-.pie__creditos { display: none; }
 
 .politica h2 { margin-top: calc(var(--paso) * 3); }
 

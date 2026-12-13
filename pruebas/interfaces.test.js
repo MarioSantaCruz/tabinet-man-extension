@@ -39,7 +39,8 @@ function aviso({ hayPiP = true, oculta = false, respuesta = true } = {}) {
 }
 
 test("las páginas tienen recursos locales existentes y scripts externos", () => {
-  for (const ruta of ["presentacion/guiaPiP.html", "pruebas/video.html"]) {
+  const paginas = ["presentacion/guiaPiP.html", "pruebas/video.html", "docs/index.html", "docs/privacidad.html"];
+  for (const ruta of paginas) {
     const html = leer(ruta);
     for (const [, referencia] of html.matchAll(/\b(?:href|src)="([^"#]+)"/g)) {
       if (/^[a-z]+:/i.test(referencia)) continue;
