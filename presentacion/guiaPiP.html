@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Mario Santacruz
+     SPDX-License-Identifier: GPL-3.0-only AND CC-BY-SA-4.0
+     GPL para el código funcional y CC BY-SA para el texto original. -->
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -28,7 +31,7 @@
       <nav class="indice marco-pixel" aria-label="Contenido de la guía">
         <ul>
           <li><a href="#manual">PiP manual</a></li>
-          <li><a href="#automatico">Opciones automáticas</a></li>
+          <li><a href="#automatico">PiP automático en Brave</a></li>
           <li><a href="#atajos">Atajos</a></li>
           <li><a href="#problemas">Problemas frecuentes</a></li>
         </ul>
@@ -39,44 +42,35 @@
     <main id="contenido" class="pagina">
       <p>
         Tabinet Man mantiene el vídeo en una ventana flotante de Picture-in-Picture (PiP) para que
-        siga visible mientras trabajas en otra pestaña o aplicación. Esta guía resume el uso manual y qué
-        opciones dependen de la configuración de Brave.
+        siga visible mientras trabajas en otra pestaña o aplicación.
       </p>
 
       <section class="seccion seccion--con-apoyo" id="manual" aria-labelledby="t-manual">
         <div class="seccion__inicio">
           <h2 id="t-manual">PiP manual</h2>
-          <p>Funciona con videos HTML5 compatibles con PiP en el documento principal de la pestaña. No necesita activar las opciones experimentales de Brave. Los videos dentro de un iframe quedan fuera del alcance de la extensión.</p>
+          <p>Funciona con videos HTML5 compatibles con PiP en el documento principal de la pestaña.</p>
         </div>
         <img class="apoyo ilustracion-pip" src="../recursos/iconos/TabTab.png" alt="Una ventana flotante de Tabinet Man sobre otra aplicación" width="338" height="201">
         <div class="seccion__texto">
           <ol class="pasos">
             <li>Abre un video y espera a que cargue. Puede estar en reproducción o en pausa.</li>
-            <li>Pulsa el icono de Tabinet Man en la barra de Brave. También puedes usar el <a href="#atajos">atajo asignado</a>.</li>
+            <li>Pulsa el icono de Tabinet Man en la barra del navegador o usa el <a href="#atajos">atajo asignado</a>.</li>
             <li>
               Cambia a otra aplicación. Para cerrar el flotante, vuelve a la pestaña y pulsa Tabinet Man otra vez o usa el control de la ventana PiP.
             </li>
           </ol>
-          <p>Para minimizar Brave conservando el video, haz clic derecho en el icono de Tabinet Man y elige <strong>Minimizar con PiP</strong>, o utiliza su atajo.</p>
+          <p>Para minimizar el navegador con el video flotante, haz clic derecho en el icono de Tabinet Man y elige <strong>Minimizar con PiP</strong> o usa su atajo.</p>
           <p class="nota">Si hay varios videos y no se puede elegir uno inequívocamente, deja en reproducción solo el que quieres abrir o deja un único reproductor visible.</p>
         </div>
       </section>
 
       <section class="seccion seccion--con-apoyo" id="automatico" aria-labelledby="t-automatico">
         <div class="seccion__inicio">
-          <h2 id="t-automatico">Opciones automáticas según Brave</h2>
-          <p>Este modo es opcional y utiliza funciones experimentales nativas de Brave, no de Tabinet Man. Las opciones pueden variar o desaparecer según la versión del navegador.</p>
+          <h2 id="t-automatico">PiP automático en Brave</h2>
+          <p>Este modo es opcional y utiliza funciones experimentales de Brave. Las opciones pueden variar según la versión del navegador.</p>
           <p><button class="boton" type="button" data-abrir="brave://flags/#browser-initiated-automatic-picture-in-picture">Abrir ajustes de Brave</button></p>
           <p class="nota" data-estado-acceso role="status"></p>
         </div>
-        <details class="apoyo demostracion marco-pixel">
-          <summary>
-            <span class="demostracion__icono"><img src="../recursos/iconos/icono32.png" alt="" width="32" height="32"></span>
-            <span>Ver demostración animada</span>
-          </summary>
-          <img class="demostracion__gif" src="../recursos/tabinet-man-activar-pip-brave.gif" alt="Cómo buscar los dos ajustes de PiP, seleccionar Enabled y reiniciar Brave." width="1280" height="720" loading="lazy">
-          <p><a href="../recursos/tabinet-man-activar-pip-brave.gif" target="_blank" rel="noopener">Abrir el GIF a tamaño completo</a></p>
-        </details>
         <div class="seccion__texto">
           <ol class="pasos">
             <li>
@@ -100,12 +94,14 @@
         <h2 id="t-atajos">Atajos de teclado</h2>
         <p data-atajos-estado>Consultando atajos…</p>
         <ul data-atajos-lista hidden></ul>
-        <button class="boton boton--secundario" type="button" data-abrir="brave://extensions/shortcuts">
-          Configurar atajos
-        </button>
+        <p>
+          Configura los atajos en <a href="brave://extensions/shortcuts" data-abrir>Brave</a>,
+          <a href="chrome://extensions/shortcuts" data-abrir>Chrome</a> o
+          <a href="edge://extensions/shortcuts" data-abrir>Edge</a>.
+        </p>
         <p class="nota" data-estado-acceso role="status"></p>
         <p class="nota">
-          Los atajos muestran las combinaciones asignadas actualmente. Si abres la guía fuera de la extensión, puedes copiar las direcciones o escribirlas en Brave.
+          Si una combinación figura como "Sin asignar" o la usa otra extensión, elige una libre en los ajustes del navegador.
         </p>
       </section>
 
@@ -115,8 +111,7 @@
           <dl class="faq">
             <dt>No aparece "Picture in picture" en el menú</dt>
             <dd>
-              Algunos reproductores propios y los vídeos protegidos (DRM) no ofrecen el menú nativo.
-              Prueba el botón de la extensión. Si el sitio o el navegador impiden PiP, la extensión no puede garantizar que funcione.
+              Prueba el botón de Tabinet Man. Si aparece el aviso de que PiP no está disponible, prueba otro video. El sitio, el navegador o un reproductor dentro de un iframe pueden impedir que se abra el flotante.
             </dd>
             <dt>La ventana flotante se cierra sola</dt>
             <dd>

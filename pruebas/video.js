@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 Mario Santacruz
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 (() => {
   'use strict';
 
@@ -147,7 +150,7 @@
 
   document.querySelector('[data-muestra]').addEventListener('click', () => {
     inputUrl.value = '';
-    cambiarFuente('videoPrueba.mp4');
+    cambiarFuente('videoPrueba.webm');
     anunciar('Video de muestra restaurado.');
   });
 

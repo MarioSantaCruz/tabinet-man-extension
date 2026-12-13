@@ -1,15 +1,19 @@
+/* SPDX-FileCopyrightText: 2026 Mario Santacruz
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 const tituloPredeterminado = chrome.runtime.getManifest().action.default_title;
 const idMinimizarConPiP = "minimizar-con-pip";
 const avisos = {
   sinVideo: "No hay videos en esta pestaña",
   videoNoDisponible: "Reproduce el video y vuelve a pulsar Tabinet Man.",
+  pipNoDisponible: "Picture-in-Picture no está disponible en esta pestaña.",
   variosVideos: "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
 };
 const errores = {
   errorPiP: "No se pudo abrir Picture-in-Picture",
   errorCierrePiP: "No se pudo cerrar Picture-in-Picture",
   errorAcceso: "Tabinet Man no pudo acceder a esta pestaña.",
-  errorMinimizar: "PiP está abierto. No se pudo minimizar Brave.",
+  errorMinimizar: "PiP está abierto. No se pudo minimizar la ventana.",
 };
 const solicitudesActivas = new Set();
 let mostrandoAvisoInicial = false;

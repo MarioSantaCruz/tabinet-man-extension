@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 Mario Santacruz
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 (() => {
   const videoFlotante = document.pictureInPictureElement;
   if (!videoFlotante || document.hidden) {
@@ -50,15 +53,15 @@
   const contenido = document.createElement("aside");
   contenido.setAttribute("aria-label", "Aviso de Tabinet Man");
   const titulo = document.createElement("strong");
-  titulo.textContent = "PiP automático en Brave";
+  titulo.textContent = "Guía de Tabinet Man";
   const texto = document.createElement("p");
   texto.setAttribute("role", "status");
-  texto.textContent = "Puedes configurar el flotante para que se abra al cambiar de ventana.";
+  texto.textContent = "Consulta cómo usar el flotante y configurar los atajos.";
 
   const verGuia = document.createElement("button");
   verGuia.type = "button";
   verGuia.className = "guia";
-  verGuia.textContent = "Ver cómo activarlo";
+  verGuia.textContent = "Abrir guía";
   verGuia.addEventListener("click", async (evento) => {
     if (!evento.isTrusted) {
       return;

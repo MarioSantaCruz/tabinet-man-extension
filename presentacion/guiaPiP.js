@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 Mario Santacruz
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 (() => {
   'use strict';
 
@@ -33,7 +36,7 @@
         estado.textContent = 'No hay atajos declarados.';
       }
     } catch {
-      estado.textContent = 'No se han podido leer los atajos. Puedes consultarlos en Brave.';
+      estado.textContent = 'No se han podido leer los atajos. Puedes consultarlos en los ajustes del navegador.';
     }
   }
 
@@ -55,7 +58,7 @@
         await navigator.clipboard.writeText(url);
         estadoAcceso.textContent = `Dirección copiada: ${url}`;
       } catch {
-        estadoAcceso.textContent = `Escribe esta dirección en Brave: ${url}`;
+        estadoAcceso.textContent = `Dirección para pegar en el navegador: ${url}`;
       }
     });
   });

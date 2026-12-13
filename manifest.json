@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabinet Man",
-  "version": "0.7",
+  "version": "0.8",
   "description": "Abre el video de la pestaña activa en una ventana flotante con un clic.",
   "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
   "background": {
@@ -32,7 +32,7 @@
     },
     "minimizar-con-pip": {
       "suggested_key": {
-        "default": "Ctrl+Shift+U"
+        "default": "Ctrl+Shift+7"
       },
       "description": "Minimizar con PiP"
     }

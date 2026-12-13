@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 Mario Santacruz
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
@@ -26,6 +29,7 @@ function simularNavegador({
   antesDeInyectar,
   navegarDespuesDeCargar = false,
   pestanaAntesDeMinimizar,
+  pipHabilitado = true,
   almacenamiento = {},
 } = {}) {
   const operaciones = [];
@@ -53,6 +57,7 @@ function simularNavegador({
     },
   }));
   const documento = {
+    pictureInPictureEnabled: pipHabilitado,
     pictureInPictureElement: videos[indiceFlotante] ?? null,
     querySelectorAll(selector) {
       assert.equal(selector, "video");
@@ -275,6 +280,11 @@ test("descarta un reproductor oculto al comparar videos activos", async () => {
 const casosConAviso = [
   ["sin video", {}, "No hay videos en esta pestaña"],
   [
+    "cuando Picture-in-Picture está deshabilitado",
+    { reproducciones: ["activo"], pipHabilitado: false },
+    "Picture-in-Picture no está disponible en esta pestaña.",
+  ],
+  [
     "con videos sin cargar o terminados",
     { reproducciones: ["sinCargar", "terminado"] },
     "Reproduce el video y vuelve a pulsar Tabinet Man.",
@@ -304,13 +314,13 @@ const casosConAviso = [
     "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
   ],
   [
-    "cuando Brave rechaza la apertura",
+    "cuando el navegador rechaza la apertura",
     { reproducciones: ["activo"], errorAlAbrir: new Error("Apertura rechazada") },
     "No se pudo abrir Picture-in-Picture",
     "!",
   ],
   [
-    "cuando Brave rechaza el cierre",
+    "cuando el navegador rechaza el cierre",
     {
       reproducciones: ["activo"],
       indiceFlotante: 0,
@@ -398,7 +408,7 @@ test("un segundo clic mientras hay una solicitud activa no revierte la acción",
   assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
 });
 
-test("el menú del icono permite abrir el flotante y minimizar Brave", async () => {
+test("el menú del icono permite abrir el flotante y minimizar la ventana", async () => {
   const escenario = simularNavegador({ reproducciones: ["activo"] });
   await escenario.instalar();
   await escenario.instalar();
@@ -454,7 +464,7 @@ test("el atajo conserva el aviso y la ventana si la pestaña no tiene video", as
   assert.deepEqual(escenario.avisos, { titulo: "No hay videos en esta pestaña", insignia: "i" });
 });
 
-test("el atajo no minimiza si Brave rechaza la apertura de PiP", async () => {
+test("el atajo no minimiza si el navegador rechaza la apertura de PiP", async () => {
   const escenario = simularNavegador({
     reproducciones: ["activo"],
     errorAlAbrir: new Error("Apertura rechazada"),
@@ -464,6 +474,19 @@ test("el atajo no minimiza si Brave rechaza la apertura de PiP", async () => {
 
   assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
   assert.equal(escenario.avisos.titulo, "No se pudo abrir Picture-in-Picture");
+});
+
+test("el atajo no minimiza si el reproductor carece de la API de PiP", async () => {
+  const escenario = simularNavegador({ reproducciones: ["activo"] });
+  escenario.videos[0].requestPictureInPicture = undefined;
+
+  await escenario.minimizar();
+
+  assert.deepEqual(escenario.operaciones, []);
+  assert.deepEqual(escenario.avisos, {
+    titulo: "Picture-in-Picture no está disponible en esta pestaña.",
+    insignia: "i",
+  });
 });
 
 test("el atajo no abre PiP ni minimiza si la página cambia después de cargar los scripts", async () => {
@@ -491,7 +514,7 @@ test("el atajo conserva PiP y muestra un aviso si falla la minimización", async
 
   assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
   assert.deepEqual(escenario.avisos, {
-    titulo: "PiP está abierto. No se pudo minimizar Brave.",
+    titulo: "PiP está abierto. No se pudo minimizar la ventana.",
     insignia: "!",
   });
 });

@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 Mario Santacruz
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 .guia {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
@@ -116,45 +119,6 @@
   height: auto;
   image-rendering: pixelated;
 }
-
-.demostracion {
-  max-width: var(--ancho-texto);
-  background: var(--fondo);
-  font-size: 1rem;
-}
-.demostracion summary {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) 0.6rem;
-  align-items: center;
-  gap: var(--paso);
-  padding: 0.625rem;
-  color: var(--guinda);
-  cursor: pointer;
-  list-style: none;
-}
-.demostracion summary:hover { background: var(--papel-tostado); }
-.demostracion summary:focus-visible { outline-offset: -3px; }
-.demostracion summary::after {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(-45deg);
-}
-.demostracion[open] summary::after { transform: rotate(45deg); }
-.demostracion__icono {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-}
-.demostracion__icono img { image-rendering: pixelated; }
-.demostracion__gif {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.demostracion p { margin: 0; padding: 0.625rem; }
 
 @media (min-width: 75rem) {
   .guia { max-width: 86rem; }

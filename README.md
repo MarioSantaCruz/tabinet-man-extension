@@ -4,27 +4,41 @@ Hice Tabinet Man para seguir viendo un video de Brave mientras trabajo en Visual
 
 Empecé este proyecto en la primera semana de One Week, One Project.
 
-## Instalar en Brave
+## Instalar en Windows
 
 1. Clona este repositorio o, en GitHub, pulsa **Code**, elige **Download ZIP** y descomprime el archivo.
-2. En Brave, abre `brave://extensions` y activa el **Modo de desarrollador**.
-3. Pulsa **Cargar descomprimida** y selecciona la carpeta que contiene `manifest.json`.
+2. Abre la página de extensiones de tu navegador y activa el **Modo de desarrollador**.
+3. Pulsa **Cargar descomprimida** o **Cargar desempaquetado** y selecciona la carpeta que contiene `manifest.json`.
 
-Si ya tienes Tabinet Man cargado desde esa carpeta, pulsa **Volver a cargar** en su ficha de `brave://extensions` después de actualizar los archivos.
+| Navegador | Extensiones | Atajos |
+| --- | --- | --- |
+| Brave | `brave://extensions` | `brave://extensions/shortcuts` |
+| Chrome | `chrome://extensions` | `chrome://extensions/shortcuts` |
+| Microsoft Edge | `edge://extensions` | `edge://extensions/shortcuts` |
+
+Probé el PiP manual en los tres navegadores con YouTube en Windows. La sección de PiP automático documenta el flujo experimental que probé en Brave. Firefox queda pendiente de adaptación y pruebas.
+
+Si ya tienes Tabinet Man cargado desde esa carpeta, pulsa **Volver a cargar** en su ficha después de actualizar los archivos.
 
 ## Usar el flotante
 
 1. Abre un video en YouTube y espera a que cargue.
-2. Abre el menú de **Extensiones** de Brave y pulsa **Tabinet Man**. Puedes fijar su icono en la barra para acceder con un clic.
+2. Abre el menú de **Extensiones** del navegador y pulsa **Tabinet Man**. Puedes fijar su icono en la barra para acceder con un clic.
 3. Cambia a Visual Studio Code u otra aplicación. El video sigue visible en el flotante. Para cerrarlo, vuelve a la pestaña y pulsa Tabinet Man otra vez.
 
-También puedes usar **Ctrl + Mayús + Y** para abrir o cerrar el flotante.
+Los atajos sugeridos en Windows son **Ctrl + Mayús + Y** para abrir o cerrar el flotante y **Ctrl + Mayús + 7** para abrirlo y minimizar la ventana. También puedes minimizar desde el menú contextual del icono. Si un atajo está ocupado o sigues viendo la combinación de una versión anterior, consulta o cambia la asignación desde **Opciones** o desde la página de atajos de tu navegador.
 
 El modo manual busca videos HTML5 (`<video>`) en el documento principal de la pestaña. Los reproductores dentro de un `iframe` quedan fuera de ese alcance.
 
+## Cambios de la v0.8
+
+Actualicé el aviso inicial y los enlaces de la guía para Brave, Chrome y Edge. Cambié el atajo sugerido para minimizar porque Edge reserva **Ctrl + Mayús + U** para Leer en voz alta. Añadí un aviso específico para las pestañas en las que la API de PiP no está disponible.
+
+Consulta el [historial de cambios](CHANGELOG.md) y la [política de privacidad](PRIVACIDAD.md).
+
 ## Cambios de la v0.7
 
-Reorganicé la guía de PiP para explicar el uso manual, las opciones automáticas, los atajos y los problemas frecuentes. Sustituí las capturas de Brave por un GIF que muestra cómo buscar los ajustes, habilitarlos y reiniciar el navegador.
+Reorganicé la guía de PiP para explicar el uso manual, las opciones automáticas, los atajos y los problemas frecuentes. Documenté cómo buscar los ajustes de Brave, habilitarlos y reiniciar el navegador.
 
 Al abrir la guía desde **Opciones** en el menú de Tabinet Man, puedes consultar los atajos que tienes asignados y abrir su configuración. Añadí un enlace a `brave://flags` en el primer paso del modo automático. Si abres la guía como página web o archivo local, puedes copiar la dirección y pegarla en Brave.
 
@@ -46,9 +60,7 @@ Incluí la tipografía [Departure Mono](https://departuremono.com/), de Helena Z
 - **Minimizar con PiP.** **Ctrl + Mayús + U** abre o conserva el flotante y minimiza Brave si la pestaña del video sigue activa en esa ventana.
 - **Avisos y guía.** El icono muestra `i` si hace falta un video listo o si hay que elegir uno, y `!` si falla una operación. Pasa el cursor por el icono para leer el mensaje. La primera vez que abres el flotante con el icono o con **Ctrl + Mayús + Y**, el aviso **Ver cómo activarlo** ofrece acceso a la guía de PiP automático.
 
-Puedes asignar o cambiar los atajos en `brave://extensions/shortcuts`.
-
-## PiP automático al cambiar de pestaña o ventana
+## PiP automático al cambiar de pestaña o ventana en Brave
 
 Este modo usa una función experimental de Brave. Puedes usar el modo manual desde la instalación y configurar el automático cuando quieras. Probé el flujo con YouTube en Brave 1.101.63 para Windows al cambiar de pestaña y al pasar a otra aplicación que cubría Brave por completo.
 
@@ -59,18 +71,16 @@ Este modo usa una función experimental de Brave. Puedes usar el modo manual des
 
    Pulsa **Reiniciar** después de activar ambos ajustes.
 
-   ![Cómo buscar los ajustes de PiP en Brave, elegir Enabled en ambos y pulsar Reiniciar](recursos/tabinet-man-activar-pip-brave.gif)
-
 2. Después de reiniciar, reproduce un video de YouTube con sonido y cambia de pestaña. Si aparece el aviso de **Imagen en imagen automática**, elige **Permitir esta vez** para probarlo o **Permitir en todas las visitas**.
 3. Vuelve a la pestaña del video y cambia a una ventana que cubra Brave por completo, como Visual Studio Code maximizado. El video pasa al flotante y vuelve a la pestaña cuando regresas a Brave.
 
-Si minimizas Brave con el botón de Windows mientras el flotante está cerrado, el video puede quedarse en su pestaña. Para abrirlo antes de minimizar, usa **Minimizar con PiP** en el menú del icono o pulsa **Ctrl + Mayús + U**.
+Si minimizas Brave con el botón de Windows mientras el flotante está cerrado, el video puede quedarse en su pestaña. Para abrirlo antes de minimizar, usa **Minimizar con PiP** en el menú del icono o pulsa el atajo que tengas asignado.
 
 [Referencia de Chrome sobre PiP automático al cambiar de pestaña](https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser)
 
 ## Desarrollo y pruebas locales
 
-Para probar la extensión en una página abierta como archivo local, habilita **Permitir el acceso a URL de archivo** en los detalles de Tabinet Man. Abre `pruebas/video.html` en Brave y usa el [video de muestra](pruebas/videoPrueba.mp4) o elige otro archivo.
+Para probar la extensión en una página abierta como archivo local, habilita **Permitir el acceso a URL de archivo** en los detalles de Tabinet Man. Abre `pruebas/video.html` en Brave y usa el [video de muestra](pruebas/videoPrueba.webm) o elige otro archivo. La muestra se puede regenerar con `python pruebas/generarMuestra.py` si tienes OpenCV instalado.
 
 Para probar por HTTP, inicia el servidor desde la raíz del repositorio para que se carguen los estilos y los recursos de ambas páginas.
 
@@ -88,7 +98,7 @@ Organicé el código en tres capas.
 
 | Capa | Responsabilidad |
 | --- | --- |
-| [`presentacion/`](presentacion) | Atiende el icono y los atajos, muestra los avisos y la guía, y minimiza Brave cuando corresponde. |
+| [`presentacion/`](presentacion) | Atiende el icono y los atajos, muestra los avisos y la guía, y minimiza el navegador cuando corresponde. |
 | [`negocio/`](negocio) | Elige el video y decide si abre, conserva o cierra el flotante. |
 | [`datos/`](datos) | Obtiene los reproductores HTML5, calcula su área visible y llama a la API de PiP. |
 
@@ -101,3 +111,26 @@ Añadí pruebas para comprobar los recursos locales, la estructura compartida de
 ```sh
 node --test
 ```
+
+## Licencias
+
+© 2026 Mario Santacruz.
+
+| Componente | Licencia |
+| --- | --- |
+| JavaScript, CSS y estructura funcional de HTML, manifiesto, scripts, pruebas y muestra generada | [GPL-3.0-only](LICENSE) |
+| Textos originales del README, la guía, la documentación y el sitio | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
+| Logotipo, TabTab, iconos e ilustraciones originales de marca | [Derechos reservados](BRANDING.md) |
+| Departure Mono | [SIL OFL 1.1](recursos/fuentes/departure-mono/LICENSE) |
+
+Consulta los [créditos de terceros](THIRD_PARTY_NOTICES.md) y la [guía para contribuir](CONTRIBUTING.md).
+
+La edición oficial es gratuita. Puedo habilitar donaciones voluntarias o acordar una licencia alternativa cuando tenga los derechos necesarios.
+
+## Código fuente de cada versión
+
+Cada publicación debe enlazar la etiqueta de Git correspondiente a los archivos que se entreguen. El ZIP incluye el código de la extensión en su forma editable y los avisos de licencia.
+
+## GitHub Pages
+
+La página y su política de privacidad están en `docs/`. Al publicar el repositorio revisado, selecciona **Deploy from a branch**, rama `main` y carpeta `/docs` en **Settings → Pages**.

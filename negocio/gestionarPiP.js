@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 Mario Santacruz
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 async function gestionarPiP({ conservarAbierto }) {
   const ventanaAbierta = hayVentanaFlotante();
   try {
@@ -32,6 +35,10 @@ async function gestionarPiP({ conservarAbierto }) {
         return { estado: "variosVideos" };
       }
       videoElegido = principal.video;
+    }
+
+    if (!permiteAbrirPiP(videoElegido)) {
+      return { estado: "pipNoDisponible" };
     }
 
     await abrirVentanaFlotante(videoElegido);
