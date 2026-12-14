@@ -6,6 +6,8 @@ Empecé este proyecto en la primera semana de One Week, One Project.
 
 ## Instalar en Windows
 
+Envié Tabinet Man v0.8 a Chrome Web Store y Google tiene pendiente la revisión. Mientras tanto, puedes instalar la extensión manualmente desde este repositorio.
+
 ### Chrome, Brave y Microsoft Edge
 
 1. Clona este repositorio o, en GitHub, pulsa **Code**, elige **Download ZIP** y descomprime el archivo.
@@ -153,8 +155,8 @@ La edición oficial es gratuita. Puedo habilitar donaciones voluntarias o acorda
 
 ## Código fuente de cada versión
 
-Cada publicación debe enlazar la etiqueta de Git correspondiente a los archivos que se entreguen. El ZIP de distribución debe incluir el código de la extensión en su forma editable y los avisos de licencia.
+La [etiqueta `v0.8`](https://github.com/MarioSantaCruz/tabinet-man-extension/tree/v0.8) identifica el código fuente del paquete enviado a Chrome Web Store. El ZIP de distribución debe incluir el código de la extensión en su forma editable y los avisos de licencia.
 
 ## GitHub Pages
 
-La [web de Tabinet Man](https://mariosantacruz.github.io/tabinet-man-extension/) se publica en GitHub Pages desde la carpeta [`docs/`](docs/) de la rama `main`. Incluye los pasos de instalación, la política de privacidad y los [créditos de la demo](THIRD_PARTY_NOTICES.md#demo-de-funcionamiento). Incorporaré el enlace al video cuando esté publicado.
+La [web de Tabinet Man](https://mariosantacruz.github.io/tabinet-man-extension/) se publica en GitHub Pages desde la carpeta [`docs/`](docs/) de la rama `main`. Incluye los pasos de instalación, la política de privacidad y los [créditos de la demo](THIRD_PARTY_NOTICES.md#demo-de-funcionamiento). También puedes [ver la demo de Tabinet Man en YouTube](https://youtu.be/oWOAwWoRKxc).
