@@ -28,7 +28,7 @@
       <nav class="indice marco-pixel" aria-label="Contenido de la guía">
         <ul>
           <li><a href="#manual">PiP manual</a></li>
-          <li><a href="#automatico">PiP automático en Brave</a></li>
+          <li><a href="#automatico">PiP automático</a></li>
           <li><a href="#atajos">Atajos</a></li>
           <li><a href="#problemas">Problemas frecuentes</a></li>
         </ul>
@@ -63,12 +63,13 @@
 
       <section class="seccion seccion--con-apoyo" id="automatico" aria-labelledby="t-automatico">
         <div class="seccion__inicio">
-          <h2 id="t-automatico">PiP automático en Brave</h2>
-          <p>Este modo es opcional y utiliza funciones experimentales de Brave. Las opciones pueden variar según la versión del navegador.</p>
-          <p><button class="boton" type="button" data-abrir="brave://flags/#browser-initiated-automatic-picture-in-picture">Abrir ajustes de Brave</button></p>
-          <p class="nota" data-estado-acceso role="status"></p>
+          <h2 id="t-automatico">PiP automático</h2>
+          <p data-automatico-general>La apertura automática depende de la configuración del navegador y del sitio que reproduce el video.</p>
+          <p data-automatico-brave hidden>Este modo es opcional y utiliza funciones experimentales de Brave. Las opciones pueden variar según la versión del navegador.</p>
+          <p data-automatico-brave hidden><button class="boton" type="button" data-abrir="brave://flags/#browser-initiated-automatic-picture-in-picture">Abrir ajustes de Brave</button></p>
+          <p class="nota" data-estado-acceso data-automatico-brave role="status" hidden></p>
         </div>
-        <details class="apoyo demostracion marco-pixel">
+        <details class="apoyo demostracion marco-pixel" data-automatico-brave hidden>
           <summary>
             <span class="demostracion__icono"><img src="../recursos/iconos/icono32.png" alt="" width="32" height="32"></span>
             <span>Ver demostración animada</span>
@@ -76,7 +77,7 @@
           <img class="demostracion__gif" src="../recursos/tabinet-man-activar-pip-brave.gif" alt="Cómo buscar los dos ajustes de PiP, seleccionar Enabled y reiniciar Brave." width="1280" height="720" loading="lazy">
           <p><a href="../recursos/tabinet-man-activar-pip-brave.gif" target="_blank" rel="noopener">Abrir el GIF a tamaño completo</a></p>
         </details>
-        <div class="seccion__texto">
+        <div class="seccion__texto" data-automatico-brave hidden>
           <ol class="pasos">
             <li>
               En <a href="brave://flags/#browser-initiated-automatic-picture-in-picture" data-abrir><code>brave://flags</code></a>, busca <code>picture in picture</code> y selecciona <strong>Enabled</strong> en los dos ajustes siguientes.
@@ -99,10 +100,9 @@
         <h2 id="t-atajos">Atajos de teclado</h2>
         <p data-atajos-estado>Consultando atajos…</p>
         <ul data-atajos-lista hidden></ul>
-        <p>
-          Configura los atajos en <a href="brave://extensions/shortcuts" data-abrir>Brave</a>,
-          <a href="chrome://extensions/shortcuts" data-abrir>Chrome</a> o
-          <a href="edge://extensions/shortcuts" data-abrir>Edge</a>.
+        <p data-atajos-generales>Configura los atajos desde los ajustes de extensiones del navegador.</p>
+        <p data-atajos-navegador hidden>
+          <a data-atajos-enlace data-abrir></a><span data-atajos-pasos></span>.
         </p>
         <p class="nota" data-estado-acceso role="status"></p>
         <p class="nota">
@@ -139,6 +139,7 @@
     </div>
   </footer>
 
+  <script src="navegador.js"></script>
   <script src="guiaPiP.js"></script>
 </body>
 </html>

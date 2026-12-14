@@ -6,6 +6,8 @@ Empecé este proyecto en la primera semana de One Week, One Project.
 
 ## Instalar en Windows
 
+### Chrome, Brave y Microsoft Edge
+
 1. Clona este repositorio o, en GitHub, pulsa **Code**, elige **Download ZIP** y descomprime el archivo.
 2. Abre la página de extensiones de tu navegador y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** o **Cargar desempaquetado** y selecciona la carpeta que contiene `manifest.json`.
@@ -16,9 +18,19 @@ Empecé este proyecto en la primera semana de One Week, One Project.
 | Chrome | `chrome://extensions` | `chrome://extensions/shortcuts` |
 | Microsoft Edge | `edge://extensions` | `edge://extensions/shortcuts` |
 
-En la v0.8 comprobé el PiP manual en Windows. En Chrome abrí y cerré el flotante con el atajo y comprobé que sigue abierto al minimizar. En Edge lo abrí y cerré desde el icono con el video en pausa. En Brave abrí el flotante desde el icono con un video de YouTube, cambié de pestaña y lo cerré al volver. La guía recoge las pruebas anteriores del PiP automático en Brave. La adaptación a Firefox está pendiente.
+En la v0.8 comprobé el PiP manual en Windows. En Chrome abrí y cerré el flotante con el atajo y comprobé que sigue abierto al minimizar. En Edge lo abrí y cerré desde el icono con el video en pausa. En Brave abrí el flotante desde el icono con un video de YouTube, cambié de pestaña y lo cerré al volver. La guía recoge las pruebas anteriores del PiP automático en Brave.
 
 Si ya tienes Tabinet Man cargado desde esa carpeta, pulsa **Volver a cargar** en su ficha después de actualizar los archivos.
+
+### Firefox
+
+Probé la apertura del flotante desde el icono y el acceso a la guía en Firefox 162 con una instalación temporal.
+
+1. Abre `about:debugging#/runtime/this-firefox` y pulsa **Cargar complemento temporal**.
+2. Selecciona el `manifest.json` de este repositorio o el ZIP de la extensión.
+3. Abre un video y pulsa el icono de Tabinet Man. Si Firefox solicita acceso al sitio, concédelo desde el menú de extensiones.
+
+Para modificar los atajos, abre `about:addons` y elige **Administrar atajos de extensiones** en el menú del engranaje. La instalación temporal dura hasta que reinicies Firefox. La distribución firmada sigue pendiente.
 
 ## Usar el flotante
 
@@ -30,10 +42,18 @@ Los atajos sugeridos en Windows son **Ctrl + Mayús + Y** para abrir o cerrar el
 
 El modo manual busca videos HTML5 (`<video>`) en el documento principal de la pestaña. Los reproductores dentro de un `iframe` quedan fuera de ese alcance.
 
+### Acceso al sitio
+
+Si el navegador indica que Tabinet Man necesita acceso al sitio, verás un aviso con los pasos para revisarlo. Vuelve a la pestaña del video, abre el menú **Extensiones** y concede el acceso si el navegador lo ofrece. Después, pulsa otra vez el icono de Tabinet Man.
+
+En Chrome, Edge y Brave, el botón **Abrir ajustes de extensiones** intenta abrir el administrador en una pestaña nueva. Si el navegador bloquea la apertura, el aviso muestra la dirección. En Firefox, pulsa **Copiar about:addons**, abre una pestaña nueva y pega la dirección. Firefox reserva la apertura del administrador de complementos al usuario.
+
 ## Cambios de la v0.8
 
-- Actualicé el aviso inicial y los enlaces a los atajos de Brave, Chrome y Edge. El atajo sugerido para minimizar con el flotante es **Ctrl + Mayús + 7**.
+- Probé el PiP manual en Firefox mediante una instalación temporal. El clic en el icono solo alterna el flotante y la minimización tiene su propia acción.
+- La guía muestra los atajos del navegador detectado y el aviso inicial usa el marco pixel art de la guía. El atajo sugerido para minimizar con el flotante es **Ctrl + Mayús + 7**.
 - Añadí un aviso para las pestañas en las que Picture-in-Picture no está disponible.
+- Añadí una ayuda de acceso al sitio cuando el navegador rechaza el permiso de la pestaña.
 - Preparé la [web del proyecto](docs/index.html) y la [política de privacidad](docs/privacidad.html). La guía conserva el GIF con la configuración de Brave y la mesa de pruebas incluye el video que grabé de mi perrito.
 - Documenté las licencias del código y los textos, la autoría de las grabaciones y los créditos de los recursos externos.
 
@@ -109,7 +129,7 @@ La extensión usa `activeTab` y `scripting` para ejecutar el control de PiP en l
 
 ## Pruebas automatizadas
 
-Las 36 pruebas de la v0.8 cubren la selección de video, la apertura y el cierre de PiP, los clics simultáneos, la opción de minimizar y los casos en que el navegador no admite PiP. También comprueban los recursos locales, los atajos y el aviso inicial. Para ejecutarlas, uso Node.js 18 o posterior desde la raíz del repositorio.
+Las pruebas cubren la selección de video, la apertura y el cierre de PiP, los clics simultáneos, la opción de minimizar y la ayuda cuando el navegador rechaza el acceso a la pestaña. También comprueban el manifiesto, los recursos locales, los atajos, la detección del navegador en la guía y los avisos. Para ejecutarlas, uso Node.js 18 o posterior desde la raíz del repositorio.
 
 ```sh
 node --test
@@ -137,4 +157,4 @@ Cada publicación debe enlazar la etiqueta de Git correspondiente a los archivos
 
 ## GitHub Pages
 
-La web está en [docs/index.html](docs/index.html) y su política de privacidad en [docs/privacidad.html](docs/privacidad.html). Para publicar, usa la copia con el historial revisado y la carpeta `/docs`.
+La [web del proyecto](https://mariosantacruz.github.io/tabinet-man-extension/) incluye los pasos de instalación, los [créditos de la demo](docs/index.html#demo) y la [política de privacidad](docs/privacidad.html). GitHub Pages usa la carpeta `/docs` de la rama `main`.

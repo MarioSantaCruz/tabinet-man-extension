@@ -16,4 +16,4 @@ Tabinet Man no envía datos a servidores, no recopila métricas de uso y no guar
 
 ## Contacto
 
-Para consultas sobre esta política, abre una [incidencia en GitHub](https://github.com/MarioSantaCruz/tabinet-man/issues).
+Para consultas sobre esta política, abre una [incidencia en GitHub](https://github.com/MarioSantaCruz/tabinet-man-extension/issues).

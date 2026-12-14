@@ -5,6 +5,7 @@ const avisos = {
   videoNoDisponible: "Reproduce el video y vuelve a pulsar Tabinet Man.",
   pipNoDisponible: "Picture-in-Picture no está disponible en esta pestaña.",
   variosVideos: "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
+  faltaPermiso: "Tabinet Man necesita acceso a este sitio. Revisa los permisos desde el menú de extensiones.",
 };
 const errores = {
   errorPiP: "No se pudo abrir Picture-in-Picture",
@@ -15,17 +16,30 @@ const errores = {
 const solicitudesActivas = new Set();
 let mostrandoAvisoInicial = false;
 
-async function solicitarPiP(idPestana, conservarAbierto) {
+async function solicitarPiP({ id: idPestana, url }, conservarAbierto) {
+  let carga;
   try {
-    const [carga] = await chrome.scripting.executeScript({
+    [carga] = await chrome.scripting.executeScript({
       target: { tabId: idPestana },
       files: ["datos/videoPagina.js", "negocio/gestionarPiP.js"],
     });
-    if (!carga?.documentId) {
-      return { estado: "errorAcceso" };
-    }
+  } catch (error) {
+    const detalle = error.message;
+    const sitioWeb = !url || /^https?:\/\//i.test(url);
+    const faltaPermisoFirefox = /^Missing host permission for the tab\b/i.test(detalle);
+    const faltaPermisoChromium = /^Cannot access contents of (?:the page|url "https?:\/\/)/i.test(detalle) &&
+      /Extension manifest must request permission to access (?:this|the respective) host\b/i.test(detalle);
+    return sitioWeb && (faltaPermisoFirefox || faltaPermisoChromium)
+      ? { estado: "faltaPermiso" }
+      : { estado: "errorAcceso", detalle };
+  }
 
-    const destino = { tabId: idPestana, documentIds: [carga.documentId] };
+  if (!carga?.documentId) {
+    return { estado: "errorAcceso" };
+  }
+
+  const destino = { tabId: idPestana, documentIds: [carga.documentId] };
+  try {
     const [ejecucion] = await chrome.scripting.executeScript({
       target: destino,
       func: (conservar) => gestionarPiP({ conservarAbierto: conservar }),
@@ -34,6 +48,15 @@ async function solicitarPiP(idPestana, conservarAbierto) {
     return ejecucion?.result ? { ...ejecucion.result, destino } : { estado: "errorPiP" };
   } catch (error) {
     return { estado: "errorAcceso", detalle: error.message };
+  }
+}
+
+async function mostrarAyudaAcceso({ windowId, incognito }) {
+  const url = `${chrome.runtime.getURL("presentacion/accesoPiP.html")}?ventana=${windowId}`;
+  try {
+    await chrome.windows.create({ url, type: "popup", width: 460, height: 420, incognito: Boolean(incognito) });
+  } catch {
+    await chrome.tabs.create({ url, windowId });
   }
 }
 
@@ -75,14 +98,15 @@ async function minimizarVentana(idPestana, idVentana) {
   }
 }
 
-async function ejecutarAccion({ id: idPestana, windowId: idVentana }, minimizar = false) {
+async function ejecutarAccion(pestana, minimizar = false) {
+  const { id: idPestana, windowId: idVentana } = pestana;
   if (idPestana === undefined || solicitudesActivas.has(idPestana)) {
     return;
   }
 
   solicitudesActivas.add(idPestana);
   try {
-    let resultado = await solicitarPiP(idPestana, minimizar);
+    let resultado = await solicitarPiP(pestana, minimizar);
     if (minimizar && resultado.estado === "correcto") {
       resultado = await minimizarVentana(idPestana, idVentana);
     }
@@ -105,7 +129,9 @@ async function ejecutarAccion({ id: idPestana, windowId: idVentana }, minimizar 
       }),
     ]);
 
-    if (!minimizar && abrioVentana) {
+    if (estado === "faltaPermiso") {
+      await mostrarAyudaAcceso(pestana);
+    } else if (!minimizar && abrioVentana) {
       await mostrarAvisoInicial(destino);
     }
   } catch (error) {
@@ -115,7 +141,7 @@ async function ejecutarAccion({ id: idPestana, windowId: idVentana }, minimizar 
   }
 }
 
-chrome.action.onClicked.addListener(ejecutarAccion);
+chrome.action.onClicked.addListener((pestana) => ejecutarAccion(pestana));
 
 chrome.runtime.onInstalled.addListener(async () => {
   await chrome.contextMenus.removeAll();

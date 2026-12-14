@@ -5,6 +5,7 @@
   "description": "Abre el video de la pestaña activa en una ventana flotante con un clic.",
   "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
   "background": {
+    "scripts": ["presentacion/accion.js"],
     "service_worker": "presentacion/accion.js"
   },
   "options_ui": {

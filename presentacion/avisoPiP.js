@@ -8,28 +8,51 @@
   const sombra = aviso.attachShadow({ mode: "closed" });
   const estilos = new CSSStyleSheet();
   estilos.replaceSync(`
-    :host { all: initial; }
+    :host {
+      all: initial;
+      --fondo: #fff4cc;
+      --papel: #fff9e8;
+      --papel-tostado: #f5dfad;
+      --guinda: #7d0f1f;
+      --mostaza: #ffaf00;
+      --tinta: #1d0518;
+      --foco: #30675d;
+      --grosor-pixel: 3px;
+    }
     aside {
       box-sizing: border-box;
       position: fixed;
       top: 16px;
-      right: 16px;
+      right: calc(16px + var(--grosor-pixel));
       z-index: 2147483647;
-      width: min(320px, calc(100vw - 32px));
+      width: min(320px, calc(100vw - 32px - 2 * var(--grosor-pixel)));
       padding: 16px;
-      color: #1d0518;
-      background: #fff4cc;
-      border: 1px solid #7d0f1f;
-      border-radius: 10px;
-      box-shadow: 0 3px 0 #1d0518;
+      color: var(--tinta);
+      background: var(--fondo);
+      border-block: var(--grosor-pixel) solid var(--tinta);
+      box-shadow: 0 var(--grosor-pixel) 0 var(--tinta);
       font: 14px/1.45 ui-monospace, Consolas, monospace;
     }
-    strong { display: block; padding-right: 32px; color: #7d0f1f; }
+    aside::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(-1 * var(--grosor-pixel));
+      border-inline: var(--grosor-pixel) solid var(--tinta);
+      pointer-events: none;
+    }
+    strong { display: block; padding-right: 32px; color: var(--guinda); }
     p { margin: 6px 0 12px; overflow-wrap: anywhere; }
-    button { cursor: pointer; font: inherit; }
-    button:focus-visible { outline: 2px solid #30675d; outline-offset: 3px; }
-    .guia { border: 1px solid #7d0f1f; border-radius: 6px; padding: 7px 12px; color: #fff9e8; background: #7d0f1f; }
-    .guia:hover:not(:disabled) { color: #1d0518; background: #ffaf00; }
+    button { border-radius: 0; cursor: pointer; font: inherit; }
+    button:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+    .guia {
+      border: var(--grosor-pixel) solid var(--tinta);
+      box-shadow: 0 var(--grosor-pixel) 0 var(--tinta);
+      padding: 7px 12px;
+      color: var(--papel);
+      background: var(--guinda);
+    }
+    .guia:hover:not(:disabled) { color: var(--tinta); background: var(--mostaza); }
+    .guia:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--tinta); }
     .guia:disabled { opacity: .65; cursor: wait; }
     .cerrar {
       position: absolute;
@@ -37,13 +60,12 @@
       right: 8px;
       width: 32px;
       height: 32px;
-      border: 0;
-      border-radius: 4px;
-      background: transparent;
-      color: inherit;
+      border: 2px solid var(--tinta);
+      background: var(--papel);
+      color: var(--guinda);
       font-size: 20px;
     }
-    .cerrar:hover { background: #f5dfad; }
+    .cerrar:hover { background: var(--papel-tostado); }
   `);
   sombra.adoptedStyleSheets = [estilos];
 

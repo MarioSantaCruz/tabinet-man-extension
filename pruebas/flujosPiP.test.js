@@ -20,6 +20,7 @@ function simularNavegador({
   errorAlAbrir,
   errorAlCerrar,
   errorAlInyectar,
+  errorAlCrearAyuda,
   errorAlMinimizar,
   errorAlMostrarAviso,
   antesDeAbrir,
@@ -28,10 +29,12 @@ function simularNavegador({
   pestanaAntesDeMinimizar,
   pipHabilitado = true,
   almacenamiento = {},
+  urlPestana,
 } = {}) {
   const operaciones = [];
   const avisosIniciales = [];
-  const pestana = { id: 1, windowId: 3, active: true };
+  const ayudas = [];
+  const pestana = { id: 1, windowId: 3, active: true, url: urlPestana };
   const avisos = { titulo: tituloPredeterminado, insignia: "" };
   let idDocumentoActual = "documento-prueba";
   const videos = reproducciones.map((estado, indice) => ({
@@ -79,6 +82,7 @@ function simularNavegador({
   const chrome = {
     runtime: {
       getManifest: () => manifiesto,
+      getURL: (ruta) => `chrome-extension://prueba/${ruta}`,
       onInstalled: {
         addListener(funcion) {
           alInstalar = funcion;
@@ -132,12 +136,19 @@ function simularNavegador({
       },
     },
     tabs: {
+      async create(opciones) {
+        ayudas.push(["pestaña", opciones]);
+      },
       async get(idPestana) {
         assert.equal(idPestana, pestana.id);
         return pestanaAntesDeMinimizar ?? pestana;
       },
     },
     windows: {
+      async create(opciones) {
+        if (errorAlCrearAyuda) throw errorAlCrearAyuda;
+        ayudas.push(["ventana", opciones]);
+      },
       async update(idVentana, opciones) {
         assert.equal(opciones.state, "minimized");
         operaciones.push(["minimizar", idVentana]);
@@ -185,12 +196,13 @@ function simularNavegador({
   return {
     avisos,
     avisosIniciales,
+    ayudas,
     documento,
     operaciones,
     opcionesMenu,
     videos,
     instalar: () => alInstalar(),
-    pulsar: () => alPulsar(pestana),
+    pulsar: (...datosClic) => alPulsar(pestana, ...datosClic),
     pulsarMenu: (menuItemId) => alPulsarMenu({ menuItemId }, pestana),
     minimizar: () => alEjecutarComando("minimizar-con-pip", pestana),
   };
@@ -207,6 +219,64 @@ test("abre el único video activo y permite cerrar y volver a abrir PiP", async 
 
   assert.deepEqual(escenario.operaciones, [["abrir", 1], ["cerrar"], ["abrir", 1]]);
   assert.deepEqual(escenario.avisos, { titulo: tituloPredeterminado, insignia: "" });
+});
+
+test("el clic normal de Firefox abre y cierra PiP sin minimizar", async () => {
+  const escenario = simularNavegador({ reproducciones: ["activo"] });
+  const datosClic = { button: 0, modifiers: [] };
+
+  await escenario.pulsar(datosClic);
+  assert.equal(escenario.documento.pictureInPictureElement, escenario.videos[0]);
+  assert.deepEqual(escenario.operaciones, [["abrir", 0]]);
+
+  await escenario.pulsar(datosClic);
+  assert.equal(escenario.documento.pictureInPictureElement, null);
+  assert.deepEqual(escenario.operaciones, [["abrir", 0], ["cerrar"]]);
+});
+
+test("abre la ayuda de acceso si Firefox o Chromium rechazan el permiso del sitio", async () => {
+  const mensajes = [
+    "Missing host permission for the tab or frames",
+    "Cannot access contents of the page. Extension manifest must request permission to access the respective host.",
+  ];
+  for (const mensaje of mensajes) {
+    const escenario = simularNavegador({ errorAlInyectar: new Error(mensaje) });
+    await escenario.pulsar();
+
+    assert.deepEqual(escenario.operaciones, []);
+    assert.equal(escenario.avisos.insignia, "i");
+    assert.equal(escenario.ayudas.length, 1);
+    const [[tipo, opciones]] = escenario.ayudas;
+    assert.equal(tipo, "ventana");
+    assert.equal(opciones.type, "popup");
+    assert.equal(opciones.url, "chrome-extension://prueba/presentacion/accesoPiP.html?ventana=3");
+  }
+});
+
+test("muestra la ayuda en la ventana original si falla la ventana emergente", async () => {
+  const escenario = simularNavegador({
+    errorAlInyectar: new Error("Missing host permission for the tab"),
+    errorAlCrearAyuda: new Error("No se pudo abrir la ventana"),
+  });
+  await escenario.minimizar();
+
+  assert.deepEqual(escenario.operaciones, []);
+  assert.equal(escenario.ayudas.length, 1);
+  const [[tipo, opciones]] = escenario.ayudas;
+  assert.equal(tipo, "pestaña");
+  assert.equal(opciones.windowId, 3);
+  assert.match(opciones.url, /\/accesoPiP\.html\?ventana=3$/);
+});
+
+test("no ofrece acceso al sitio para una página interna del navegador", async () => {
+  const escenario = simularNavegador({
+    errorAlInyectar: new Error("Missing host permission for the tab"),
+    urlPestana: "about:addons",
+  });
+  await escenario.pulsar();
+
+  assert.equal(escenario.avisos.insignia, "!");
+  assert.deepEqual(escenario.ayudas, []);
 });
 
 test("abre un video pausado con metadatos y conserva la pausa", async () => {

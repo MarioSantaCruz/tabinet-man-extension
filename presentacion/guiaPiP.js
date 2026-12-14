@@ -2,6 +2,38 @@
   "use strict";
 
   const hayExtension = typeof chrome !== "undefined" && !!chrome.runtime?.id;
+  const navegadores = {
+    brave: { nombre: "Brave", atajos: "brave://extensions/shortcuts" },
+    chrome: { nombre: "Chrome", atajos: "chrome://extensions/shortcuts" },
+    edge: { nombre: "Edge", atajos: "edge://extensions/shortcuts" },
+    firefox: { nombre: "Firefox", atajos: "about:addons" },
+  };
+
+  async function adaptarGuia() {
+    const id = await detectarNavegador();
+    if (!id) return;
+
+    const { nombre, atajos } = navegadores[id];
+    document.querySelector("#t-automatico").textContent = `PiP automático en ${nombre}`;
+    if (id === "brave") {
+      document.querySelector("[data-automatico-general]").hidden = true;
+      for (const elemento of document.querySelectorAll("[data-automatico-brave]")) {
+        elemento.hidden = false;
+      }
+    }
+
+    const enlace = document.querySelector("[data-atajos-enlace]");
+    enlace.href = atajos;
+    if (id === "firefox") {
+      enlace.textContent = "Abrir extensiones en Firefox";
+      document.querySelector("[data-atajos-pasos]").textContent =
+        " y, en el engranaje, elige «Administrar atajos de extensiones»";
+    } else {
+      enlace.textContent = `Configurar atajos en ${nombre}`;
+    }
+    document.querySelector("[data-atajos-generales]").hidden = true;
+    document.querySelector("[data-atajos-navegador]").hidden = false;
+  }
 
   async function pintarAtajos() {
     const estado = document.querySelector("[data-atajos-estado]");
@@ -15,7 +47,7 @@
       const comandos = await chrome.commands.getAll();
       const declarados = chrome.runtime.getManifest().commands ?? {};
       for (const [id, config] of Object.entries(declarados)) {
-        const comando = comandos.find((c) => c.name === id);
+        const comando = comandos.find((asignado) => asignado.name === id);
         const item = document.createElement("li");
         const nombre = document.createElement("span");
         nombre.textContent = id === "_execute_action"
@@ -61,4 +93,5 @@
   });
 
   pintarAtajos();
+  adaptarGuia();
 })();

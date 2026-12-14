@@ -1,0 +1,12 @@
+.acceso {
+  margin-block: calc(var(--paso) * 2);
+  padding: calc(var(--paso) * 2);
+  background: var(--papel);
+  font-size: 1rem;
+}
+
+.acceso .marca { margin-block-end: var(--paso); }
+.acceso h1 { font-size: 1.5rem; }
+.acceso ol { margin-block: var(--paso) calc(var(--paso) * 2); padding-inline-start: 1.5em; }
+.acceso li + li { margin-block-start: var(--paso); }
+.acceso p:last-child { margin-block-end: 0; }

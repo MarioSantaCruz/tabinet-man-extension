@@ -2,10 +2,12 @@
 
 ## v0.8
 
-- Actualicé la guía y el aviso inicial para usar Tabinet Man en Brave, Chrome y Microsoft Edge.
+- Adapté el manifiesto para la instalación temporal en Firefox y corregí la acción del icono para abrir o cerrar PiP sin minimizar.
+- La guía muestra los atajos de Brave, Chrome, Edge o Firefox según el navegador y el aviso inicial usa el marco pixel art de la guía.
+- Añadí una ayuda de acceso al sitio para los casos en que el navegador rechaza el permiso de la pestaña.
 - Cambié a **Ctrl + Mayús + 7** el atajo sugerido para abrir el flotante y minimizar el navegador.
 - Añadí un aviso cuando Picture-in-Picture no está disponible en la pestaña.
-- Documenté la compatibilidad en Windows y añadí la web con la política de privacidad.
+- Documenté la compatibilidad en Windows y añadí la web con la política de privacidad y los créditos de la demo.
 - Incorporé los avisos de licencia y documenté la autoría del video de prueba y del GIF de la guía.
 
 ## v0.7
