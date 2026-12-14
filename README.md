@@ -157,4 +157,4 @@ Cada publicación debe enlazar la etiqueta de Git correspondiente a los archivos
 
 ## GitHub Pages
 
-La publicación en GitHub Pages está pendiente. Preparé el sitio en [`docs/`](docs/) para publicarlo desde la rama `main`. Incluye los pasos de instalación, la política de privacidad y los [créditos de la demo](THIRD_PARTY_NOTICES.md#demo-de-funcionamiento). Incorporaré el enlace al video cuando esté publicado.
+La [web de Tabinet Man](https://mariosantacruz.github.io/tabinet-man-extension/) se publica en GitHub Pages desde la carpeta [`docs/`](docs/) de la rama `main`. Incluye los pasos de instalación, la política de privacidad y los [créditos de la demo](THIRD_PARTY_NOTICES.md#demo-de-funcionamiento). Incorporaré el enlace al video cuando esté publicado.
