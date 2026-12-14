@@ -157,4 +157,4 @@ Cada publicación debe enlazar la etiqueta de Git correspondiente a los archivos
 
 ## GitHub Pages
 
-La [web del proyecto](https://mariosantacruz.github.io/tabinet-man-extension/) incluye los pasos de instalación, los [créditos de la demo](docs/index.html#demo) y la [política de privacidad](docs/privacidad.html). GitHub Pages usa la carpeta `/docs` de la rama `main`.
+La publicación en GitHub Pages está pendiente. Preparé el sitio en [`docs/`](docs/) para publicarlo desde la rama `main`. Incluye los pasos de instalación, la política de privacidad y los [créditos de la demo](THIRD_PARTY_NOTICES.md#demo-de-funcionamiento). Incorporaré el enlace al video cuando esté publicado.
