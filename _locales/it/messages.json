@@ -1,0 +1,332 @@
+{
+  "idioma": {
+    "message": "it"
+  },
+  "descripcion": {
+    "message": "Continua a guardare video in una finestra flottante mentre lavori, studi o giochi. Apri e chiudi PiP dalla scheda del video."
+  },
+  "alternarPiP": {
+    "message": "Apri o chiudi Picture-in-Picture"
+  },
+  "minimizarPiP": {
+    "message": "Riduci a icona con PiP"
+  },
+  "cerrarPiP": {
+    "message": "Chiudi PiP"
+  },
+  "clicEnPagina": {
+    "message": "Firefox richiede la tua conferma."
+  },
+  "abrirPiP": {
+    "message": "Apri PiP"
+  },
+  "sinVideo": {
+    "message": "Non ci sono video in questa scheda"
+  },
+  "videoNoDisponible": {
+    "message": "Il video non è ancora pronto. Riproducilo e premi nuovamente Tabinet Man."
+  },
+  "pipNoDisponible": {
+    "message": "Picture-in-Picture non è disponibile in questa scheda."
+  },
+  "variosVideos": {
+    "message": "Riproduci solo il video che desideri aprire oppure lascia visibile un solo lettore."
+  },
+  "faltaPermiso": {
+    "message": "Controlla l’accesso di Tabinet Man a questo sito nel menu Estensioni."
+  },
+  "errorPiP": {
+    "message": "Impossibile aprire Picture-in-Picture"
+  },
+  "errorCierrePiP": {
+    "message": "Impossibile chiudere Picture-in-Picture"
+  },
+  "errorAcceso": {
+    "message": "Tabinet Man non è riuscito ad accedere a questa scheda."
+  },
+  "errorMinimizar": {
+    "message": "PiP è aperto. Impossibile ridurre a icona la finestra."
+  },
+  "avisoEtiqueta": {
+    "message": "Avviso di Tabinet Man"
+  },
+  "avisoTitulo": {
+    "message": "Guida di Tabinet Man"
+  },
+  "avisoTexto": {
+    "message": "Consulta le scorciatoie e le autorizzazioni per utilizzare PiP."
+  },
+  "avisoAbrir": {
+    "message": "Apri la guida"
+  },
+  "avisoError": {
+    "message": "Impossibile aprire la guida. Riprova."
+  },
+  "avisoCerrar": {
+    "message": "Chiudi avviso"
+  },
+  "copiarFirefox": {
+    "message": "Copia about:addons"
+  },
+  "abrirAjustes": {
+    "message": "Apri le impostazioni delle estensioni"
+  },
+  "pegarDireccion": {
+    "message": "Incolla $URL$ nella barra degli indirizzi della finestra del video.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "escribirDireccion": {
+    "message": "Digita $URL$ nella barra degli indirizzi della finestra del video.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "ajustesAbiertos": {
+    "message": "Si è aperta la pagina delle estensioni."
+  },
+  "automaticoNavegador": {
+    "message": "PiP automatico su $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosFirefox": {
+    "message": "Apri le estensioni in Firefox"
+  },
+  "pasosFirefox": {
+    "message": " e, dall’icona a forma di ingranaggio, seleziona «Gestisci scorciatoie delle estensioni»"
+  },
+  "atajosNavegador": {
+    "message": "Configura le scorciatoie in $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosDesdeExtension": {
+    "message": "Apri la guida da Tabinet Man per consultare le scorciatoie assegnate."
+  },
+  "sinAsignar": {
+    "message": "Non assegnato"
+  },
+  "atajosSinAsignar": {
+    "message": "Ci sono scorciatoie non assegnate. Puoi scegliere combinazioni libere nelle impostazioni del browser. L’icona e il relativo menu rimangono disponibili."
+  },
+  "sinAtajos": {
+    "message": "Non ci sono scorciatoie definite."
+  },
+  "errorAtajos": {
+    "message": "Impossibile leggere le scorciatoie. Puoi consultarle nelle impostazioni del browser."
+  },
+  "direccionCopiada": {
+    "message": "Indirizzo copiato: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "direccionAlternativa": {
+    "message": "Indirizzo da incollare nel browser: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "guiaTitulo": {
+    "message": "Tabinet Man - Guida al Picture-in-Picture"
+  },
+  "saltarContenido": {
+    "message": "Vai al contenuto"
+  },
+  "guiaEncabezado": {
+    "message": "Guida al Picture-in-Picture"
+  },
+  "guiaIndice": {
+    "message": "Indice della guida"
+  },
+  "manual": {
+    "message": "PiP manuale"
+  },
+  "automatico": {
+    "message": "PiP automatico"
+  },
+  "atajos": {
+    "message": "Scorciatoie"
+  },
+  "problemas": {
+    "message": "Problemi comuni"
+  },
+  "guiaIntro": {
+    "message": "Per aprire un video in una finestra flottante, clicca su Tabinet Man nella scheda del video. Non è necessario concedere l’accesso a tutti i siti."
+  },
+  "manualCompatibilidad": {
+    "message": "Tabinet Man utilizza un accesso temporaneo alla scheda attiva. Se il browser richiede l’autorizzazione, concedi l’accesso solo a quel sito e clicca nuovamente sull’icona."
+  },
+  "manualIlustracion": {
+    "message": "Una finestra flottante di Tabinet Man sopra un’altra applicazione"
+  },
+  "manualCargar": {
+    "message": "Apri un video HTML5 compatibile con PiP. Non appena viene caricato, puoi aprirlo anche se è in pausa."
+  },
+  "manualAccionAntes": {
+    "message": "Clicca sull’icona di Tabinet Man oppure usa la"
+  },
+  "manualAccionEnlace": {
+    "message": "scorciatoia assegnata"
+  },
+  "manualFirefox": {
+    "message": "Se Firefox richiede conferma, clicca sul pulsante dell’avviso oppure premi Invio (Enter) se il pulsante ha il focus. Premi Esc per annullare."
+  },
+  "manualCerrar": {
+    "message": "Per chiudere PiP, torna alla scheda del video e clicca sull’icona o usa la stessa scorciatoia. «Chiudi PiP» chiude solo la finestra."
+  },
+  "manualMinimizarAntes": {
+    "message": "Per ridurre a icona il browser con il video flottante, fai clic con il tasto destro sull’icona di Tabinet Man e seleziona"
+  },
+  "manualMinimizarDespues": {
+    "message": "oppure usa la relativa scorciatoia."
+  },
+  "manualVarios": {
+    "message": "Ci sono più video? Lascia in riproduzione solo quello che vuoi guardare."
+  },
+  "autoGeneral": {
+    "message": "Tabinet Man non attiva automaticamente PiP. Se il tuo browser offre questa opzione, puoi abilitarla per il sito del video. L’icona e le scorciatoie funzionano anche senza di essa."
+  },
+  "autoBrave": {
+    "message": "Il PiP automatico è opzionale e dipende da Brave e dal sito. Puoi utilizzare l’icona e le scorciatoie senza modificare queste impostazioni sperimentali."
+  },
+  "autoPermisoBrave": {
+    "message": "Se Brave ti chiede il permesso per il PiP automatico, seleziona"
+  },
+  "autoFrecuente": {
+    "message": "per memorizzarlo su quel sito. Se vuoi solo provarlo, seleziona"
+  },
+  "autoAjustesBrave": {
+    "message": "Apri le impostazioni di Brave"
+  },
+  "autoDemo": {
+    "message": "Guarda la dimostrazione animata (registrazione in spagnolo)"
+  },
+  "autoDemoAlt": {
+    "message": "Come trovare le due impostazioni PiP, selezionare Enabled e riavviare Brave."
+  },
+  "autoGif": {
+    "message": "Apri la GIF a dimensione intera"
+  },
+  "autoEn": {
+    "message": "In"
+  },
+  "autoBusca": {
+    "message": ", cerca"
+  },
+  "autoSelecciona": {
+    "message": "e seleziona"
+  },
+  "autoDos": {
+    "message": "nelle due impostazioni seguenti."
+  },
+  "autoVentana": {
+    "message": ": apre PiP quando un’altra finestra copre completamente Brave."
+  },
+  "autoPestana": {
+    "message": ": apre PiP quando cambi scheda. Se compare"
+  },
+  "autoCambia": {
+    "message": ", passa a"
+  },
+  "autoPulsa": {
+    "message": "Premi"
+  },
+  "autoReiniciar": {
+    "message": "Riavvia"
+  },
+  "autoAmbos": {
+    "message": "dopo aver attivato entrambe le impostazioni."
+  },
+  "autoDespuesReiniciar": {
+    "message": "Riproduci un video con audio, cambia scheda e rispondi all’avviso di Brave se compare."
+  },
+  "autoUnaVez": {
+    "message": "Consenti questa volta"
+  },
+  "autoTodas": {
+    "message": "Consenti per tutte le visite"
+  },
+  "autoMaximizar": {
+    "message": "Torna alla scheda del video e passa a una finestra massimizzata che copra completamente Brave. Il video dovrebbe passare alla finestra flottante e tornare alla sua scheda quando torni su Brave."
+  },
+  "autoMinimizarAntes": {
+    "message": "Se riduci a icona Brave direttamente e PiP è chiuso, il video potrebbe rimanere nella scheda. Usa"
+  },
+  "autoMinimizarDespues": {
+    "message": "per aprirlo prima di ridurre a icona."
+  },
+  "autoSinFlags": {
+    "message": "Se non trovi queste impostazioni, usa l’icona o le scorciatoie. L’autorizzazione alla riproduzione automatica controlla un’altra funzione."
+  },
+  "atajosTitulo": {
+    "message": "Scorciatoie da tastiera"
+  },
+  "atajosConsultando": {
+    "message": "Ricerca delle scorciatoie…"
+  },
+  "atajosGeneral": {
+    "message": "Configura le scorciatoie dalle impostazioni delle estensioni del browser."
+  },
+  "atajosNota": {
+    "message": "Il browser potrebbe riservare alcune combinazioni per le proprie funzioni o per altre estensioni."
+  },
+  "faqSinPiP": {
+    "message": "L’opzione Picture-in-Picture non compare nel menu"
+  },
+  "faqSinPiPRespuesta": {
+    "message": "Prova l’icona di Tabinet Man. Il video deve trovarsi nel documento principale della scheda. Se si trova all’interno di un lettore incorporato, aprilo sul sito di origine."
+  },
+  "faqCierre": {
+    "message": "La finestra flottante si chiude da sola"
+  },
+  "faqCierreRespuesta": {
+    "message": "Se la pagina rimuove o sostituisce il lettore, la finestra PiP potrebbe chiudersi. Riaprila dall’icona di Tabinet Man."
+  },
+  "faqTamano": {
+    "message": "Voglio tornare alle dimensioni originali"
+  },
+  "faqTamanoRespuesta": {
+    "message": "Chiudi la finestra flottante per riportare il video nella pagina."
+  },
+  "guiaPie": {
+    "message": "Per provare l’estensione, consulta la sezione «Sviluppo e test locali» nel README del repository."
+  },
+  "accesoTitulo": {
+    "message": "Tabinet Man - Accesso al sito"
+  },
+  "accesoEncabezado": {
+    "message": "Accesso al sito del video"
+  },
+  "accesoPasoAntes": {
+    "message": "Nella scheda del video, apri"
+  },
+  "accesoExtensiones": {
+    "message": "Estensioni"
+  },
+  "accesoPasoDespues": {
+    "message": "e cerca Tabinet Man."
+  },
+  "accesoPermiso": {
+    "message": "Se viene visualizzata l’opzione, consenti l’accesso solo a questo sito e premi nuovamente l’icona."
+  },
+  "accesoBloqueo": {
+    "message": "Non è necessario concedere l’accesso a tutti i siti. Se questa pagina blocca le estensioni, prova con un’altra."
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "idioma": {
+    "message": "es"
+  },
+  "descripcion": {
+    "message": "Sigue viendo videos en una ventana flotante mientras trabajas, estudias o juegas. Abre y cierra PiP desde la pestaña del video."
+  },
+  "alternarPiP": {
+    "message": "Abrir o cerrar Picture-in-Picture"
+  },
+  "minimizarPiP": {
+    "message": "Minimizar con PiP"
+  },
+  "cerrarPiP": {
+    "message": "Cerrar PiP"
+  },
+  "clicEnPagina": {
+    "message": "Firefox necesita tu confirmación."
+  },
+  "abrirPiP": {
+    "message": "Abrir PiP"
+  },
+  "sinVideo": {
+    "message": "No hay videos en esta pestaña"
+  },
+  "videoNoDisponible": {
+    "message": "El video aún no está listo. Reprodúcelo y vuelve a pulsar Tabinet Man."
+  },
+  "pipNoDisponible": {
+    "message": "Picture-in-Picture no está disponible en esta pestaña."
+  },
+  "variosVideos": {
+    "message": "Reproduce solo el video que quieres abrir o deja un solo reproductor visible."
+  },
+  "faltaPermiso": {
+    "message": "Revisa el acceso de Tabinet Man a este sitio en el menú Extensiones."
+  },
+  "errorPiP": {
+    "message": "No se pudo abrir Picture-in-Picture"
+  },
+  "errorCierrePiP": {
+    "message": "No se pudo cerrar Picture-in-Picture"
+  },
+  "errorAcceso": {
+    "message": "Tabinet Man no pudo acceder a esta pestaña."
+  },
+  "errorMinimizar": {
+    "message": "PiP está abierto. No se pudo minimizar la ventana."
+  },
+  "avisoEtiqueta": {
+    "message": "Aviso de Tabinet Man"
+  },
+  "avisoTitulo": {
+    "message": "Guía de Tabinet Man"
+  },
+  "avisoTexto": {
+    "message": "Consulta los atajos y los permisos para usar PiP."
+  },
+  "avisoAbrir": {
+    "message": "Abrir guía"
+  },
+  "avisoError": {
+    "message": "No se pudo abrir la guía. Vuelve a intentarlo."
+  },
+  "avisoCerrar": {
+    "message": "Cerrar aviso"
+  },
+  "copiarFirefox": {
+    "message": "Copiar about:addons"
+  },
+  "abrirAjustes": {
+    "message": "Abrir ajustes de extensiones"
+  },
+  "pegarDireccion": {
+    "message": "Pega $URL$ en la barra de direcciones de la ventana del video.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "escribirDireccion": {
+    "message": "Escribe $URL$ en la barra de direcciones de la ventana del video.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "ajustesAbiertos": {
+    "message": "Se abrió la página de extensiones."
+  },
+  "automaticoNavegador": {
+    "message": "PiP automático en $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosFirefox": {
+    "message": "Abrir extensiones en Firefox"
+  },
+  "pasosFirefox": {
+    "message": " y, en el engranaje, elige «Administrar atajos de extensiones»"
+  },
+  "atajosNavegador": {
+    "message": "Configurar atajos en $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosDesdeExtension": {
+    "message": "Abre la guía desde Tabinet Man para consultar los atajos asignados."
+  },
+  "sinAsignar": {
+    "message": "Sin asignar"
+  },
+  "atajosSinAsignar": {
+    "message": "Hay atajos sin asignar. Puedes elegir combinaciones libres en los ajustes del navegador. El icono y su menú siguen disponibles."
+  },
+  "sinAtajos": {
+    "message": "No hay atajos declarados."
+  },
+  "errorAtajos": {
+    "message": "No se han podido leer los atajos. Puedes consultarlos en los ajustes del navegador."
+  },
+  "direccionCopiada": {
+    "message": "Dirección copiada: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "direccionAlternativa": {
+    "message": "Dirección para pegar en el navegador: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "guiaTitulo": {
+    "message": "Tabinet Man - Guía de Picture-in-Picture"
+  },
+  "saltarContenido": {
+    "message": "Saltar al contenido"
+  },
+  "guiaEncabezado": {
+    "message": "Guía de Picture-in-Picture"
+  },
+  "guiaIndice": {
+    "message": "Contenido de la guía"
+  },
+  "manual": {
+    "message": "PiP manual"
+  },
+  "automatico": {
+    "message": "PiP automático"
+  },
+  "atajos": {
+    "message": "Atajos"
+  },
+  "problemas": {
+    "message": "Problemas frecuentes"
+  },
+  "guiaIntro": {
+    "message": "Para abrir un video en una ventana flotante, pulsa Tabinet Man en la pestaña del video. No necesitas dar acceso a todos los sitios."
+  },
+  "manualCompatibilidad": {
+    "message": "Tabinet Man usa acceso temporal a la pestaña activa. Si el navegador pide permiso, permite el acceso solo a ese sitio y vuelve a pulsar el icono."
+  },
+  "manualIlustracion": {
+    "message": "Una ventana flotante de Tabinet Man sobre otra aplicación"
+  },
+  "manualCargar": {
+    "message": "Abre un video HTML5 compatible con PiP. En cuanto cargue, puedes abrirlo incluso en pausa."
+  },
+  "manualAccionAntes": {
+    "message": "Pulsa el icono de Tabinet Man o usa el"
+  },
+  "manualAccionEnlace": {
+    "message": "atajo asignado"
+  },
+  "manualFirefox": {
+    "message": "Si Firefox pide confirmación, pulsa el botón del aviso o usa Enter si el botón tiene el foco. Pulsa Esc para cancelar."
+  },
+  "manualCerrar": {
+    "message": "Para cerrar PiP, vuelve a la pestaña del video y pulsa el icono o el mismo atajo. «Cerrar PiP» solo cierra la ventana."
+  },
+  "manualMinimizarAntes": {
+    "message": "Para minimizar el navegador con el video flotante, haz clic derecho en el icono de Tabinet Man y elige"
+  },
+  "manualMinimizarDespues": {
+    "message": "o usa su atajo."
+  },
+  "manualVarios": {
+    "message": "¿Hay varios videos? Deja en reproducción solo el que quieres ver."
+  },
+  "autoGeneral": {
+    "message": "Tabinet Man no activa PiP automáticamente. Si tu navegador ofrece esta opción, puedes permitirla para el sitio del video. El icono y los atajos funcionan sin ella."
+  },
+  "autoBrave": {
+    "message": "El PiP automático es opcional y depende de Brave y del sitio. Puedes usar el icono y los atajos sin cambiar estos ajustes experimentales."
+  },
+  "autoPermisoBrave": {
+    "message": "Si Brave te pide permiso para PiP automático, elige"
+  },
+  "autoFrecuente": {
+    "message": "para recordarlo en ese sitio. Si solo quieres probarlo, elige"
+  },
+  "autoAjustesBrave": {
+    "message": "Abrir ajustes de Brave"
+  },
+  "autoDemo": {
+    "message": "Ver demostración animada"
+  },
+  "autoDemoAlt": {
+    "message": "Cómo buscar los dos ajustes de PiP, seleccionar Enabled y reiniciar Brave."
+  },
+  "autoGif": {
+    "message": "Abrir el GIF a tamaño completo"
+  },
+  "autoEn": {
+    "message": "En"
+  },
+  "autoBusca": {
+    "message": ", busca"
+  },
+  "autoSelecciona": {
+    "message": "y selecciona"
+  },
+  "autoDos": {
+    "message": "en los dos ajustes siguientes."
+  },
+  "autoVentana": {
+    "message": ": abre PiP cuando otra ventana cubre Brave por completo."
+  },
+  "autoPestana": {
+    "message": ": abre PiP al cambiar de pestaña. Si aparece"
+  },
+  "autoCambia": {
+    "message": ", cambia a"
+  },
+  "autoPulsa": {
+    "message": "Pulsa"
+  },
+  "autoReiniciar": {
+    "message": "Reiniciar"
+  },
+  "autoAmbos": {
+    "message": "después de activar ambos ajustes."
+  },
+  "autoDespuesReiniciar": {
+    "message": "Reproduce un video con sonido, cambia de pestaña y responde al aviso de Brave si aparece."
+  },
+  "autoUnaVez": {
+    "message": "Permitir esta vez"
+  },
+  "autoTodas": {
+    "message": "Permitir en todas las visitas"
+  },
+  "autoMaximizar": {
+    "message": "Vuelve a la pestaña del video y cambia a una ventana maximizada que cubra Brave por completo. El video debería pasar al flotante y regresar a su pestaña cuando vuelvas a Brave."
+  },
+  "autoMinimizarAntes": {
+    "message": "Si minimizas Brave directamente y PiP está cerrado, el video puede quedarse en la pestaña. Usa"
+  },
+  "autoMinimizarDespues": {
+    "message": "para abrirlo antes de minimizar."
+  },
+  "autoSinFlags": {
+    "message": "Si no encuentras estos ajustes, usa el icono o los atajos. El permiso de reproducción automática controla otra función."
+  },
+  "atajosTitulo": {
+    "message": "Atajos de teclado"
+  },
+  "atajosConsultando": {
+    "message": "Consultando atajos…"
+  },
+  "atajosGeneral": {
+    "message": "Configura los atajos desde los ajustes de extensiones del navegador."
+  },
+  "atajosNota": {
+    "message": "El navegador puede reservar combinaciones para sus propias funciones u otras extensiones."
+  },
+  "faqSinPiP": {
+    "message": "No aparece la opción de imagen en imagen en el menú"
+  },
+  "faqSinPiPRespuesta": {
+    "message": "Prueba el icono de Tabinet Man. El video debe estar en el documento principal de la pestaña. Si está dentro de un reproductor incrustado, ábrelo en su sitio de origen."
+  },
+  "faqCierre": {
+    "message": "La ventana flotante se cierra sola"
+  },
+  "faqCierreRespuesta": {
+    "message": "Si la página elimina o sustituye el reproductor, la ventana PiP puede cerrarse. Vuelve a abrirla desde el icono de Tabinet Man."
+  },
+  "faqTamano": {
+    "message": "Quiero volver al tamaño original"
+  },
+  "faqTamanoRespuesta": {
+    "message": "Cierra la ventana flotante para devolver el video a la página."
+  },
+  "guiaPie": {
+    "message": "Para probar la extensión, consulta Desarrollo y pruebas locales en el README del repositorio."
+  },
+  "accesoTitulo": {
+    "message": "Tabinet Man - Acceso al sitio"
+  },
+  "accesoEncabezado": {
+    "message": "Acceso al sitio del video"
+  },
+  "accesoPasoAntes": {
+    "message": "En la pestaña del video, abre"
+  },
+  "accesoExtensiones": {
+    "message": "Extensiones"
+  },
+  "accesoPasoDespues": {
+    "message": "y busca Tabinet Man."
+  },
+  "accesoPermiso": {
+    "message": "Si aparece la opción, permite el acceso solo a este sitio y vuelve a pulsar el icono."
+  },
+  "accesoBloqueo": {
+    "message": "No hace falta dar acceso a todos los sitios. Si esta página bloquea las extensiones, prueba con otra."
+  }
+}

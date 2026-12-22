@@ -1,10 +1,14 @@
-async function gestionarPiP({ conservarAbierto }) {
+async function gestionarPiP({ conservarAbierto, soloCerrar = false }) {
   const ventanaAbierta = hayVentanaFlotante();
   try {
     if (ventanaAbierta) {
       if (!conservarAbierto) {
         await cerrarVentanaFlotante();
       }
+      return { estado: "correcto" };
+    }
+
+    if (soloCerrar) {
       return { estado: "correcto" };
     }
 
@@ -43,7 +47,7 @@ async function gestionarPiP({ conservarAbierto }) {
   } catch (error) {
     return {
       estado: ventanaAbierta ? "errorCierrePiP" : "errorPiP",
-      detalle: error.message,
+      nombreError: error.name,
     };
   }
 }

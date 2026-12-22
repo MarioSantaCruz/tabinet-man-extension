@@ -1,0 +1,332 @@
+{
+  "idioma": {
+    "message": "en"
+  },
+  "descripcion": {
+    "message": "Keep watching videos in a floating window while you work, study or play. Open and close PiP from the video tab."
+  },
+  "alternarPiP": {
+    "message": "Open or close Picture-in-Picture"
+  },
+  "minimizarPiP": {
+    "message": "Minimize with PiP"
+  },
+  "cerrarPiP": {
+    "message": "Close PiP"
+  },
+  "clicEnPagina": {
+    "message": "Firefox needs your confirmation."
+  },
+  "abrirPiP": {
+    "message": "Open PiP"
+  },
+  "sinVideo": {
+    "message": "There are no videos in this tab"
+  },
+  "videoNoDisponible": {
+    "message": "The video is not ready yet. Play it and click Tabinet Man again."
+  },
+  "pipNoDisponible": {
+    "message": "Picture-in-Picture is not available in this tab."
+  },
+  "variosVideos": {
+    "message": "Play only the video you want to open or leave only one player visible."
+  },
+  "faltaPermiso": {
+    "message": "Check Tabinet Man’s access to this site in the Extensions menu."
+  },
+  "errorPiP": {
+    "message": "Could not open Picture-in-Picture"
+  },
+  "errorCierrePiP": {
+    "message": "Could not close Picture-in-Picture"
+  },
+  "errorAcceso": {
+    "message": "Tabinet Man could not access this tab."
+  },
+  "errorMinimizar": {
+    "message": "PiP is open, but the window could not be minimized."
+  },
+  "avisoEtiqueta": {
+    "message": "Tabinet Man notice"
+  },
+  "avisoTitulo": {
+    "message": "Tabinet Man guide"
+  },
+  "avisoTexto": {
+    "message": "Learn about PiP shortcuts and permissions."
+  },
+  "avisoAbrir": {
+    "message": "Open guide"
+  },
+  "avisoError": {
+    "message": "Could not open the guide. Try again."
+  },
+  "avisoCerrar": {
+    "message": "Dismiss notice"
+  },
+  "copiarFirefox": {
+    "message": "Copy about:addons"
+  },
+  "abrirAjustes": {
+    "message": "Open extension settings"
+  },
+  "pegarDireccion": {
+    "message": "Paste $URL$ into the address bar of the video window.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "escribirDireccion": {
+    "message": "Enter $URL$ in the address bar of the video window.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "ajustesAbiertos": {
+    "message": "The extensions page is open."
+  },
+  "automaticoNavegador": {
+    "message": "Automatic PiP in $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosFirefox": {
+    "message": "Open extensions in Firefox"
+  },
+  "pasosFirefox": {
+    "message": " and choose “Manage Extension Shortcuts” from the gear menu"
+  },
+  "atajosNavegador": {
+    "message": "Configure shortcuts in $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosDesdeExtension": {
+    "message": "Open the guide from Tabinet Man to see the assigned shortcuts."
+  },
+  "sinAsignar": {
+    "message": "Not assigned"
+  },
+  "atajosSinAsignar": {
+    "message": "Some shortcuts are not assigned. Choose available combinations in your browser settings. The icon and its menu are still available."
+  },
+  "sinAtajos": {
+    "message": "No shortcuts are declared."
+  },
+  "errorAtajos": {
+    "message": "Could not read the shortcuts. You can check them in your browser settings."
+  },
+  "direccionCopiada": {
+    "message": "Address copied: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "direccionAlternativa": {
+    "message": "Address to paste into the browser: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "guiaTitulo": {
+    "message": "Tabinet Man - Picture-in-Picture guide"
+  },
+  "saltarContenido": {
+    "message": "Skip to content"
+  },
+  "guiaEncabezado": {
+    "message": "Picture-in-Picture guide"
+  },
+  "guiaIndice": {
+    "message": "Guide contents"
+  },
+  "manual": {
+    "message": "Manual PiP"
+  },
+  "automatico": {
+    "message": "Automatic PiP"
+  },
+  "atajos": {
+    "message": "Shortcuts"
+  },
+  "problemas": {
+    "message": "Troubleshooting"
+  },
+  "guiaIntro": {
+    "message": "To open a floating video window, click Tabinet Man in the video tab. You don’t need to grant access to all sites."
+  },
+  "manualCompatibilidad": {
+    "message": "Tabinet Man uses temporary access to the active tab. If your browser asks for permission, allow access to that site only and click the icon again."
+  },
+  "manualIlustracion": {
+    "message": "A Tabinet Man floating window over another application"
+  },
+  "manualCargar": {
+    "message": "Open an HTML5 video that supports PiP. Once it loads, you can open it even when paused."
+  },
+  "manualAccionAntes": {
+    "message": "Click the Tabinet Man icon or use the"
+  },
+  "manualAccionEnlace": {
+    "message": "assigned shortcut"
+  },
+  "manualFirefox": {
+    "message": "If Firefox asks for confirmation, click the button in the prompt or press Enter if the button is focused. Press Esc to cancel."
+  },
+  "manualCerrar": {
+    "message": "To close PiP, return to the video tab and click the icon or use the same shortcut again. “Close PiP” only closes the window."
+  },
+  "manualMinimizarAntes": {
+    "message": "To minimize the browser with the floating video, right-click the Tabinet Man icon and choose"
+  },
+  "manualMinimizarDespues": {
+    "message": "or use its shortcut."
+  },
+  "manualVarios": {
+    "message": "More than one video? Leave only the one you want playing."
+  },
+  "autoGeneral": {
+    "message": "Tabinet Man does not automatically open PiP. If your browser offers this option, you can allow it for the video site. The icon and shortcuts work without it."
+  },
+  "autoBrave": {
+    "message": "Automatic PiP is optional and depends on Brave and the site. You can use the icon and shortcuts without changing these experimental settings."
+  },
+  "autoPermisoBrave": {
+    "message": "If Brave asks for automatic PiP permission, choose"
+  },
+  "autoFrecuente": {
+    "message": "to remember your choice for that site. To try it just once, choose"
+  },
+  "autoAjustesBrave": {
+    "message": "Open Brave settings"
+  },
+  "autoDemo": {
+    "message": "Watch the animated demonstration (Spanish recording)"
+  },
+  "autoDemoAlt": {
+    "message": "How to find both PiP settings, select Enabled and restart Brave."
+  },
+  "autoGif": {
+    "message": "Open the full-size GIF"
+  },
+  "autoEn": {
+    "message": "In"
+  },
+  "autoBusca": {
+    "message": ", search for"
+  },
+  "autoSelecciona": {
+    "message": "and select"
+  },
+  "autoDos": {
+    "message": "for both settings below."
+  },
+  "autoVentana": {
+    "message": ": opens PiP when another window completely covers Brave."
+  },
+  "autoPestana": {
+    "message": ": opens PiP when switching tabs. If you see"
+  },
+  "autoCambia": {
+    "message": ", switch to"
+  },
+  "autoPulsa": {
+    "message": "Click"
+  },
+  "autoReiniciar": {
+    "message": "Relaunch"
+  },
+  "autoAmbos": {
+    "message": "after enabling both settings."
+  },
+  "autoDespuesReiniciar": {
+    "message": "Play a video with sound, switch tabs and respond to Brave’s prompt if it appears."
+  },
+  "autoUnaVez": {
+    "message": "Allow this time"
+  },
+  "autoTodas": {
+    "message": "Allow on every visit"
+  },
+  "autoMaximizar": {
+    "message": "Return to the video tab and switch to a maximized window that completely covers Brave. The video should move into PiP and return to its tab when you switch back to Brave."
+  },
+  "autoMinimizarAntes": {
+    "message": "If you minimize Brave directly while PiP is closed, the video may stay in the tab. Use"
+  },
+  "autoMinimizarDespues": {
+    "message": "to open it before minimizing."
+  },
+  "autoSinFlags": {
+    "message": "If these settings are unavailable, use the icon or shortcuts. Autoplay is a separate permission."
+  },
+  "atajosTitulo": {
+    "message": "Keyboard shortcuts"
+  },
+  "atajosConsultando": {
+    "message": "Checking shortcuts…"
+  },
+  "atajosGeneral": {
+    "message": "Configure shortcuts in your browser’s extension settings."
+  },
+  "atajosNota": {
+    "message": "The browser may reserve keyboard combinations for its own features or other extensions."
+  },
+  "faqSinPiP": {
+    "message": "The Picture-in-Picture option is missing from the menu"
+  },
+  "faqSinPiPRespuesta": {
+    "message": "Try the Tabinet Man icon. The video must be in the main document. If it’s in an embedded player, open it on the original site."
+  },
+  "faqCierre": {
+    "message": "The floating window closes on its own"
+  },
+  "faqCierreRespuesta": {
+    "message": "If the page removes or replaces the video player, the PiP window may close. Open it again from the Tabinet Man icon."
+  },
+  "faqTamano": {
+    "message": "I want to return to the original size"
+  },
+  "faqTamanoRespuesta": {
+    "message": "Close the floating window to return the video to the page."
+  },
+  "guiaPie": {
+    "message": "To test the extension, see Local development and testing in the repository README."
+  },
+  "accesoTitulo": {
+    "message": "Tabinet Man - Site access"
+  },
+  "accesoEncabezado": {
+    "message": "Access to the video site"
+  },
+  "accesoPasoAntes": {
+    "message": "In the video tab, open"
+  },
+  "accesoExtensiones": {
+    "message": "Extensions"
+  },
+  "accesoPasoDespues": {
+    "message": "and find Tabinet Man."
+  },
+  "accesoPermiso": {
+    "message": "If available, allow access to this site only and click the icon again."
+  },
+  "accesoBloqueo": {
+    "message": "You don’t need to grant access to all sites. If this page blocks extensions, try another one."
+  }
+}

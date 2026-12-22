@@ -1,6 +1,8 @@
 # Política de privacidad de Tabinet Man
 
-Aplicable a Tabinet Man 0.8.
+[English](PRIVACIDAD.en.md) · [Italiano](PRIVACIDAD.it.md) · [Français](PRIVACIDAD.fr.md) · [Português (Brasil)](PRIVACIDAD.pt-br.md) · [Deutsch](PRIVACIDAD.de.md) · [Русский](PRIVACIDAD.ru.md)
+
+Aplicable a Tabinet Man.
 
 Tabinet Man abre o cierra el video de la pestaña activa en una ventana flotante. El procesamiento se realiza localmente en el navegador.
 
@@ -14,6 +16,14 @@ La extensión usa el permiso `storage` para recordar en el navegador si ya mostr
 
 Tabinet Man no envía datos a servidores, no recopila métricas de uso y no guarda copias de los videos, sus direcciones ni el historial de navegación. Las páginas donde reproduces videos aplican sus propias políticas.
 
+## Alojamiento del sitio
+
+La web de Tabinet Man no incorpora analítica ni crea cookies propias. Al visitar la web publicada en GitHub Pages, GitHub registra la dirección IP por motivos de seguridad. Consulta la [declaración de privacidad de GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement).
+
+La política también está disponible en la [web del proyecto](https://mariosantacruz.github.io/tabinet-man-extension/privacidad.html).
+
 ## Contacto
 
 Para consultas sobre esta política, abre una [incidencia en GitHub](https://github.com/MarioSantaCruz/tabinet-man-extension/issues).
+
+Las incidencias son públicas. No incluyas datos personales ni información confidencial.

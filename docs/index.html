@@ -3,8 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Abre el video de la pestaña activa en una ventana flotante y sigue viéndolo mientras trabajas en otra aplicación.">
-  <title>Tabinet Man</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Mira videos en una ventana flotante mientras trabajas, estudias o juegas. Extensión gratuita de PiP para Chrome, Brave, Edge y Firefox en Windows.">
+  <title>Tabinet Man | Extensión Picture-in-Picture (PiP)</title>
+  <link rel="canonical" href="https://mariosantacruz.github.io/tabinet-man-extension/">
+  <link rel="alternate" hreflang="es" href="https://mariosantacruz.github.io/tabinet-man-extension/">
+  <link rel="alternate" hreflang="en" href="https://mariosantacruz.github.io/tabinet-man-extension/index.en.html">
+  <link rel="alternate" hreflang="it" href="https://mariosantacruz.github.io/tabinet-man-extension/index.it.html">
+  <link rel="alternate" hreflang="fr" href="https://mariosantacruz.github.io/tabinet-man-extension/index.fr.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://mariosantacruz.github.io/tabinet-man-extension/index.pt-br.html">
+  <link rel="alternate" hreflang="de" href="https://mariosantacruz.github.io/tabinet-man-extension/index.de.html">
+  <link rel="alternate" hreflang="ru" href="https://mariosantacruz.github.io/tabinet-man-extension/index.ru.html">
+  <link rel="alternate" hreflang="x-default" href="https://mariosantacruz.github.io/tabinet-man-extension/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tabinet Man">
+  <meta property="og:title" content="Tabinet Man | Extensión Picture-in-Picture (PiP)">
+  <meta property="og:description" content="Mira videos en una ventana flotante mientras trabajas, estudias o juegas. Extensión gratuita de PiP para Chrome, Brave, Edge y Firefox en Windows.">
+  <meta property="og:url" content="https://mariosantacruz.github.io/tabinet-man-extension/">
+  <meta property="og:image" content="https://mariosantacruz.github.io/tabinet-man-extension/recursos/iconos/TabTab.png">
+  <meta property="og:image:alt" content="Ilustración de una ventana de video sobre otra aplicación">
+  <meta property="og:image:width" content="338">
+  <meta property="og:image:height" content="201">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://mariosantacruz.github.io/tabinet-man-extension/#tabinet-man",
+    "name": "Tabinet Man",
+    "description": "Mira videos en una ventana flotante mientras trabajas, estudias o juegas. Extensión gratuita de PiP para Chrome, Brave, Edge y Firefox en Windows.",
+    "url": "https://mariosantacruz.github.io/tabinet-man-extension/",
+    "inLanguage": [
+      "es",
+      "en",
+      "it",
+      "fr",
+      "pt-BR",
+      "de",
+      "ru"
+    ],
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Extensión de navegador",
+    "operatingSystem": "Windows",
+    "image": "https://mariosantacruz.github.io/tabinet-man-extension/recursos/iconos/icono128.png",
+    "installUrl": [
+      "https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl",
+      "https://addons.mozilla.org/addon/tabinet-man/"
+    ],
+    "sameAs": [
+      "https://github.com/MarioSantaCruz/tabinet-man-extension",
+      "https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl",
+      "https://addons.mozilla.org/addon/tabinet-man/"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <link rel="icon" href="recursos/iconos/icono128.png">
   <link rel="stylesheet" href="presentacion/tabinet.css">
   <link rel="stylesheet" href="index.css">
@@ -16,7 +73,7 @@
     <div class="cabecera__interior marco">
       <div>
         <p class="marca">One Week, One Project</p>
-        <h1>Tabinet Man</h1>
+        <h1 id="tabinet-man">Tabinet Man</h1>
       </div>
       <img class="cabecera__icono" src="recursos/iconos/icono128.png" alt="" width="128" height="128">
     </div>
@@ -29,13 +86,19 @@
       <a href="#demo">Demo</a>
       <a href="privacidad.html">Privacidad</a>
       <a href="https://github.com/MarioSantaCruz/tabinet-man-extension">GitHub</a>
+      <a href="index.en.html" hreflang="en" lang="en">English</a>
+      <a href="index.it.html" hreflang="it" lang="it">Italiano</a>
+      <a href="index.fr.html" hreflang="fr" lang="fr">Français</a>
+      <a href="index.pt-br.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+      <a href="index.de.html" hreflang="de" lang="de">Deutsch</a>
+      <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a>
     </div>
   </nav>
 
   <main id="contenido">
     <div class="portada marco">
       <div>
-        <p>Abre el video de la pestaña activa en una ventana flotante (PiP) y sigue viéndolo mientras trabajas en otra aplicación.</p>
+        <p>Sigue viendo un tutorial, una clase o un directo mientras trabajas, estudias o juegas. Tabinet Man abre el video en una ventana flotante de imagen en imagen (PiP).</p>
         <a class="boton portada__accion" href="#instalacion">Instalar Tabinet Man</a>
       </div>
       <img class="portada__ilustracion" src="recursos/iconos/TabTab.png" alt="Ilustración de una ventana de video sobre otra aplicación" width="338" height="201">
@@ -45,7 +108,7 @@
       <div class="marco seccion__interior">
         <div>
           <h2 id="t-instalacion">Instalación</h2>
-          <p>Puedes instalar Tabinet Man 0.8 en Windows con Chrome, Brave o Microsoft Edge. En Firefox 162, puedes probar PiP manual mediante la instalación temporal.</p>
+          <p>Tabinet Man es gratis y está disponible en Chrome, Brave, Microsoft Edge y Firefox para Windows. Selecciona tu navegador para abrir la tienda. La v1.0 requiere Chromium 123 o posterior para Chrome, Brave y Edge, o Firefox 153 o posterior. En Edge, permite extensiones de otras tiendas si se solicita.</p>
           <svg class="filtro-navegadores" width="0" height="0" aria-hidden="true">
             <defs>
               <filter id="tinte-navegadores" color-interpolation-filters="sRGB">
@@ -54,34 +117,34 @@
               </filter>
             </defs>
           </svg>
-          <ul class="navegadores" aria-label="Sitios oficiales de los navegadores">
+          <ul class="navegadores" aria-label="Instalar según el navegador">
             <li>
-              <a href="https://www.google.com/chrome/" aria-label="Sitio oficial de Google Chrome">
+              <a href="https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl" aria-label="Instalar Tabinet Man en Google Chrome">
                 <img class="navegadores__icono" src="recursos/iconos/navegadores/chromeLogo.png" alt="" width="32" height="32">
                 <span>Chrome</span>
               </a>
             </li>
             <li>
-              <a href="https://brave.com/download/" aria-label="Sitio oficial de Brave">
+              <a href="https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl" aria-label="Instalar Tabinet Man en Brave">
                 <img class="navegadores__icono" src="recursos/iconos/navegadores/braveLogo.png" alt="" width="32" height="32">
                 <span>Brave</span>
               </a>
             </li>
             <li>
-              <a href="https://explore.microsoft.com/en-us/edge/download" aria-label="Sitio oficial de Microsoft Edge">
+              <a href="https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl" aria-label="Instalar Tabinet Man en Microsoft Edge">
                 <img class="navegadores__icono" src="recursos/iconos/navegadores/edgeLogo.png" alt="" width="32" height="32">
                 <span>Edge</span>
               </a>
             </li>
             <li>
-              <a href="https://www.firefox.com/" aria-label="Sitio oficial de Firefox">
+              <a href="https://addons.mozilla.org/addon/tabinet-man/" aria-label="Instalar Tabinet Man en Firefox">
                 <img class="navegadores__icono" src="recursos/iconos/navegadores/firefoxLogo.png" alt="" width="32" height="32">
                 <span>Firefox</span>
               </a>
             </li>
           </ul>
-          <p class="nota">Tabinet Man v0.8 está pendiente de revisión en Chrome Web Store. Puedes instalarla manualmente desde GitHub.</p>
-          <p><a href="https://github.com/MarioSantaCruz/tabinet-man-extension#instalar-en-windows">Ver los pasos de instalación</a></p>
+          <p class="nota">Las tiendas ofrecen la versión aprobada más reciente. Esta guía describe la v1.0, que sigue el idioma del navegador. La interfaz está disponible en español, inglés, italiano, francés, portugués de Brasil, alemán y ruso. Si el idioma del navegador no es compatible, Tabinet Man utiliza el inglés. Si tienes una versión anterior, pueden faltar algunos atajos.</p>
+          <p><a href="https://github.com/MarioSantaCruz/tabinet-man-extension#desarrollo-y-pruebas-locales">Ver los pasos de instalación manual</a></p>
         </div>
         <img class="seccion__adorno" src="recursos/iconos/icono48_2.png" alt="" width="96" height="96">
       </div>
@@ -89,9 +152,10 @@
 
     <section class="seccion marco" id="uso" aria-labelledby="t-uso">
       <h2 id="t-uso">Uso</h2>
+      <p>Tabinet Man usa acceso temporal a la pestaña del video. Si el navegador pide permiso, basta con permitir el acceso a ese sitio.</p>
       <ol class="pasos">
-        <li>Abre un video.</li>
-        <li>Pulsa el icono de Tabinet Man en el menú de extensiones para abrir el flotante.</li>
+        <li>Abre un video compatible y espera a que cargue. Puede estar en pausa.</li>
+        <li>Pulsa el icono de Tabinet Man. Si Firefox pide confirmación, pulsa el botón del aviso o usa <kbd>Enter</kbd> si el botón tiene el foco. Pulsa <kbd>Esc</kbd> para cancelar.</li>
         <li>Para cerrarlo, vuelve a la pestaña del video y pulsa el icono otra vez.</li>
       </ol>
       <div class="panel marco-pixel">
@@ -99,9 +163,12 @@
         <dl class="atajos">
           <div><dt>Abrir o cerrar el flotante</dt><dd><kbd>Ctrl + Mayús + Y</kbd></dd></div>
           <div><dt>Minimizar con PiP</dt><dd><kbd>Ctrl + Mayús + 7</kbd></dd></div>
+          <div><dt>Cerrar PiP</dt><dd><kbd>Ctrl + Mayús + 8</kbd></dd></div>
         </dl>
-        <p class="nota">Puedes cambiar los atajos desde la página de extensiones del navegador.</p>
+        <p class="nota">Si una combinación ya está en uso, elige una libre desde los ajustes de extensiones del navegador. El icono y su menú funcionan sin atajos.</p>
       </div>
+      <p>Para minimizar el navegador sin perder de vista el video, haz clic derecho en el icono y elige <strong>Minimizar con PiP</strong>.</p>
+      <p>El PiP automático es opcional. En Brave, si aparece el aviso, <strong>Permitir en todas las visitas</strong> guarda tu elección solo para ese sitio. Para probarlo una vez, elige <strong>Permitir esta vez</strong>.</p>
       <p class="nota limite">PiP requiere un reproductor compatible en el documento principal de la pestaña.</p>
     </section>
 
@@ -118,7 +185,7 @@
       <div class="marco seccion__interior">
         <div>
           <h2 id="t-proyecto">Sobre el proyecto</h2>
-          <p>Hice Tabinet Man para seguir viendo videos mientras trabajo en Visual Studio Code.</p>
+          <p>Hice Tabinet Man para seguir viendo videos mientras trabajo en Visual Studio Code u otra aplicación. Forma parte de One Week, One Project.</p>
           <p>El nombre y la paleta se inspiran en <cite>Cabinet Man</cite>, del álbum <cite>Spirit Phone</cite> de Lemon Demon.</p>
           <p><a href="https://github.com/MarioSantaCruz/tabinet-man-extension/blob/main/CHANGELOG.md">Historial de cambios</a> - <a href="https://github.com/MarioSantaCruz/tabinet-man-extension#licencias">Licencias</a></p>
         </div>

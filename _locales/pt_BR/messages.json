@@ -1,0 +1,332 @@
+{
+  "idioma": {
+    "message": "pt-BR"
+  },
+  "descripcion": {
+    "message": "Continue assistindo a vídeos em uma janela flutuante enquanto trabalha, estuda ou joga. Abra e feche o PiP na aba do vídeo."
+  },
+  "alternarPiP": {
+    "message": "Abrir ou fechar o Picture-in-Picture"
+  },
+  "minimizarPiP": {
+    "message": "Minimizar com PiP"
+  },
+  "cerrarPiP": {
+    "message": "Fechar PiP"
+  },
+  "clicEnPagina": {
+    "message": "O Firefox precisa da sua confirmação."
+  },
+  "abrirPiP": {
+    "message": "Abrir PiP"
+  },
+  "sinVideo": {
+    "message": "Não há vídeos nesta aba"
+  },
+  "videoNoDisponible": {
+    "message": "O vídeo ainda não está pronto. Reproduza-o e clique novamente no Tabinet Man."
+  },
+  "pipNoDisponible": {
+    "message": "O Picture-in-Picture não está disponível nesta aba."
+  },
+  "variosVideos": {
+    "message": "Reproduza apenas o vídeo que deseja abrir ou deixe apenas um reprodutor visível."
+  },
+  "faltaPermiso": {
+    "message": "Verifique o acesso do Tabinet Man a este site no menu Extensões."
+  },
+  "errorPiP": {
+    "message": "Não foi possível abrir o Picture-in-Picture"
+  },
+  "errorCierrePiP": {
+    "message": "Não foi possível fechar o Picture-in-Picture"
+  },
+  "errorAcceso": {
+    "message": "O Tabinet Man não conseguiu acessar esta aba."
+  },
+  "errorMinimizar": {
+    "message": "O PiP está aberto. Não foi possível minimizar a janela."
+  },
+  "avisoEtiqueta": {
+    "message": "Aviso do Tabinet Man"
+  },
+  "avisoTitulo": {
+    "message": "Guia do Tabinet Man"
+  },
+  "avisoTexto": {
+    "message": "Consulte os atalhos e as permissões para usar o PiP."
+  },
+  "avisoAbrir": {
+    "message": "Abrir o guia"
+  },
+  "avisoError": {
+    "message": "Não foi possível abrir o guia. Tente novamente."
+  },
+  "avisoCerrar": {
+    "message": "Fechar aviso"
+  },
+  "copiarFirefox": {
+    "message": "Copiar about:addons"
+  },
+  "abrirAjustes": {
+    "message": "Abrir configurações de extensões"
+  },
+  "pegarDireccion": {
+    "message": "Cole $URL$ na barra de endereços da janela do vídeo.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "escribirDireccion": {
+    "message": "Digite $URL$ na barra de endereços da janela do vídeo.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "ajustesAbiertos": {
+    "message": "A página de extensões foi aberta."
+  },
+  "automaticoNavegador": {
+    "message": "PiP automático em $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosFirefox": {
+    "message": "Abrir extensões no Firefox"
+  },
+  "pasosFirefox": {
+    "message": " e, na engrenagem, selecione “Gerenciar atalhos de extensões”"
+  },
+  "atajosNavegador": {
+    "message": "Configurar atalhos em $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosDesdeExtension": {
+    "message": "Abra o guia no Tabinet Man para consultar os atalhos atribuídos."
+  },
+  "sinAsignar": {
+    "message": "Sem atribuição"
+  },
+  "atajosSinAsignar": {
+    "message": "Existem atalhos sem atribuição. Você pode escolher combinações livres nas configurações do navegador. O ícone e seu menu continuam disponíveis."
+  },
+  "sinAtajos": {
+    "message": "Não há atalhos definidos."
+  },
+  "errorAtajos": {
+    "message": "Não foi possível ler os atalhos. Você pode consultá-los nas configurações do navegador."
+  },
+  "direccionCopiada": {
+    "message": "Endereço copiado: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "direccionAlternativa": {
+    "message": "Endereço para colar no navegador: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "guiaTitulo": {
+    "message": "Tabinet Man - Guia do Picture-in-Picture"
+  },
+  "saltarContenido": {
+    "message": "Ir para o conteúdo"
+  },
+  "guiaEncabezado": {
+    "message": "Guia do Picture-in-Picture"
+  },
+  "guiaIndice": {
+    "message": "Conteúdo do guia"
+  },
+  "manual": {
+    "message": "PiP manual"
+  },
+  "automatico": {
+    "message": "PiP automático"
+  },
+  "atajos": {
+    "message": "Atalhos"
+  },
+  "problemas": {
+    "message": "Problemas frequentes"
+  },
+  "guiaIntro": {
+    "message": "Para abrir um vídeo em uma janela flutuante, clique no Tabinet Man na aba do vídeo. Você não precisa conceder acesso a todos os sites."
+  },
+  "manualCompatibilidad": {
+    "message": "O Tabinet Man usa acesso temporário à aba ativa. Se o navegador solicitar permissão, permita o acesso apenas a esse site e clique no ícone novamente."
+  },
+  "manualIlustracion": {
+    "message": "Uma janela flutuante do Tabinet Man sobre outro aplicativo"
+  },
+  "manualCargar": {
+    "message": "Abra um vídeo HTML5 compatível com PiP. Assim que carregar, você poderá abri-lo mesmo que esteja em pausa."
+  },
+  "manualAccionAntes": {
+    "message": "Clique no ícone do Tabinet Man ou use o"
+  },
+  "manualAccionEnlace": {
+    "message": "atalho atribuído"
+  },
+  "manualFirefox": {
+    "message": "Se o Firefox solicitar confirmação, clique no botão do aviso ou use a tecla Enter se o botão estiver em foco. Pressione Esc para cancelar."
+  },
+  "manualCerrar": {
+    "message": "Para fechar o PiP, volte à aba do vídeo e clique no ícone ou use o mesmo atalho. “Fechar PiP” apenas fecha a janela."
+  },
+  "manualMinimizarAntes": {
+    "message": "Para minimizar o navegador com o vídeo flutuante, clique com o botão direito do mouse no ícone do Tabinet Man e selecione"
+  },
+  "manualMinimizarDespues": {
+    "message": "ou use o atalho."
+  },
+  "manualVarios": {
+    "message": "Há vários vídeos? Deixe em reprodução apenas aquele que você deseja assistir."
+  },
+  "autoGeneral": {
+    "message": "O Tabinet Man não ativa o PiP automaticamente. Se o seu navegador oferecer essa opção, você pode habilitá-la para o site do vídeo. O ícone e os atalhos funcionam mesmo sem ela."
+  },
+  "autoBrave": {
+    "message": "O PiP automático é opcional e depende do Brave e do site. Você pode usar o ícone e os atalhos sem alterar essas configurações experimentais."
+  },
+  "autoPermisoBrave": {
+    "message": "Se o Brave solicitar permissão para o PiP automático, selecione"
+  },
+  "autoFrecuente": {
+    "message": "para lembrar essa configuração nesse site. Se quiser apenas testá-la, selecione"
+  },
+  "autoAjustesBrave": {
+    "message": "Abrir configurações do Brave"
+  },
+  "autoDemo": {
+    "message": "Ver demonstração animada (gravação em espanhol)"
+  },
+  "autoDemoAlt": {
+    "message": "Como localizar as duas configurações de PiP, selecionar Enabled e reiniciar o Brave."
+  },
+  "autoGif": {
+    "message": "Abrir o GIF em tamanho real"
+  },
+  "autoEn": {
+    "message": "Em"
+  },
+  "autoBusca": {
+    "message": ", procure"
+  },
+  "autoSelecciona": {
+    "message": "e selecione"
+  },
+  "autoDos": {
+    "message": "nas duas configurações a seguir."
+  },
+  "autoVentana": {
+    "message": ": abre o PiP quando outra janela cobre o Brave completamente."
+  },
+  "autoPestana": {
+    "message": ": abre o PiP ao mudar de aba. Se aparecer"
+  },
+  "autoCambia": {
+    "message": ", mude para"
+  },
+  "autoPulsa": {
+    "message": "Clique em"
+  },
+  "autoReiniciar": {
+    "message": "Reiniciar"
+  },
+  "autoAmbos": {
+    "message": "após ativar ambas as configurações."
+  },
+  "autoDespuesReiniciar": {
+    "message": "Reproduza um vídeo com som, mude de aba e responda ao aviso do Brave, se ele aparecer."
+  },
+  "autoUnaVez": {
+    "message": "Permitir desta vez"
+  },
+  "autoTodas": {
+    "message": "Permitir em todas as visitas"
+  },
+  "autoMaximizar": {
+    "message": "Volte à aba do vídeo e alterne para uma janela maximizada que cubra o Brave por completo. O vídeo deve passar para o modo flutuante e retornar à sua aba quando você voltar ao Brave."
+  },
+  "autoMinimizarAntes": {
+    "message": "Se você minimizar o Brave diretamente e o PiP estiver fechado, o vídeo pode permanecer na aba. Use"
+  },
+  "autoMinimizarDespues": {
+    "message": "para abri-lo antes de minimizar."
+  },
+  "autoSinFlags": {
+    "message": "Se você não encontrar essas configurações, use o ícone ou os atalhos. A permissão de reprodução automática controla outra função."
+  },
+  "atajosTitulo": {
+    "message": "Atalhos de teclado"
+  },
+  "atajosConsultando": {
+    "message": "Consultando atalhos…"
+  },
+  "atajosGeneral": {
+    "message": "Configure os atalhos nas configurações de extensões do navegador."
+  },
+  "atajosNota": {
+    "message": "O navegador pode reservar combinações para suas próprias funções ou para outras extensões."
+  },
+  "faqSinPiP": {
+    "message": "A opção “Picture-in-Picture” não aparece no menu"
+  },
+  "faqSinPiPRespuesta": {
+    "message": "Tente o ícone do Tabinet Man. O vídeo deve estar no documento principal da aba. Se estiver dentro de um reprodutor incorporado, abra-o no site de origem."
+  },
+  "faqCierre": {
+    "message": "A janela flutuante fecha sozinha"
+  },
+  "faqCierreRespuesta": {
+    "message": "Se a página remover ou substituir o reprodutor, a janela PiP pode fechar. Reabra-a a partir do ícone do Tabinet Man."
+  },
+  "faqTamano": {
+    "message": "Quero voltar ao tamanho original"
+  },
+  "faqTamanoRespuesta": {
+    "message": "Feche a janela flutuante para retornar o vídeo à página."
+  },
+  "guiaPie": {
+    "message": "Para testar a extensão, consulte “Desenvolvimento e testes locais” no arquivo README do repositório."
+  },
+  "accesoTitulo": {
+    "message": "Tabinet Man - Acesso ao site"
+  },
+  "accesoEncabezado": {
+    "message": "Acesso ao site do vídeo"
+  },
+  "accesoPasoAntes": {
+    "message": "Na aba do vídeo, abra"
+  },
+  "accesoExtensiones": {
+    "message": "Extensões"
+  },
+  "accesoPasoDespues": {
+    "message": "e procure por Tabinet Man."
+  },
+  "accesoPermiso": {
+    "message": "Se a opção aparecer, permita o acesso apenas a este site e clique no ícone novamente."
+  },
+  "accesoBloqueo": {
+    "message": "Não é necessário conceder acesso a todos os sites. Se esta página bloquear as extensões, tente outra."
+  }
+}

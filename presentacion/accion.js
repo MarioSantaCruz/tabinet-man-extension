@@ -1,22 +1,24 @@
-const tituloPredeterminado = chrome.runtime.getManifest().action.default_title;
+const tituloPredeterminado = chrome.i18n.getMessage("alternarPiP");
 const idMinimizarConPiP = "minimizar-con-pip";
+const idCerrarPiP = "cerrar-pip";
+const esFirefox = chrome.runtime.getURL("").startsWith("moz-extension:");
 const avisos = {
-  sinVideo: "No hay videos en esta pestaña",
-  videoNoDisponible: "Reproduce el video y vuelve a pulsar Tabinet Man.",
-  pipNoDisponible: "Picture-in-Picture no está disponible en esta pestaña.",
-  variosVideos: "Reproduce solo el video que quieres abrir o deja un solo reproductor visible.",
-  faltaPermiso: "Tabinet Man necesita acceso a este sitio. Revisa los permisos desde el menú de extensiones.",
+  sinVideo: chrome.i18n.getMessage("sinVideo"),
+  videoNoDisponible: chrome.i18n.getMessage("videoNoDisponible"),
+  pipNoDisponible: chrome.i18n.getMessage("pipNoDisponible"),
+  variosVideos: chrome.i18n.getMessage("variosVideos"),
+  faltaPermiso: chrome.i18n.getMessage("faltaPermiso"),
 };
 const errores = {
-  errorPiP: "No se pudo abrir Picture-in-Picture",
-  errorCierrePiP: "No se pudo cerrar Picture-in-Picture",
-  errorAcceso: "Tabinet Man no pudo acceder a esta pestaña.",
-  errorMinimizar: "PiP está abierto. No se pudo minimizar la ventana.",
+  errorPiP: chrome.i18n.getMessage("errorPiP"),
+  errorCierrePiP: chrome.i18n.getMessage("errorCierrePiP"),
+  errorAcceso: chrome.i18n.getMessage("errorAcceso"),
+  errorMinimizar: chrome.i18n.getMessage("errorMinimizar"),
 };
 const solicitudesActivas = new Set();
 let mostrandoAvisoInicial = false;
 
-async function solicitarPiP({ id: idPestana, url }, conservarAbierto) {
+async function solicitarPiP({ id: idPestana, url }, opciones) {
   let carga;
   try {
     [carga] = await chrome.scripting.executeScript({
@@ -31,7 +33,7 @@ async function solicitarPiP({ id: idPestana, url }, conservarAbierto) {
       /Extension manifest must request permission to access (?:this|the respective) host\b/i.test(detalle);
     return sitioWeb && (faltaPermisoFirefox || faltaPermisoChromium)
       ? { estado: "faltaPermiso" }
-      : { estado: "errorAcceso", detalle };
+      : { estado: "errorAcceso" };
   }
 
   if (!carga?.documentId) {
@@ -42,12 +44,17 @@ async function solicitarPiP({ id: idPestana, url }, conservarAbierto) {
   try {
     const [ejecucion] = await chrome.scripting.executeScript({
       target: destino,
-      func: (conservar) => gestionarPiP({ conservarAbierto: conservar }),
-      args: [conservarAbierto],
+      func: (opciones) => gestionarPiP(opciones),
+      args: [opciones],
     });
-    return ejecucion?.result ? { ...ejecucion.result, destino } : { estado: "errorPiP" };
-  } catch (error) {
-    return { estado: "errorAcceso", detalle: error.message };
+    let resultado = ejecucion?.result;
+    if (esFirefox && resultado?.estado === "errorPiP" && resultado.nombreError === "NotAllowedError") {
+      // Firefox puede exigir un clic dentro de la página
+      resultado = await ejecutarAviso(destino, (minimizar) => pedirClicPiP(minimizar), [opciones.conservarAbierto]);
+    }
+    return resultado ? { ...resultado, destino } : { estado: "errorPiP" };
+  } catch {
+    return { estado: "errorAcceso" };
   }
 }
 
@@ -58,6 +65,12 @@ async function mostrarAyudaAcceso({ windowId, incognito }) {
   } catch {
     await chrome.tabs.create({ url, windowId });
   }
+}
+
+async function ejecutarAviso(destino, func, args = []) {
+  await chrome.scripting.executeScript({ target: destino, files: ["presentacion/avisoPiP.js"] });
+  const [ejecucion] = await chrome.scripting.executeScript({ target: destino, func, args });
+  return ejecucion?.result;
 }
 
 async function mostrarAvisoInicial(destino) {
@@ -72,17 +85,36 @@ async function mostrarAvisoInicial(destino) {
       return;
     }
 
-    const [ejecucion] = await chrome.scripting.executeScript({
-      target: destino,
-      files: ["presentacion/avisoPiP.js"],
-    });
-    if (ejecucion?.result) {
+    if (await ejecutarAviso(destino, () => mostrarConsejoPiP())) {
       await chrome.storage.local.set({ avisoPiPAutomaticoMostrado: true });
     }
-  } catch (error) {
-    console.warn("Tabinet Man no pudo mostrar el aviso inicial.", error);
+  } catch {
+    console.warn("Tabinet Man no pudo mostrar el aviso inicial.");
   } finally {
     mostrandoAvisoInicial = false;
+  }
+}
+
+async function devolverFocoFirefox(destino, idVentana) {
+  try {
+    const inicio = Date.now();
+    const [estado] = await chrome.scripting.executeScript({
+      target: destino,
+      func: () => paginaSinFocoConPiP(),
+    });
+    if (!estado?.result) return;
+
+    const [pestana, ventana] = await Promise.all([
+      chrome.tabs.get(destino.tabId),
+      chrome.windows.getLastFocused(),
+    ]);
+    if (!pestana.active || pestana.windowId !== idVentana || ventana.id !== idVentana) return;
+    if (ventana.focused || ventana.state === "minimized") return;
+    // No recuperar el foco si la página tardó en responder
+    if (Date.now() - inicio > 250) return;
+    await chrome.windows.update(idVentana, { focused: true });
+  } catch {
+    console.info("Tabinet Man no pudo devolver el foco a Firefox.");
   }
 }
 
@@ -93,30 +125,33 @@ async function minimizarVentana(idPestana, idVentana) {
       await chrome.windows.update(idVentana, { state: "minimized" });
     }
     return { estado: "correcto" };
-  } catch (error) {
-    return { estado: "errorMinimizar", detalle: error.message };
+  } catch {
+    return { estado: "errorMinimizar" };
   }
 }
 
-async function ejecutarAccion(pestana, minimizar = false) {
+async function ejecutarAccion(pestana, { minimizar = false, soloCerrar = false } = {}) {
   const { id: idPestana, windowId: idVentana } = pestana;
   if (idPestana === undefined || solicitudesActivas.has(idPestana)) {
     return;
   }
 
   solicitudesActivas.add(idPestana);
+  let resultado;
   try {
-    let resultado = await solicitarPiP(pestana, minimizar);
+    resultado = await solicitarPiP(pestana, { conservarAbierto: minimizar, soloCerrar });
     if (minimizar && resultado.estado === "correcto") {
       resultado = await minimizarVentana(idPestana, idVentana);
     }
+  } finally {
+    // Liberar la pestaña antes de actualizar el icono o mostrar la guía
+    solicitudesActivas.delete(idPestana);
+  }
 
-    const { estado, detalle, abrioVentana, destino } = resultado;
+  try {
+    const { estado, abrioVentana, destino } = resultado;
     const mensaje = avisos[estado] ?? errores[estado] ?? tituloPredeterminado;
     const insignia = avisos[estado] ? "i" : errores[estado] ? "!" : "";
-    if (detalle) {
-      console.warn(mensaje, detalle);
-    }
 
     await Promise.all([
       chrome.action.setTitle({
@@ -129,28 +164,30 @@ async function ejecutarAccion(pestana, minimizar = false) {
       }),
     ]);
 
-    if (estado === "faltaPermiso") {
+    if (estado === "faltaPermiso" && !soloCerrar) {
       await mostrarAyudaAcceso(pestana);
     } else if (!minimizar && abrioVentana) {
+      if (esFirefox) await devolverFocoFirefox(destino, idVentana);
       await mostrarAvisoInicial(destino);
     }
-  } catch (error) {
-    console.warn("Tabinet Man no pudo actualizar el icono.", error);
-  } finally {
-    solicitudesActivas.delete(idPestana);
+  } catch {
+    console.warn("Tabinet Man no pudo actualizar el icono.");
   }
 }
 
 chrome.action.onClicked.addListener((pestana) => ejecutarAccion(pestana));
 
-chrome.runtime.onInstalled.addListener(async () => {
+async function registrarMenu() {
   await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: idMinimizarConPiP,
-    title: "Minimizar con PiP",
+    title: chrome.i18n.getMessage("minimizarPiP"),
     contexts: ["action"],
   });
-});
+}
+
+chrome.runtime.onInstalled.addListener(registrarMenu);
+chrome.runtime.onStartup.addListener(registrarMenu);
 
 chrome.runtime.onMessage.addListener((mensaje, remitente, responder) => {
   if (mensaje?.tipo === "abrirGuiaPiP" && remitente.id === chrome.runtime.id && remitente.tab) {
@@ -160,13 +197,18 @@ chrome.runtime.onMessage.addListener((mensaje, remitente, responder) => {
   }
 });
 
-function atenderComandoMinimizar(idComando, pestana) {
-  if (idComando === idMinimizarConPiP && pestana?.windowId >= 0) {
-    return ejecutarAccion(pestana, true);
+function atenderComando(idComando, pestana) {
+  if (!Number.isInteger(pestana?.windowId) || pestana.windowId < 0) return;
+
+  if (idComando === idCerrarPiP) {
+    return ejecutarAccion(pestana, { soloCerrar: true });
+  }
+  if (idComando === idMinimizarConPiP) {
+    return ejecutarAccion(pestana, { minimizar: true });
   }
 }
 
-chrome.commands.onCommand.addListener(atenderComandoMinimizar);
+chrome.commands.onCommand.addListener(atenderComando);
 chrome.contextMenus.onClicked.addListener(({ menuItemId }, pestana) =>
-  atenderComandoMinimizar(menuItemId, pestana),
+  atenderComando(menuItemId, pestana),
 );

@@ -1,141 +1,136 @@
 # Tabinet Man
 
-Hice Tabinet Man para seguir viendo un video de Brave mientras trabajo en Visual Studio Code. La extensión abre el video de la pestaña activa en una ventana flotante de Picture-in-Picture (PiP) que permanece visible cuando cambio de aplicación en Windows.
+[English](README.en.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-br.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Web del proyecto](https://mariosantacruz.github.io/tabinet-man-extension/) · [Demo](https://youtu.be/oWOAwWoRKxc)
 
-Empecé este proyecto en la primera semana de One Week, One Project.
+Hice Tabinet Man para seguir viendo videos mientras programo en Visual Studio Code. Puedes usarlo para ver un tutorial, una clase o un directo en una ventana flotante de imagen en imagen (PiP) mientras trabajas, estudias o juegas.
 
-## Instalar en Windows
+Tabinet Man forma parte de **One Week, One Project**. Completé las metas iniciales y amplié el alcance hasta publicar la extensión en Chrome Web Store y Mozilla Add-ons.
 
-Envié Tabinet Man v0.8 a Chrome Web Store y Google tiene pendiente la revisión. Mientras tanto, puedes instalar la extensión manualmente desde este repositorio.
+La versión 1.0 es la edición de lanzamiento global de Tabinet Man. Amplié el soporte a siete idiomas y mejoré los atajos, la guía integrada y los avisos. También adapté la web, la documentación y la política de privacidad a esos idiomas. La extensión sigue siendo gratuita y no recopila ni envía datos a servidores.
 
-### Chrome, Brave y Microsoft Edge
+## Cierre de la primera semana
 
-1. Clona este repositorio o, en GitHub, pulsa **Code**, elige **Download ZIP** y descomprime el archivo.
-2. Abre la página de extensiones de tu navegador y activa el **Modo de desarrollador**.
-3. Pulsa **Cargar descomprimida** o **Cargar desempaquetado** y selecciona la carpeta que contiene `manifest.json`.
+Cumplí las cuatro metas del [README inicial](https://github.com/MarioSantaCruz/tabinet-man-extension/blob/3431bb9fad774bb4288436187646426a736556b0/README.md):
 
-| Navegador | Extensiones | Atajos |
-| --- | --- | --- |
-| Brave | `brave://extensions` | `brave://extensions/shortcuts` |
-| Chrome | `chrome://extensions` | `chrome://extensions/shortcuts` |
-| Microsoft Edge | `edge://extensions` | `edge://extensions/shortcuts` |
+- Probar PiP con un video y un botón en la mesa de pruebas.
+- Abrir el flotante desde el icono y mantenerlo visible al cambiar de aplicación.
+- Probarlo en YouTube y en una página con video HTML5.
+- Documentar su instalación y publicar una demo.
 
-En la v0.8 comprobé el PiP manual en Windows. En Chrome abrí y cerré el flotante con el atajo y comprobé que sigue abierto al minimizar. En Edge lo abrí y cerré desde el icono con el video en pausa. En Brave abrí el flotante desde el icono con un video de YouTube, cambié de pestaña y lo cerré al volver. La guía recoge las pruebas anteriores del PiP automático en Brave.
+Además, publiqué la extensión en las dos tiendas, diseñé su identidad visual e incorporé una web y una guía propia.
 
-Si ya tienes Tabinet Man cargado desde esa carpeta, pulsa **Volver a cargar** en su ficha después de actualizar los archivos.
+## Compatibilidad e instalación
 
-### Firefox
+Tabinet Man está pensado para navegadores de escritorio en Windows. La v1.0 requiere Chromium 123 o posterior para Chrome, Brave y Edge, o Firefox 153 o posterior.
 
-Probé la apertura del flotante desde el icono y el acceso a la guía en Firefox 162 con una instalación temporal.
+| Navegador | Instalación |
+| --- | --- |
+| Google Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl) |
+| Brave | [Chrome Web Store](https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl) |
+| Microsoft Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/tabinet-man/alofaibekbpehfmdopbgbfngjblnpddl) |
+| Mozilla Firefox (153 o posterior) | [Mozilla Add-ons](https://addons.mozilla.org/addon/tabinet-man/) |
 
-1. Abre `about:debugging#/runtime/this-firefox` y pulsa **Cargar complemento temporal**.
-2. Selecciona el `manifest.json` de este repositorio o el ZIP de la extensión.
-3. Abre un video y pulsa el icono de Tabinet Man. Si Firefox solicita acceso al sitio, concédelo desde el menú de extensiones.
+Abre el enlace desde tu navegador y añade Tabinet Man. En Edge, permite las extensiones de otras tiendas si el navegador lo solicita.
 
-Para modificar los atajos, abre `about:addons` y elige **Administrar atajos de extensiones** en el menú del engranaje. La instalación temporal dura hasta que reinicies Firefox. La distribución firmada sigue pendiente.
+Esta guía describe la v1.0 del repositorio. Las tiendas ofrecen la versión aprobada más reciente, que puede ser anterior. La v1.0 sigue el idioma de la interfaz del navegador. La interfaz está disponible en español, inglés, italiano, francés, portugués de Brasil, alemán y ruso. Si el idioma del navegador no es compatible, Tabinet Man utiliza el inglés.
 
-## Usar el flotante
+## Funciones
 
-1. Abre un video en YouTube y espera a que cargue.
-2. Abre el menú de **Extensiones** del navegador y pulsa **Tabinet Man**. Puedes fijar su icono en la barra para acceder con un clic.
-3. Cambia a Visual Studio Code u otra aplicación. El video sigue visible en el flotante. Para cerrarlo, vuelve a la pestaña y pulsa Tabinet Man otra vez.
+- Abrir y cerrar el flotante desde el icono con un video cargado, incluso en pausa.
+- Mantener el video visible al cambiar de pestaña o aplicación.
+- Priorizar los videos en reproducción y elegir el de mayor área visible cuando sea inequívoco. Si no se puede elegir uno, el icono muestra un aviso.
+- Abrir PiP y minimizar el navegador mediante un atajo o el menú del icono.
+- Consultar la guía integrada y los atajos asignados. La guía incluye los pasos del modo automático experimental para Brave.
 
-Los atajos sugeridos en Windows son **Ctrl + Mayús + Y** para abrir o cerrar el flotante y **Ctrl + Mayús + 7** para abrirlo y minimizar la ventana. También puedes minimizar desde el menú contextual del icono. Si un atajo está ocupado o sigues viendo la combinación de una versión anterior, consulta o cambia la asignación desde **Opciones** o desde la página de atajos de tu navegador.
+## Uso
 
-El modo manual busca videos HTML5 (`<video>`) en el documento principal de la pestaña. Los reproductores dentro de un `iframe` quedan fuera de ese alcance.
+**No necesitas dar acceso a todos los sitios.** Tabinet Man usa acceso temporal a la pestaña del video. Si el navegador pide permiso, permite el acceso a ese sitio y vuelve a pulsar el icono.
 
-### Acceso al sitio
+1. Abre un video compatible y espera a que cargue. Puede estar en pausa.
+2. Pulsa **Tabinet Man** en la barra de extensiones. Si Firefox pide confirmación, pulsa el botón del aviso o usa **Enter** si el botón tiene el foco. Pulsa **Esc** para cancelar.
+3. Cambia de pestaña o de aplicación. Para cerrar el flotante, vuelve a la pestaña del video y pulsa el icono otra vez.
 
-Si el navegador indica que Tabinet Man necesita acceso al sitio, verás un aviso con los pasos para revisarlo. Vuelve a la pestaña del video, abre el menú **Extensiones** y concede el acceso si el navegador lo ofrece. Después, pulsa otra vez el icono de Tabinet Man.
+Los atajos sugeridos en Windows son:
 
-En Chrome, Edge y Brave, el botón **Abrir ajustes de extensiones** intenta abrir el administrador en una pestaña nueva. Si el navegador bloquea la apertura, el aviso muestra la dirección. En Firefox, pulsa **Copiar about:addons**, abre una pestaña nueva y pega la dirección. Firefox reserva la apertura del administrador de complementos al usuario.
+| Acción | Atajo |
+| --- | --- |
+| Abrir o cerrar PiP | Ctrl + Mayús + Y |
+| Minimizar con PiP | Ctrl + Mayús + 7 |
+| Cerrar PiP | Ctrl + Mayús + 8 |
 
-## Cambios de la v0.8
+Usa los atajos en la pestaña del video. **Cerrar PiP** deja el video en la página y no vuelve a abrir el flotante si repites el atajo.
 
-- Probé el PiP manual en Firefox mediante una instalación temporal. El clic en el icono solo alterna el flotante y la minimización tiene su propia acción.
-- La guía muestra los atajos del navegador detectado y el aviso inicial usa el marco pixel art de la guía. El atajo sugerido para minimizar con el flotante es **Ctrl + Mayús + 7**.
-- Añadí un aviso para las pestañas en las que Picture-in-Picture no está disponible.
-- Añadí una ayuda de acceso al sitio cuando el navegador rechaza el permiso de la pestaña.
-- Preparé la [web del proyecto](docs/index.html) y la [política de privacidad](docs/privacidad.html). La guía conserva el GIF con la configuración de Brave y la mesa de pruebas incluye el video que grabé de mi perrito.
-- Documenté las licencias del código y los textos, la autoría de las grabaciones y los créditos de los recursos externos.
+Para consultar los atajos asignados, abre la guía desde el aviso inicial o desde las opciones de Tabinet Man en el administrador de extensiones.
 
-Consulta el [historial de cambios](CHANGELOG.md) para ver las versiones anteriores.
+Los atajos son sugerencias, no asignaciones garantizadas. Si otra extensión o el propio navegador ya utiliza una combinación, consulta los atajos asignados en la guía y elige una combinación libre en los ajustes. El icono y la opción **Minimizar con PiP** del menú siguen funcionando sin atajos.
 
-## Cambios de la v0.7
+El modo manual funciona con videos HTML5 compatibles con PiP en el documento principal. Si el reproductor está dentro de un iframe, abre el video en su sitio de origen.
 
-Reorganicé la guía de PiP para explicar el uso manual, las opciones automáticas, los atajos y los problemas frecuentes. Documenté cómo buscar los ajustes de Brave, habilitarlos y reiniciar el navegador.
+### PiP automático en Brave
 
-Al abrir la guía desde **Opciones** en el menú de Tabinet Man, puedes consultar los atajos que tienes asignados y abrir su configuración. Añadí un enlace a `brave://flags` en el primer paso del modo automático. Si abres la guía como página web o archivo local, puedes copiar la dirección y pegarla en Brave.
+Este modo es opcional y depende de Brave y del sitio. Tabinet Man no cambia los ajustes del navegador. Si Brave pregunta por el PiP automático, elige **Permitir en todas las visitas** para recordar tu elección en ese sitio o **Permitir esta vez** para probarlo. El icono y los atajos funcionan sin ese permiso.
 
-Amplié la mesa de pruebas para que puedas arrastrar un archivo al reproductor o cargar un video desde una URL directa. Añadí controles de PiP nativo y un panel que muestra el estado de carga, la reproducción y los errores del video.
+Si tu versión de Brave incluye los ajustes experimentales, puedes seguir el [GIF de configuración](recursos/tabinet-man-activar-pip-brave.gif).
 
-El nombre y la identidad visual se inspiran en *Cabinet Man*, del álbum *Spirit Phone* de Lemon Demon. Renové los iconos de la extensión y dibujé la [ilustración del modo manual](recursos/iconos/TabTab.png). Unifiqué la cabecera, el pie de página y los estilos base de la guía y la mesa de pruebas. Usé una paleta crema, guinda y mostaza, marcos con esquinas escalonadas e iconos decorativos que se muestran cuando hay espacio. También adapté los colores del aviso inicial.
+1. En `brave://flags`, busca `picture in picture` y selecciona **Enabled** en `auto-picture-in-picture-on-window-occluded` y `browser-initiated-automatic-picture-in-picture`. Reinicia el navegador.
+2. Reproduce un video con sonido, cambia de pestaña y responde al aviso de Brave si aparece.
+3. Vuelve a la pestaña del video y cambia a otra ventana que cubra Brave por completo.
 
-Incluí la tipografía [Departure Mono](https://departuremono.com/), de Helena Zhang, en formato WOFF2 bajo la [SIL Open Font License 1.1](recursos/fuentes/departure-mono/LICENSE).
-
-## Cambios de la v0.6
-
-- **Minimizar con el ratón.** Haz clic derecho en el icono de Tabinet Man y elige **Minimizar con PiP**. El flotante se abre antes de minimizar Brave.
-- **Guía disponible desde el icono.** Haz clic derecho en Tabinet Man y elige **Opciones** para volver a abrir la guía.
-
-## Cambios de la v0.5
-
-- **Videos en pausa.** Puedes abrir PiP con un video cargado aunque esté pausado.
-- **Varios videos en una pestaña.** Tabinet Man prioriza los videos en reproducción. Si hay varios candidatos, elige el de mayor área visible cuando ocupa al menos el doble que el siguiente. Si aparece el aviso de varios videos, deja en reproducción solo el que quieres abrir o deja un solo reproductor visible.
-- **Minimizar con PiP.** **Ctrl + Mayús + U** abre o conserva el flotante y minimiza Brave si la pestaña del video sigue activa en esa ventana.
-- **Avisos y guía.** El icono muestra `i` si hace falta un video listo o si hay que elegir uno, y `!` si falla una operación. Pasa el cursor por el icono para leer el mensaje. La primera vez que abres el flotante con el icono o con **Ctrl + Mayús + Y**, el aviso **Ver cómo activarlo** ofrece acceso a la guía de PiP automático.
-
-## PiP automático al cambiar de pestaña o ventana en Brave
-
-Este modo usa una función experimental de Brave. Puedes usar el modo manual desde la instalación y configurar el automático cuando quieras. Probé el flujo con YouTube en Brave 1.101.63 para Windows al cambiar de pestaña y al pasar a otra aplicación que cubría Brave por completo.
-
-1. En `brave://flags`, busca `picture in picture` y selecciona **Enabled** en estos dos ajustes.
-
-   - **Auto picture in picture on window occluded** (`auto-picture-in-picture-on-window-occluded`) permite que el modo automático se active también cuando otra ventana cubre Brave por completo.
-   - **Browser initiated automatic picture in picture** (`browser-initiated-automatic-picture-in-picture`) permite abrir PiP automáticamente al cambiar de pestaña. Si el menú dice **Default (Disabled)**, cámbialo a **Enabled**.
-
-   Pulsa **Reiniciar** después de activar ambos ajustes. [Ver el GIF de configuración](recursos/tabinet-man-activar-pip-brave.gif).
-
-2. Después de reiniciar, reproduce un video de YouTube con sonido y cambia de pestaña. Si aparece el aviso de **Imagen en imagen automática**, elige **Permitir esta vez** para probarlo o **Permitir en todas las visitas**.
-3. Vuelve a la pestaña del video y cambia a una ventana que cubra Brave por completo, como Visual Studio Code maximizado. El video pasa al flotante y vuelve a la pestaña cuando regresas a Brave.
-
-Si minimizas Brave con el botón de Windows mientras el flotante está cerrado, el video puede quedarse en su pestaña. Para abrirlo antes de minimizar, usa **Minimizar con PiP** en el menú del icono o pulsa el atajo que tengas asignado.
-
-[Referencia de Chrome sobre PiP automático al cambiar de pestaña](https://developer.chrome.com/blog/automatic-picture-in-picture-initiated-by-the-browser)
+Si los ajustes ya no aparecen o si al minimizar con el botón de Windows no se abre el flotante, usa el modo manual o **Minimizar con PiP**.
 
 ## Desarrollo y pruebas locales
 
-Para probar la extensión en una página abierta como archivo local, habilita **Permitir el acceso a URL de archivo** en los detalles de Tabinet Man. Abre `pruebas/video.html` en Brave y usa el [video de muestra que grabé de mi perrito](pruebas/videoPrueba.mp4) o elige otro archivo.
+Clona el repositorio o descarga su ZIP desde GitHub y descomprímelo.
 
-Para probar por HTTP, inicia el servidor desde la raíz del repositorio para que se carguen los estilos y los recursos de ambas páginas.
+- **Chrome, Brave y Edge:** abre el administrador de extensiones, habilita el modo de desarrollador y carga la carpeta que contiene `manifest.json`.
+- **Firefox:** abre `about:debugging#/runtime/this-firefox`, pulsa **Cargar complemento temporal** y selecciona `manifest.json`. La instalación temporal dura hasta que reinicies Firefox.
+
+| Navegador | Extensiones | Atajos |
+| --- | --- | --- |
+| Chrome | `chrome://extensions` | `chrome://extensions/shortcuts` |
+| Brave | `brave://extensions` | `brave://extensions/shortcuts` |
+| Edge | `edge://extensions` | `edge://extensions/shortcuts` |
+| Firefox | `about:addons` | Administrar atajos de extensiones |
+
+La [mesa de pruebas](pruebas/video.html) permite probar videos locales o por URL. Para abrirla por HTTP desde la raíz del repositorio:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Después, abre [la mesa de pruebas en el servidor local](http://127.0.0.1:8000/pruebas/video.html).
+Abre [la mesa de pruebas](http://127.0.0.1:8000/pruebas/video.html). La mesa de pruebas está en español. Si la abres directamente como archivo, revisa el permiso de acceso a archivos locales en los detalles de la extensión. En Firefox 153 o posterior, este permiso también se concede por separado.
 
-Para probar Tabinet Man, usa su icono, menú o atajos. Comprueba que puedes abrir PiP con el video en reproducción y en pausa, mantenerlo visible al cambiar de ventana y cerrarlo desde la pestaña del video. Los botones **Alternar PiP nativo** y **Salir de PiP** sirven para probar la función del navegador desde la página.
-
-## Capas de la extensión
-
-Organicé el código en tres capas.
-
-| Capa | Responsabilidad |
-| --- | --- |
-| [`presentacion/`](presentacion) | Atiende el icono y los atajos, muestra los avisos y la guía, y minimiza el navegador cuando corresponde. |
-| [`negocio/`](negocio) | Elige el video y decide si abre, conserva o cierra el flotante. |
-| [`datos/`](datos) | Obtiene los reproductores HTML5, calcula su área visible y llama a la API de PiP. |
-
-La extensión usa `activeTab` y `scripting` para ejecutar el control de PiP en la pestaña que el usuario eligió. Usa `storage` para recordar si ya mostró el aviso inicial y `contextMenus` para añadir **Minimizar con PiP** al menú del icono.
-
-## Pruebas automatizadas
-
-Las pruebas cubren la selección de video, la apertura y el cierre de PiP, los clics simultáneos, la opción de minimizar y la ayuda cuando el navegador rechaza el acceso a la pestaña. También comprueban el manifiesto, los recursos locales, los atajos, la detección del navegador en la guía y los avisos. Para ejecutarlas, uso Node.js 18 o posterior desde la raíz del repositorio.
+Para ejecutar las pruebas automatizadas de PiP, permisos, avisos, atajos, recursos e idiomas, usa Node.js 18 o posterior:
 
 ```sh
 node --test
 ```
+
+Para preparar los ZIP específicos de las dos tiendas desde el mismo código fuente, usa Python 3. El script incluye solo el código, los recursos de la extensión y sus avisos de licencia:
+
+```sh
+python distribucion/empaquetar.py ../tabinet-man-paquetes
+```
+
+## Arquitectura
+
+Organicé el código en tres capas:
+
+| Capa | Responsabilidad |
+| --- | --- |
+| [`presentacion/`](presentacion) | Atiende el icono, los atajos, los avisos, la guía y la minimización. |
+| [`negocio/`](negocio) | Selecciona el video y decide si abre, conserva o cierra el flotante. |
+| [`datos/`](datos) | Obtiene los videos de la página e invoca la API de PiP. |
+
+Los mensajes de la interfaz están en [`_locales/`](_locales), mediante el sistema de internacionalización de WebExtensions. Para añadir otro idioma, se debe crear su catálogo con las mismas claves.
+
+## Privacidad
+
+Tabinet Man usa `activeTab` y `scripting` para controlar el PiP de la pestaña elegida por el usuario, `storage` para recordar si mostró el aviso inicial y `contextMenus` para el menú del icono. No recopila ni envía datos a servidores. Consulta la [política de privacidad](PRIVACIDAD.md).
+
+## Historial
+
+Consulta el [historial de cambios](CHANGELOG.md) y las [versiones etiquetadas](https://github.com/MarioSantaCruz/tabinet-man-extension/tags) del código fuente.
 
 ## Licencias
 
@@ -143,20 +138,12 @@ node --test
 
 | Componente | Licencia |
 | --- | --- |
-| JavaScript, CSS y estructura funcional de HTML, manifiesto, scripts y pruebas | [GPL-3.0-only](LICENSE) |
-| Textos originales del README, la guía, la documentación y el sitio | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
+| JavaScript, CSS, estructura funcional de HTML, manifiesto, scripts y pruebas | [GPL-3.0-only](LICENSE) |
+| Textos originales y traducciones | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Logotipo, TabTab, iconos e ilustraciones originales de marca | [Derechos reservados](BRANDING.md) |
 | Departure Mono | [SIL OFL 1.1](recursos/fuentes/departure-mono/LICENSE) |
 | Video de prueba y grabación de la guía | [Grabaciones de Mario Santa Cruz](THIRD_PARTY_NOTICES.md#grabaciones-del-proyecto) |
 
-Consulta los [créditos de terceros](THIRD_PARTY_NOTICES.md) y la [guía para contribuir](CONTRIBUTING.md).
+Consulta los [créditos de terceros](THIRD_PARTY_NOTICES.md) y la [guía para contribuir](CONTRIBUTING.md). La edición oficial es gratuita.
 
-La edición oficial es gratuita. Puedo habilitar donaciones voluntarias o acordar una licencia alternativa cuando tenga los derechos necesarios.
-
-## Código fuente de cada versión
-
-La [etiqueta `v0.8`](https://github.com/MarioSantaCruz/tabinet-man-extension/tree/v0.8) identifica el código fuente del paquete enviado a Chrome Web Store. El ZIP de distribución debe incluir el código de la extensión en su forma editable y los avisos de licencia.
-
-## GitHub Pages
-
-La [web de Tabinet Man](https://mariosantacruz.github.io/tabinet-man-extension/) se publica en GitHub Pages desde la carpeta [`docs/`](docs/) de la rama `main`. Incluye los pasos de instalación, la política de privacidad y los [créditos de la demo](THIRD_PARTY_NOTICES.md#demo-de-funcionamiento). También puedes [ver la demo de Tabinet Man en YouTube](https://youtu.be/oWOAwWoRKxc).
+La [web del proyecto](https://mariosantacruz.github.io/tabinet-man-extension/) se publica mediante GitHub Pages desde [`docs/`](docs). Incluye los enlaces de instalación, la política de privacidad y los créditos de la demo.

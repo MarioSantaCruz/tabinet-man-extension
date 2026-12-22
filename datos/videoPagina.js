@@ -17,6 +17,13 @@ function hayVentanaFlotante() {
   return Boolean(document.pictureInPictureElement);
 }
 
+async function paginaSinFocoConPiP() {
+  if (document.hidden || !hayVentanaFlotante()) return false;
+  // Firefox puede dar el foco al flotante en el primer fotograma
+  if (document.hasFocus()) await new Promise((resolver) => setTimeout(resolver, 60));
+  return !document.hidden && hayVentanaFlotante() && !document.hasFocus();
+}
+
 function permiteAbrirPiP(video) {
   return document.pictureInPictureEnabled === true && typeof video.requestPictureInPicture === "function";
 }

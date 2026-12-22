@@ -1,0 +1,332 @@
+{
+  "idioma": {
+    "message": "fr"
+  },
+  "descripcion": {
+    "message": "Regardez des vidéos en fenêtre flottante en travaillant, étudiant ou jouant. Ouvrez et fermez le PiP depuis l’onglet vidéo."
+  },
+  "alternarPiP": {
+    "message": "Ouvrir ou fermer le PiP (Picture-in-Picture)"
+  },
+  "minimizarPiP": {
+    "message": "Réduire avec PiP"
+  },
+  "cerrarPiP": {
+    "message": "Fermer PiP"
+  },
+  "clicEnPagina": {
+    "message": "Firefox a besoin de votre confirmation."
+  },
+  "abrirPiP": {
+    "message": "Ouvrir PiP"
+  },
+  "sinVideo": {
+    "message": "Il n’y a pas de vidéos dans cet onglet"
+  },
+  "videoNoDisponible": {
+    "message": "La vidéo n’est pas encore prête. Lancez la lecture, puis cliquez à nouveau sur Tabinet Man."
+  },
+  "pipNoDisponible": {
+    "message": "Le mode Picture-in-Picture n’est pas disponible dans cet onglet."
+  },
+  "variosVideos": {
+    "message": "Ne lancez que la vidéo que vous souhaitez ouvrir ou ne laissez qu’un seul lecteur visible."
+  },
+  "faltaPermiso": {
+    "message": "Vérifiez les autorisations d’accès de Tabinet Man à ce site dans le menu Extensions."
+  },
+  "errorPiP": {
+    "message": "Impossible d’ouvrir le mode Picture-in-Picture"
+  },
+  "errorCierrePiP": {
+    "message": "Impossible de fermer le mode Picture-in-Picture"
+  },
+  "errorAcceso": {
+    "message": "Tabinet Man n’a pas pu accéder à cet onglet."
+  },
+  "errorMinimizar": {
+    "message": "Le PiP est ouvert. Impossible de réduire la fenêtre."
+  },
+  "avisoEtiqueta": {
+    "message": "Notification de Tabinet Man"
+  },
+  "avisoTitulo": {
+    "message": "Guide de Tabinet Man"
+  },
+  "avisoTexto": {
+    "message": "Consultez les raccourcis et les autorisations pour utiliser le PiP."
+  },
+  "avisoAbrir": {
+    "message": "Ouvrir le guide"
+  },
+  "avisoError": {
+    "message": "Impossible d’ouvrir le guide. Réessayez."
+  },
+  "avisoCerrar": {
+    "message": "Fermer la notification"
+  },
+  "copiarFirefox": {
+    "message": "Copier about:addons"
+  },
+  "abrirAjustes": {
+    "message": "Ouvrir les paramètres des extensions"
+  },
+  "pegarDireccion": {
+    "message": "Collez $URL$ dans la barre d’adresse de la fenêtre vidéo.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "escribirDireccion": {
+    "message": "Saisissez $URL$ dans la barre d’adresse de la fenêtre vidéo.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "ajustesAbiertos": {
+    "message": "La page des extensions s’est ouverte."
+  },
+  "automaticoNavegador": {
+    "message": "PiP automatique dans $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosFirefox": {
+    "message": "Ouvrir les extensions dans Firefox"
+  },
+  "pasosFirefox": {
+    "message": " puis, dans le menu en forme de roue dentée, sélectionnez « Gérer les raccourcis des extensions »"
+  },
+  "atajosNavegador": {
+    "message": "Configurer les raccourcis dans $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosDesdeExtension": {
+    "message": "Ouvrez le guide depuis Tabinet Man pour consulter les raccourcis attribués."
+  },
+  "sinAsignar": {
+    "message": "Non attribué"
+  },
+  "atajosSinAsignar": {
+    "message": "Certains raccourcis ne sont pas attribués. Vous pouvez choisir des combinaisons libres dans les paramètres du navigateur. L’icône et son menu restent disponibles."
+  },
+  "sinAtajos": {
+    "message": "Aucun raccourci n’est défini."
+  },
+  "errorAtajos": {
+    "message": "Les raccourcis n’ont pas pu être lus. Vous pouvez les consulter dans les paramètres du navigateur."
+  },
+  "direccionCopiada": {
+    "message": "Adresse copiée : $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "direccionAlternativa": {
+    "message": "Adresse à coller dans le navigateur : $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "guiaTitulo": {
+    "message": "Tabinet Man - Guide du mode Picture-in-Picture"
+  },
+  "saltarContenido": {
+    "message": "Aller au contenu"
+  },
+  "guiaEncabezado": {
+    "message": "Guide du mode Picture-in-Picture"
+  },
+  "guiaIndice": {
+    "message": "Sommaire du guide"
+  },
+  "manual": {
+    "message": "PiP manuel"
+  },
+  "automatico": {
+    "message": "PiP automatique"
+  },
+  "atajos": {
+    "message": "Raccourcis"
+  },
+  "problemas": {
+    "message": "Problèmes courants"
+  },
+  "guiaIntro": {
+    "message": "Pour ouvrir une vidéo dans une fenêtre flottante, cliquez sur Tabinet Man dans l’onglet de la vidéo. Vous n’avez pas besoin d’autoriser l’accès à tous les sites."
+  },
+  "manualCompatibilidad": {
+    "message": "Tabinet Man utilise un accès temporaire à l’onglet actif. Si le navigateur demande l’autorisation, autorisez l’accès uniquement à ce site, puis cliquez à nouveau sur l’icône."
+  },
+  "manualIlustracion": {
+    "message": "Une fenêtre flottante de Tabinet Man par-dessus une autre application"
+  },
+  "manualCargar": {
+    "message": "Ouvrez une vidéo HTML5 compatible avec le PiP. Dès qu’elle est chargée, vous pouvez l’ouvrir même en pause."
+  },
+  "manualAccionAntes": {
+    "message": "Cliquez sur l’icône de Tabinet Man ou utilisez le"
+  },
+  "manualAccionEnlace": {
+    "message": "raccourci clavier attribué"
+  },
+  "manualFirefox": {
+    "message": "Si Firefox demande une confirmation, cliquez sur le bouton de la notification ou appuyez sur Entrée (Enter) si le bouton a le focus. Appuyez sur Échap (Esc) pour annuler."
+  },
+  "manualCerrar": {
+    "message": "Pour fermer le PiP, revenez à l’onglet de la vidéo et cliquez sur l’icône ou utilisez le même raccourci clavier. « Fermer PiP » ne fait que fermer la fenêtre."
+  },
+  "manualMinimizarAntes": {
+    "message": "Pour réduire le navigateur avec la vidéo flottante, cliquez avec le bouton droit sur l’icône de Tabinet Man et sélectionnez"
+  },
+  "manualMinimizarDespues": {
+    "message": "ou utilisez le raccourci correspondant."
+  },
+  "manualVarios": {
+    "message": "Y a-t-il plusieurs vidéos ? Ne laissez en lecture que celle que vous souhaitez regarder."
+  },
+  "autoGeneral": {
+    "message": "Tabinet Man n’active pas automatiquement le mode PiP. Si votre navigateur propose cette option, vous pouvez l’activer pour le site de la vidéo. L’icône et les raccourcis fonctionnent sans cette option."
+  },
+  "autoBrave": {
+    "message": "Le PiP automatique est facultatif et dépend de Brave et du site. Vous pouvez utiliser l’icône et les raccourcis sans modifier ces paramètres expérimentaux."
+  },
+  "autoPermisoBrave": {
+    "message": "Si Brave vous demande l’autorisation d’utiliser le PiP automatique, sélectionnez"
+  },
+  "autoFrecuente": {
+    "message": "pour que cette autorisation soit enregistrée sur ce site. Si vous souhaitez simplement l’essayer, sélectionnez"
+  },
+  "autoAjustesBrave": {
+    "message": "Ouvrir les paramètres de Brave"
+  },
+  "autoDemo": {
+    "message": "Voir la démonstration animée (enregistrement en espagnol)"
+  },
+  "autoDemoAlt": {
+    "message": "Comment trouver les deux paramètres PiP, sélectionner Enabled et redémarrer Brave."
+  },
+  "autoGif": {
+    "message": "Ouvrir le GIF en taille réelle"
+  },
+  "autoEn": {
+    "message": "Dans"
+  },
+  "autoBusca": {
+    "message": ", recherchez"
+  },
+  "autoSelecciona": {
+    "message": "et sélectionnez"
+  },
+  "autoDos": {
+    "message": "dans les deux paramètres suivants."
+  },
+  "autoVentana": {
+    "message": " : ouvre le PiP lorsqu’une autre fenêtre recouvre entièrement Brave."
+  },
+  "autoPestana": {
+    "message": " : ouvre le PiP lorsque vous changez d’onglet. Si vous voyez"
+  },
+  "autoCambia": {
+    "message": ", passez à"
+  },
+  "autoPulsa": {
+    "message": "Cliquez sur"
+  },
+  "autoReiniciar": {
+    "message": "Redémarrer"
+  },
+  "autoAmbos": {
+    "message": "après avoir activé les deux paramètres."
+  },
+  "autoDespuesReiniciar": {
+    "message": "Lancez la lecture d’une vidéo avec le son, changez d’onglet et répondez à la notification de Brave si elle s’affiche."
+  },
+  "autoUnaVez": {
+    "message": "Autoriser cette fois-ci"
+  },
+  "autoTodas": {
+    "message": "Autoriser à chaque visite"
+  },
+  "autoMaximizar": {
+    "message": "Revenez à l’onglet de la vidéo et passez à une fenêtre agrandie qui recouvre entièrement Brave. La vidéo devrait passer en mode flottant et revenir dans son onglet lorsque vous revenez dans Brave."
+  },
+  "autoMinimizarAntes": {
+    "message": "Si vous réduisez Brave directement alors que le PiP est fermé, la vidéo peut rester dans l’onglet. Utilisez"
+  },
+  "autoMinimizarDespues": {
+    "message": "pour l’ouvrir avant de réduire la fenêtre."
+  },
+  "autoSinFlags": {
+    "message": "Si vous ne trouvez pas ces paramètres, utilisez l’icône ou les raccourcis. L’autorisation de lecture automatique contrôle une autre fonctionnalité."
+  },
+  "atajosTitulo": {
+    "message": "Raccourcis clavier"
+  },
+  "atajosConsultando": {
+    "message": "Recherche des raccourcis…"
+  },
+  "atajosGeneral": {
+    "message": "Configurez les raccourcis dans les paramètres des extensions du navigateur."
+  },
+  "atajosNota": {
+    "message": "Le navigateur peut réserver certaines combinaisons de touches pour ses propres fonctions ou pour d’autres extensions."
+  },
+  "faqSinPiP": {
+    "message": "L’option « image dans l’image » n’apparaît pas dans le menu"
+  },
+  "faqSinPiPRespuesta": {
+    "message": "Essayez l’icône de Tabinet Man. La vidéo doit se trouver dans le document principal de l’onglet. Si elle se trouve dans un lecteur intégré, ouvrez-la sur son site d’origine."
+  },
+  "faqCierre": {
+    "message": "La fenêtre flottante se ferme toute seule"
+  },
+  "faqCierreRespuesta": {
+    "message": "Si la page supprime ou remplace le lecteur, la fenêtre PiP peut se fermer. Rouvrez-la à partir de l’icône de Tabinet Man."
+  },
+  "faqTamano": {
+    "message": "Je souhaite revenir à la taille d’origine"
+  },
+  "faqTamanoRespuesta": {
+    "message": "Fermez la fenêtre flottante pour ramener la vidéo sur la page."
+  },
+  "guiaPie": {
+    "message": "Pour tester l’extension, consultez la section « Développement et tests locaux » dans le fichier README du dépôt."
+  },
+  "accesoTitulo": {
+    "message": "Tabinet Man - Accès au site"
+  },
+  "accesoEncabezado": {
+    "message": "Accès au site de la vidéo"
+  },
+  "accesoPasoAntes": {
+    "message": "Dans l’onglet de la vidéo, ouvrez"
+  },
+  "accesoExtensiones": {
+    "message": "Extensions"
+  },
+  "accesoPasoDespues": {
+    "message": "et recherchez Tabinet Man."
+  },
+  "accesoPermiso": {
+    "message": "Si cette option s’affiche, autorisez l’accès uniquement à ce site, puis cliquez à nouveau sur l’icône."
+  },
+  "accesoBloqueo": {
+    "message": "Il n’est pas nécessaire d’autoriser l’accès à tous les sites. Si cette page bloque les extensions, essayez-en une autre."
+  }
+}

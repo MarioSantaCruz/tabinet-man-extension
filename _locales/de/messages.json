@@ -1,0 +1,332 @@
+{
+  "idioma": {
+    "message": "de"
+  },
+  "descripcion": {
+    "message": "Sieh Videos im schwebenden Fenster, während du arbeitest, lernst oder spielst. Öffne und schließe PiP im Video-Tab."
+  },
+  "alternarPiP": {
+    "message": "Bild-in-Bild öffnen oder schließen"
+  },
+  "minimizarPiP": {
+    "message": "Mit PiP minimieren"
+  },
+  "cerrarPiP": {
+    "message": "PiP schließen"
+  },
+  "clicEnPagina": {
+    "message": "Firefox benötigt deine Bestätigung."
+  },
+  "abrirPiP": {
+    "message": "PiP öffnen"
+  },
+  "sinVideo": {
+    "message": "In diesem Tab gibt es keine Videos"
+  },
+  "videoNoDisponible": {
+    "message": "Das Video ist noch nicht bereit. Starte die Wiedergabe und klicke erneut auf Tabinet Man."
+  },
+  "pipNoDisponible": {
+    "message": "Bild-in-Bild ist in diesem Tab nicht verfügbar."
+  },
+  "variosVideos": {
+    "message": "Spiele nur das Video ab, das du öffnen möchtest, oder lass nur einen Player sichtbar."
+  },
+  "faltaPermiso": {
+    "message": "Überprüfe im Menü „Erweiterungen“ die Zugriffsrechte von Tabinet Man auf diese Website."
+  },
+  "errorPiP": {
+    "message": "Bild-in-Bild konnte nicht geöffnet werden"
+  },
+  "errorCierrePiP": {
+    "message": "Bild-in-Bild konnte nicht geschlossen werden"
+  },
+  "errorAcceso": {
+    "message": "Tabinet Man konnte nicht auf diesen Tab zugreifen."
+  },
+  "errorMinimizar": {
+    "message": "PiP ist geöffnet. Das Fenster konnte nicht minimiert werden."
+  },
+  "avisoEtiqueta": {
+    "message": "Hinweis von Tabinet Man"
+  },
+  "avisoTitulo": {
+    "message": "Tabinet-Man-Anleitung"
+  },
+  "avisoTexto": {
+    "message": "Informiere dich über Tastenkombinationen und Berechtigungen für die Nutzung von PiP."
+  },
+  "avisoAbrir": {
+    "message": "Anleitung öffnen"
+  },
+  "avisoError": {
+    "message": "Die Anleitung konnte nicht geöffnet werden. Versuche es erneut."
+  },
+  "avisoCerrar": {
+    "message": "Hinweis schließen"
+  },
+  "copiarFirefox": {
+    "message": "about:addons kopieren"
+  },
+  "abrirAjustes": {
+    "message": "Einstellungen für Erweiterungen öffnen"
+  },
+  "pegarDireccion": {
+    "message": "Füge $URL$ in die Adressleiste des Videofensters ein.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "escribirDireccion": {
+    "message": "Gib $URL$ in die Adressleiste des Videofensters ein.",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "ajustesAbiertos": {
+    "message": "Die Seite „Erweiterungen“ wurde geöffnet."
+  },
+  "automaticoNavegador": {
+    "message": "Automatisches PiP in $NOMBRE$",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosFirefox": {
+    "message": "Öffne die Erweiterungen in Firefox"
+  },
+  "pasosFirefox": {
+    "message": " und wähle im Zahnrad-Menü „Tastenkombinationen verwalten“ aus"
+  },
+  "atajosNavegador": {
+    "message": "Tastenkombinationen in $NOMBRE$ einrichten",
+    "placeholders": {
+      "nombre": {
+        "content": "$1"
+      }
+    }
+  },
+  "atajosDesdeExtension": {
+    "message": "Öffne die Anleitung in Tabinet Man, um die zugewiesenen Tastenkombinationen einzusehen."
+  },
+  "sinAsignar": {
+    "message": "Nicht zugewiesen"
+  },
+  "atajosSinAsignar": {
+    "message": "Es gibt nicht zugewiesene Tastenkombinationen. Du kannst in den Browsereinstellungen freie Tastenkombinationen festlegen. Das Symbol und sein Menü sind weiterhin verfügbar."
+  },
+  "sinAtajos": {
+    "message": "Es sind keine Tastenkombinationen definiert."
+  },
+  "errorAtajos": {
+    "message": "Die Tastenkombinationen konnten nicht gelesen werden. Du kannst sie in den Browsereinstellungen einsehen."
+  },
+  "direccionCopiada": {
+    "message": "Kopierte Adresse: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "direccionAlternativa": {
+    "message": "Adresse zum Einfügen in den Browser: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "guiaTitulo": {
+    "message": "Tabinet Man - Bild-in-Bild-Anleitung"
+  },
+  "saltarContenido": {
+    "message": "Zum Inhalt springen"
+  },
+  "guiaEncabezado": {
+    "message": "Bild-in-Bild-Anleitung"
+  },
+  "guiaIndice": {
+    "message": "Inhalt der Anleitung"
+  },
+  "manual": {
+    "message": "Manuelles PiP"
+  },
+  "automatico": {
+    "message": "Automatisches PiP"
+  },
+  "atajos": {
+    "message": "Tastenkombinationen"
+  },
+  "problemas": {
+    "message": "Häufige Probleme"
+  },
+  "guiaIntro": {
+    "message": "Um ein Video in einem schwebenden Fenster zu öffnen, klicke auf Tabinet Man im Video-Tab. Du musst nicht allen Websites Zugriff gewähren."
+  },
+  "manualCompatibilidad": {
+    "message": "Tabinet Man nutzt vorübergehend Zugriff auf den aktiven Tab. Wenn der Browser um Erlaubnis bittet, erlaube den Zugriff nur für diese Website und klicke erneut auf das Symbol."
+  },
+  "manualIlustracion": {
+    "message": "Ein schwebendes Tabinet-Man-Fenster über einer anderen Anwendung"
+  },
+  "manualCargar": {
+    "message": "Öffne ein HTML5-Video, das PiP unterstützt. Sobald es geladen ist, kannst du es auch im pausierten Zustand öffnen."
+  },
+  "manualAccionAntes": {
+    "message": "Klicke auf das Tabinet-Man-Symbol oder verwende die"
+  },
+  "manualAccionEnlace": {
+    "message": "zugewiesene Tastenkombination"
+  },
+  "manualFirefox": {
+    "message": "Wenn Firefox um Bestätigung bittet, klicke auf die Schaltfläche der Meldung oder drücke die Eingabetaste (Enter), wenn die Schaltfläche den Fokus hat. Drücke Esc, um abzubrechen."
+  },
+  "manualCerrar": {
+    "message": "Um PiP zu schließen, kehre zum Video-Tab zurück und klicke auf das Symbol oder verwende dieselbe Tastenkombination. „PiP schließen“ schließt nur das Fenster."
+  },
+  "manualMinimizarAntes": {
+    "message": "Um den Browser mit dem schwebenden Video zu minimieren, klicke mit der rechten Maustaste auf das Tabinet-Man-Symbol und wähle"
+  },
+  "manualMinimizarDespues": {
+    "message": "oder verwende die entsprechende Tastenkombination."
+  },
+  "manualVarios": {
+    "message": "Gibt es mehrere Videos? Lass nur das Video weiterlaufen, das du sehen möchtest."
+  },
+  "autoGeneral": {
+    "message": "Tabinet Man aktiviert PiP nicht automatisch. Wenn dein Browser diese Option anbietet, kannst du sie für die Videoseite aktivieren. Das Symbol und die Tastenkombinationen funktionieren auch ohne diese Option."
+  },
+  "autoBrave": {
+    "message": "Das automatische PiP ist optional und hängt von Brave und der Website ab. Du kannst das Symbol und die Tastenkombinationen nutzen, ohne diese experimentellen Einstellungen zu ändern."
+  },
+  "autoPermisoBrave": {
+    "message": "Wenn Brave dich um Erlaubnis für automatisches PiP bittet, wähle"
+  },
+  "autoFrecuente": {
+    "message": "für diese Website. So bleibt deine Wahl gespeichert. Wenn du es nur ausprobieren möchtest, wähle"
+  },
+  "autoAjustesBrave": {
+    "message": "Brave-Einstellungen öffnen"
+  },
+  "autoDemo": {
+    "message": "Animierte Demo ansehen (Aufzeichnung auf Spanisch)"
+  },
+  "autoDemoAlt": {
+    "message": "So findest du die beiden PiP-Einstellungen, wählst Enabled aus und startest Brave neu."
+  },
+  "autoGif": {
+    "message": "GIF in voller Größe öffnen"
+  },
+  "autoEn": {
+    "message": "Unter"
+  },
+  "autoBusca": {
+    "message": ", suche nach"
+  },
+  "autoSelecciona": {
+    "message": "und wähle"
+  },
+  "autoDos": {
+    "message": "in den beiden folgenden Einstellungen aus."
+  },
+  "autoVentana": {
+    "message": ": öffnet PiP, wenn ein anderes Fenster Brave vollständig überdeckt."
+  },
+  "autoPestana": {
+    "message": ": öffnet PiP beim Wechseln des Tabs. Falls"
+  },
+  "autoCambia": {
+    "message": " erscheint, wechsle zu"
+  },
+  "autoPulsa": {
+    "message": "Klicke auf"
+  },
+  "autoReiniciar": {
+    "message": "Neustart"
+  },
+  "autoAmbos": {
+    "message": "nachdem du beide Einstellungen aktiviert hast."
+  },
+  "autoDespuesReiniciar": {
+    "message": "Spiele ein Video mit Ton ab, wechsle den Tab und reagiere auf die Benachrichtigung von Brave, falls sie erscheint."
+  },
+  "autoUnaVez": {
+    "message": "Dieses Mal zulassen"
+  },
+  "autoTodas": {
+    "message": "Bei allen Besuchen zulassen"
+  },
+  "autoMaximizar": {
+    "message": "Kehre zum Video-Tab zurück und wechsle zu einem maximierten Fenster, das Brave vollständig überdeckt. Das Video sollte in das schwebende Fenster wechseln und zum Tab zurückkehren, wenn du zu Brave zurückkehrst."
+  },
+  "autoMinimizarAntes": {
+    "message": "Wenn du Brave direkt minimierst und PiP geschlossen ist, bleibt das Video möglicherweise im Tab. Verwende"
+  },
+  "autoMinimizarDespues": {
+    "message": "vor dem Minimieren."
+  },
+  "autoSinFlags": {
+    "message": "Wenn du diese Einstellungen nicht findest, verwende das Symbol oder die Tastenkombinationen. Die Berechtigung für die automatische Wiedergabe steuert eine andere Funktion."
+  },
+  "atajosTitulo": {
+    "message": "Tastenkombinationen"
+  },
+  "atajosConsultando": {
+    "message": "Tastenkombinationen werden abgerufen…"
+  },
+  "atajosGeneral": {
+    "message": "Konfiguriere die Tastenkombinationen in den Einstellungen der Browser-Erweiterungen."
+  },
+  "atajosNota": {
+    "message": "Der Browser reserviert möglicherweise Tastenkombinationen für seine eigenen Funktionen oder andere Erweiterungen."
+  },
+  "faqSinPiP": {
+    "message": "Die Option „Bild-in-Bild“ wird im Menü nicht angezeigt"
+  },
+  "faqSinPiPRespuesta": {
+    "message": "Probiere das Tabinet-Man-Symbol aus. Das Video muss sich im Hauptdokument des Tabs befinden. Befindet es sich in einem eingebetteten Player, öffne es auf der Ursprungsseite."
+  },
+  "faqCierre": {
+    "message": "Das schwebende Fenster schließt sich von selbst"
+  },
+  "faqCierreRespuesta": {
+    "message": "Wenn die Seite den Player entfernt oder ersetzt, kann sich das PiP-Fenster schließen. Öffne es erneut über das Tabinet-Man-Symbol."
+  },
+  "faqTamano": {
+    "message": "Ich möchte zur ursprünglichen Größe zurückkehren"
+  },
+  "faqTamanoRespuesta": {
+    "message": "Schließe das schwebende Fenster, um das Video wieder auf die Seite zurückzubringen."
+  },
+  "guiaPie": {
+    "message": "Um die Erweiterung zu testen, lies den Abschnitt „Lokale Entwicklung und Tests“ in der README-Datei des Repositorys."
+  },
+  "accesoTitulo": {
+    "message": "Tabinet Man - Zugriff auf die Website"
+  },
+  "accesoEncabezado": {
+    "message": "Zugriff auf die Video-Website"
+  },
+  "accesoPasoAntes": {
+    "message": "Öffne im Video-Tab"
+  },
+  "accesoExtensiones": {
+    "message": "Erweiterungen"
+  },
+  "accesoPasoDespues": {
+    "message": "und suche nach Tabinet Man."
+  },
+  "accesoPermiso": {
+    "message": "Falls diese Option angezeigt wird, erlaube den Zugriff nur für diese Website und klicke erneut auf das Symbol."
+  },
+  "accesoBloqueo": {
+    "message": "Es ist nicht notwendig, allen Websites Zugriff zu gewähren. Falls diese Seite Erweiterungen blockiert, versuche es mit einer anderen."
+  }
+}

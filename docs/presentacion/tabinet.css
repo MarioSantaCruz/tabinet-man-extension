@@ -42,6 +42,7 @@ body {
   font-family: "Departure Mono", ui-monospace, Consolas, monospace;
   font-size: 1.125rem;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 h1, h2 {

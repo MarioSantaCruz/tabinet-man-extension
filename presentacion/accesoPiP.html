@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tabinet Man - Acceso al sitio</title>
+  <title data-i18n="accesoTitulo">Tabinet Man - Acceso al sitio</title>
   <link rel="stylesheet" href="tabinet.css">
   <link rel="stylesheet" href="accesoPiP.css">
 </head>
@@ -11,16 +11,17 @@
   <main class="marco">
     <section class="acceso marco-pixel" aria-labelledby="titulo-acceso">
       <p class="marca"><img src="../recursos/iconos/icono32.png" alt="" width="24" height="24"> Tabinet Man</p>
-      <h1 id="titulo-acceso">Permitir acceso al sitio</h1>
+      <h1 id="titulo-acceso" data-i18n="accesoEncabezado">Acceso al sitio del video</h1>
       <ol>
-        <li>En la pestaña del video, abre el menú <strong>Extensiones</strong> y busca Tabinet Man.</li>
-        <li>Si el menú ofrece acceso a este sitio, concédelo y vuelve a pulsar el icono de Tabinet Man.</li>
+        <li><span data-i18n="accesoPasoAntes">En la pestaña del video, abre</span> <strong data-i18n="accesoExtensiones">Extensiones</strong> <span data-i18n="accesoPasoDespues">y busca Tabinet Man.</span></li>
+        <li data-i18n="accesoPermiso">Si aparece la opción, permite el acceso solo a este sitio y vuelve a pulsar el icono.</li>
       </ol>
       <p data-ajustes hidden><button type="button" class="boton" data-abrir-ajustes></button></p>
       <p class="nota" role="status" data-estado-ajustes></p>
-      <p class="nota">Si el navegador bloquea las extensiones en esa página, prueba con otro sitio de video.</p>
+      <p class="nota" data-i18n="accesoBloqueo">No hace falta dar acceso a todos los sitios. Si esta página bloquea las extensiones, prueba con otra.</p>
     </section>
   </main>
+  <script src="idioma.js"></script>
   <script src="navegador.js"></script>
   <script src="accesoPiP.js"></script>
 </body>

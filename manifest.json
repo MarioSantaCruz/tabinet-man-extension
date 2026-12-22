@@ -1,12 +1,23 @@
 {
   "manifest_version": 3,
   "name": "Tabinet Man",
-  "version": "0.8",
-  "description": "Abre el video de la pestaña activa en una ventana flotante con un clic.",
+  "version": "1.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "123",
+  "description": "__MSG_descripcion__",
   "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
   "background": {
     "scripts": ["presentacion/accion.js"],
     "service_worker": "presentacion/accion.js"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{c6d8360c-f4c3-58db-9c4e-d9b204ea6c5b}",
+      "strict_min_version": "153.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
   },
   "options_ui": {
     "page": "presentacion/guiaPiP.html",
@@ -19,7 +30,7 @@
     "128": "recursos/iconos/icono128.png"
   },
   "action": {
-    "default_title": "Abrir o cerrar Picture-in-Picture",
+    "default_title": "__MSG_alternarPiP__",
     "default_icon": {
       "16": "recursos/iconos/icono16.png",
       "32": "recursos/iconos/icono32.png"
@@ -35,7 +46,13 @@
       "suggested_key": {
         "default": "Ctrl+Shift+7"
       },
-      "description": "Minimizar con PiP"
+      "description": "__MSG_minimizarPiP__"
+    },
+    "cerrar-pip": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+8"
+      },
+      "description": "__MSG_cerrarPiP__"
     }
   }
 }

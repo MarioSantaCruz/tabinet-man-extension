@@ -1,0 +1,23 @@
+# Paquetes generados y entorno local
+*.zip
+*.xpi
+*.crx
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+*.bak
+.vscode/
+.idea/
+
+# Imágenes y grabaciones de trabajo en la raíz
+/*.mov
+/*.mp4
+/*.mkv
+/*.png
+Thumbs.db
+.DS_Store
