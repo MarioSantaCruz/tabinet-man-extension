@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## v1.0.1
+
+- Aclaré el nombre de la extensión en los siete idiomas para indicar que abre videos en una ventana de imagen en imagen (PiP).
+
 ## v1.0
 
 - Aclaré en la guía, la ayuda de acceso y la web cuándo basta el acceso temporal a la pestaña y qué significa permitir PiP automático en todas las visitas a un sitio.

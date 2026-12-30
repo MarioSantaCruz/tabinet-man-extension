@@ -2,6 +2,9 @@
   "idioma": {
     "message": "pt-BR"
   },
+  "nombreExtension": {
+    "message": "Tabinet Man: imagem em imagem (PiP)"
+  },
   "descripcion": {
     "message": "Continue assistindo a vídeos em uma janela flutuante enquanto trabalha, estuda ou joga. Abra e feche o PiP na aba do vídeo."
   },

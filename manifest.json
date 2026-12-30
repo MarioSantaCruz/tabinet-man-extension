@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Tabinet Man",
-  "version": "1.0",
+  "name": "__MSG_nombreExtension__",
+  "short_name": "Tabinet Man",
+  "version": "1.0.1",
   "default_locale": "en",
   "minimum_chrome_version": "123",
   "description": "__MSG_descripcion__",

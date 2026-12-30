@@ -2,6 +2,9 @@
   "idioma": {
     "message": "it"
   },
+  "nombreExtension": {
+    "message": "Tabinet Man: Picture-in-Picture (PiP)"
+  },
   "descripcion": {
     "message": "Continua a guardare video in una finestra flottante mentre lavori, studi o giochi. Apri e chiudi PiP dalla scheda del video."
   },

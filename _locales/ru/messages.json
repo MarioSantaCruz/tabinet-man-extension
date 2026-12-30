@@ -2,6 +2,9 @@
   "idioma": {
     "message": "ru"
   },
+  "nombreExtension": {
+    "message": "Tabinet Man: картинка в картинке (PiP)"
+  },
   "descripcion": {
     "message": "Смотрите видео в плавающем окне во время работы, учёбы или игр. Открывайте и закрывайте PiP на вкладке с видео."
   },

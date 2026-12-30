@@ -2,6 +2,9 @@
   "idioma": {
     "message": "fr"
   },
+  "nombreExtension": {
+    "message": "Tabinet Man : image dans l’image (PiP)"
+  },
   "descripcion": {
     "message": "Regardez des vidéos en fenêtre flottante en travaillant, étudiant ou jouant. Ouvrez et fermez le PiP depuis l’onglet vidéo."
   },

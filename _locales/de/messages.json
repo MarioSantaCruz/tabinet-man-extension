@@ -2,6 +2,9 @@
   "idioma": {
     "message": "de"
   },
+  "nombreExtension": {
+    "message": "Tabinet Man: Bild-in-Bild (PiP)"
+  },
   "descripcion": {
     "message": "Sieh Videos im schwebenden Fenster, während du arbeitest, lernst oder spielst. Öffne und schließe PiP im Video-Tab."
   },

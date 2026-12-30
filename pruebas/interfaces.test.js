@@ -389,7 +389,11 @@ test("los catálogos incluyen las mismas claves y todos los mensajes utilizados"
   const en = JSON.parse(leer("_locales/en/messages.json"));
   const manifiesto = JSON.parse(leer("manifest.json"));
   assert.equal(manifiesto.default_locale, "en");
-  assert.equal(manifiesto.version, "1.0");
+  assert.equal(manifiesto.version, "1.0.1");
+  assert.equal(manifiesto.name, "__MSG_nombreExtension__");
+  assert.equal(manifiesto.short_name, "Tabinet Man");
+  assert.equal(es.nombreExtension.message, "Tabinet Man: imagen en imagen (PiP)");
+  assert.equal(en.nombreExtension.message, "Tabinet Man: Picture-in-Picture (PiP)");
   assert.equal(manifiesto.minimum_chrome_version, "123");
   assert.deepEqual(manifiesto.permissions, ["activeTab", "scripting", "storage", "contextMenus"]);
   assert.equal(manifiesto.host_permissions, undefined);
